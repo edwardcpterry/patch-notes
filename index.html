@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practical music technology teaching resources and interactive audio labs from Patch Notes.">
+<title>Patch Notes — Music education & technology</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">▥</span> Patch Notes<span class="brand-dot">.</span></a>
+    <nav aria-label="Main navigation"><a href="#library">Resource library</a><a href="#studio">Virtual studio</a><a href="#hub">Knowledge hub</a></nav>
+    <a class="nav-cta" href="#studio">Open studio</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Music education & technology</p>
+        <h1>Teach music.<br><em>Shape sound.</em></h1>
+        <p class="intro">Classroom-ready resources and hands-on audio labs for teaching and learning music technology.</p>
+        <div class="actions"><a class="button primary" href="#library">Explore resources</a><a class="button outline" href="#studio">Try the studio</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-top"><span>PATCH NOTES</span><span>MONITOR / A</span></div>
+        <canvas id="cover" width="800" height="520"></canvas>
+        <div class="art-bottom"><span>SIGNAL STUDIES</span><span>20 Hz — 20 kHz</span></div>
+      </div>
+    </div>
+    <div class="wrap subject-line"><span>Subjects</span><strong>Music Technology</strong><span>Primary · Secondary · GCSE Music <small>Planned</small></span></div>
+  </section>
+  <section class="wrap section" id="library">
+    <p class="eyebrow">Teaching resources</p>
+    <div class="section-head"><div><h2>Resource library</h2><p>Ready-to-teach packs and standalone lessons for the music technology classroom.</p></div></div>
+    <div class="filters" aria-label="Filter resources">
+      <button type="button" data-filter="all" aria-pressed="true">All resources</button>
+      <button type="button" data-filter="pack" aria-pressed="false">Teaching packs</button>
+      <button type="button" data-filter="lesson" aria-pressed="false">Individual lessons</button>
+    </div>
+    <div class="cards" id="resources"></div>
+    <p id="resource-status" class="sr-only" role="status"></p>
+  </section>
+  <section class="studio section" id="studio">
+    <div class="wrap">
+      <p class="eyebrow">Interactive audio labs</p>
+      <h2>Virtual studio</h2>
+      <p class="studio-intro">Listen to a demo or load your own audio, then adjust the controls and hear what changes.</p>
+      <div class="console">
+        <div class="lab-picker" aria-label="Choose an audio lab">
+          <button type="button" data-lab="eq" aria-pressed="true">EQ</button><button type="button" data-lab="compressor" aria-pressed="false">Compressor</button><button type="button" data-lab="gate" aria-pressed="false">Noise gate</button><button type="button" data-lab="limiter" aria-pressed="false">Limiter</button>
+        </div>
+        <div class="console-body">
+          <div class="lab-head"><div><h3 id="lab-title"></h3><p id="lab-description"></p></div><label class="bypass"><input id="bypass" type="checkbox"> Bypass</label></div>
+          <figure class="graph"><canvas id="graph" aria-hidden="true"></canvas><figcaption id="graph-caption"></figcaption></figure>
+          <div class="parameters" id="parameters"></div>
+          <div class="transport">
+            <button id="play" class="button primary" type="button">Play audio</button>
+            <label>Source <select id="source"><option value="demo">Studio demo</option></select></label>
+            <label class="upload">Load audio <input id="upload" type="file" accept="audio/*"></label>
+            <label class="volume">Listening volume <input id="volume" type="range" min="0" max="1" step=".01" value=".35"></label>
+          </div>
+          <p class="audio-status" id="audio-status" role="status">Audio starts when you press Play audio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="hub">
+    <p class="eyebrow">Reference & technique</p>
+    <h2>Knowledge hub</h2>
+    <p>Short explanations to use before, during or after a studio session.</p>
+    <div class="hub-list" id="articles"></div>
+  </section>
+</main>
+<footer><div class="wrap footer"><a class="brand" href="#top"><span class="mark" aria-hidden="true">▥</span> Patch Notes<span class="brand-dot">.</span></a><p>Independent music education & technology</p><a href="https://github.com/edwardcpterry/patch-notes">GitHub</a></div></footer>
+<dialog id="reader" aria-labelledby="reader-title"><div class="reader-top"><p id="reader-type" class="eyebrow"></p><form method="dialog"><button type="submit" class="button outline">Close</button></form></div><h2 id="reader-title"></h2><div id="reader-body"></div><div id="reader-actions"></div></dialog>
+</body>
+</html>
