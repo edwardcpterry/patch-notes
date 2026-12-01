@@ -1,6 +1,7 @@
 import {resources, articles} from './content.js';
 import {labs} from './audio.js';
 import {mountLabPanel} from './lab-panel.js';
+import {freeResourceURL, teachingNotesDownload} from './resource-access.js';
 
 const $ = selector => document.querySelector(selector);
 const make = (tag, content, className) => {
@@ -18,12 +19,12 @@ function readResource(resource) {
   $('#reader-type').textContent = resource.type === 'pack' ? 'Teaching pack' : 'Individual lesson';
   $('#reader-body').replaceChildren(...resource.sections.flatMap(([title,body]) => [make('h3',title),make('p',body)]));
   const download = make('a','Download teaching notes','button primary');
-  downloadURL = URL.createObjectURL(new Blob([
-    '# ' + resource.title + '\n\n' + resource.sections.map(([title,body]) => '## ' + title + '\n\n' + body).join('\n\n') + '\n'
-  ], {type:'text/markdown;charset=utf-8'}));
+  downloadURL = URL.createObjectURL(teachingNotesDownload(resource));
   download.href = downloadURL;
   download.download = resource.id + '.md';
-  $('#reader-actions').replaceChildren(download);
+  const page = make('a','Open resource page','button outline');
+  page.href = freeResourceURL(resource.id);
+  $('#reader-actions').replaceChildren(download,page);
   reader.showModal();
 }
 reader.addEventListener('close', () => URL.revokeObjectURL(downloadURL));

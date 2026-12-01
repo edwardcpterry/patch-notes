@@ -4,7 +4,7 @@ const homePath = home ? '' : 'index.html';
 const mark = '<img src="assets/brand/waveform.svg" width="42" height="42" alt="">Patch Notes';
 const mainLinks = [
   ['Teaching resources', 'teaching-resources.html', 'catalogue'],
-  ['Free resources', homePath + '#library'],
+  ['Free resources', 'free-resources.html', 'free-resources'],
   ['Virtual studio', 'studio.html', 'studio'],
   ['Knowledge hub', homePath + '#hub'],
   ['About', homePath + '#about'],
@@ -13,6 +13,7 @@ const mainLinks = [
 const infoLinks = [
   ['Privacy', 'site-information.html#privacy'],
   ['Resource licence', 'site-information.html#licence'],
+  ['Digital delivery', 'site-information.html#delivery'],
   ['Terms', 'site-information.html#terms'],
   ['Returns and refunds', 'site-information.html#returns']
 ];

@@ -14,15 +14,15 @@ For Cloudflare Pages or Netlify, connect the GitHub repository, leave the build 
 
 ### GitHub Pages prototype
 
-In the repository's **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save. GitHub Pages serves the root directly. Asset paths are relative so they work under the repository subpath. The `.nojekyll` file keeps publication buildless.
+In the repository's **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save. Use this for the free prototype with purchase links unset. GitHub Pages serves the root directly. Asset paths are relative so they work under the repository subpath. The `.nojekyll` file keeps publication buildless.
 
 ## Edit the library
 
-Edit the standalone free resources and knowledge articles in `content.js`. Resources use stable IDs and a pack or lesson type. The reader generates free Markdown downloads directly from the teaching notes.
+Edit the standalone free resources and knowledge articles in `content.js`. The homepage reader and `resource.html?resource=YOUR-ID` both generate free Markdown downloads directly from those notes. `free-resources.html` lists the notes and the Lesson 1 sample pages.
 
-Edit the teaching catalogue in `products.js`. The catalogue, homepage teasers, free sample listings and product pages all use this file. Give each pack a stable ID, assign a category and include accessible descriptions for approved images. A product page is linked as `product.html?pack=YOUR-ID`, and the category filter can be linked as `teaching-resources.html?category=YOUR-CATEGORY`.
+Edit the teaching catalogue in `products.js`. The catalogue, homepage teasers, free sample listings and product pages all use this file. Give each product a stable ID, category and format (`pack`, `lesson` or `bundle`). Include accessible descriptions for approved images. A product page is linked as `product.html?pack=YOUR-ID`, and the category filter can be linked as `teaching-resources.html?category=YOUR-CATEGORY`.
 
-Leave `sampleUrl`, `purchaseUrl` and `priceLabel` as `null` until you have an approved free file, a verified external purchase link and an approved price. Sample links can point to approved public files. Keep the full pack files behind the delivery provider. Check the product and free resource pages after adding a link. See [the catalogue publishing notes](docs/brand-and-architecture.md#catalogue) for the remaining checks.
+Configure approved sample ZIP URLs and verified Payhip checkout links in `resource-access.js`. The initial values are `null`. The homepage, directory and product pages all read the same configuration. Keep the complete paid archives in Payhip and use this repository for public files and site code. See [Commerce and downloads](docs/commerce-and-downloads.md) for the upload, checkout and launch steps.
 
 ## Virtual Studio
 

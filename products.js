@@ -5,11 +5,19 @@ export const categories = [
   { id: 'primary', name: 'Primary Music', planned: true },
 ];
 
+export const productFormats = {
+  pack: 'Teaching pack',
+  lesson: 'Individual lesson',
+  bundle: 'Bundle',
+};
+
 export const products = [
   {
     id: 'synthesis-in-logic-pro',
     title: 'Synthesis in Logic Pro',
     category: 'music-technology',
+    format: 'pack',
+    sampleTitle: 'Free Lesson 1 sample',
     age: 'Suggested for secondary and sixth form',
     summary: 'Six connected lessons on building and shaping sounds in Logic Pro, with original audio demonstrations.',
     description: 'Teach how a synthesiser generates and shapes sound through listening, comparison and practical work in Logic Pro. Use the editable teaching materials and original audio demonstrations to connect what students hear with the settings they change.',
@@ -56,14 +64,13 @@ export const products = [
         caption: 'Illustrative preview · The ADSR envelope. Final teaching slides are pending approval.',
       },
     ],
-    sampleUrl: null,
-    purchaseUrl: null,
-    priceLabel: null,
   },
   {
     id: 'mixing-fundamentals-in-logic-pro',
     title: 'Mixing Fundamentals in Logic Pro',
     category: 'music-technology',
+    format: 'pack',
+    sampleTitle: 'Free Lesson 1 sample',
     age: 'Suggested for secondary and sixth form',
     summary: 'Six connected lessons on mixing in Logic Pro, with an original five-track project and listening examples.',
     description: 'Give learners a practical context for making decisions about balance, tone and dynamics in a mix. Teach the unit around an original five-track project and listening examples, with editable materials to support the practical work.',
@@ -110,8 +117,5 @@ export const products = [
         caption: 'Illustrative preview · Reading a compression curve. Final teaching slides are pending approval.',
       },
     ],
-    sampleUrl: null,
-    purchaseUrl: null,
-    priceLabel: null,
   },
 ];

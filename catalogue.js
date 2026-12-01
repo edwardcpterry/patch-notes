@@ -1,4 +1,5 @@
-import {categories, products} from './products.js';
+import {categories, productFormats, products} from './products.js';
+import {freeResourceURL, getCheckout, getSampleDownload} from './resource-access.js';
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -26,6 +27,10 @@ function categoryName(id) {
   return categories.find(category => category.id === id)?.name ?? id;
 }
 
+function formatName(product) {
+  return productFormats[product.format] ?? 'Teaching resource';
+}
+
 function productURL(id) {
   return 'product.html?pack=' + encodeURIComponent(id);
 }
@@ -35,15 +40,16 @@ function createProductCard(product) {
   const cover = figure(product.cover, 'product-card-cover');
   cover.firstElementChild.className = 'product-card-image';
   const body = element('div', '', 'product-card-body');
-  const meta = element('p', product.age + ' · Teaching pack', 'product-card-meta');
+  const meta = element('p', product.age + ' · ' + formatName(product), 'product-card-meta');
   body.append(
     element('p', categoryName(product.category), 'eyebrow product-card-subject'),
     element('h3', product.title),
     meta,
     element('p', product.summary, 'product-card-summary')
   );
-  const open = link(productURL(product.id), 'View pack', 'button outline');
-  open.setAttribute('aria-label', 'View pack: ' + product.title);
+  const viewLabel = product.format === 'pack' ? 'View pack' : 'View ' + formatName(product).toLowerCase();
+  const open = link(productURL(product.id), viewLabel, 'button outline');
+  open.setAttribute('aria-label', viewLabel + ' · ' + product.title);
   body.append(open);
   card.append(cover, body);
   return card;
@@ -119,18 +125,15 @@ function bulletList(items) {
 
 function createHomeSample(product) {
   const card = element('article', '', 'sample-card');
-  const status = product.sampleUrl ? 'Free Lesson 1 sample' : 'Lesson 1 sample link pending';
+  const status = getSampleDownload(product.id) ? product.sampleTitle + ' available' : 'Lesson 1 download pending';
   const details = element('details');
   details.append(element('summary', 'What the full pack adds'), bulletList(product.included));
   const actions = element('div', '', 'actions');
-  if (product.sampleUrl) {
-    const download = link(product.sampleUrl, 'Get the free sample', 'button primary');
-    download.setAttribute('aria-label', 'Get the free sample · ' + product.title);
-    actions.append(download);
-  }
+  const sampleLink = link(freeResourceURL('sample-' + product.id), 'View free sample', 'button primary');
+  sampleLink.setAttribute('aria-label', 'View free sample · ' + product.title);
   const packLink = link(productURL(product.id), 'View pack details', 'button outline');
   packLink.setAttribute('aria-label', 'View pack details · ' + product.title);
-  actions.append(packLink);
+  actions.append(sampleLink, packLink);
   card.append(element('h4', product.title), element('p', status, 'sample-status'), details, actions);
   return card;
 }
@@ -138,7 +141,7 @@ function createHomeSample(product) {
 function initHome() {
   const featured = products.filter(product => product.category === 'music-technology').slice(0, 2);
   document.querySelector('#featured-packs').append(...featured.map(createProductCard));
-  document.querySelector('#pack-samples').append(...products.map(createHomeSample));
+  document.querySelector('#pack-samples').append(...products.filter(product => product.sampleTitle).map(createHomeSample));
 }
 
 function figure(asset, className) {
@@ -148,35 +151,41 @@ function figure(asset, className) {
 }
 
 function createAvailability(product) {
-  const availability = section('availability', 'Sample and purchase', 'product-access');
-  const sample = element('div', '', 'product-access-option');
-  sample.append(element('h3', 'Free Lesson 1 sample'));
-  if (product.sampleUrl) {
-    sample.append(link(product.sampleUrl, 'Download Lesson 1', 'button outline'));
-  } else {
+  const availability = section('availability', product.sampleTitle ? 'Sample and purchase' : 'Purchase', 'product-access');
+  if (product.sampleTitle) {
+    const sample = element('div', '', 'product-access-option');
+    const status = getSampleDownload(product.id)
+      ? 'Download the sample and see what the full product adds.'
+      : 'The Lesson 1 download is pending.';
     sample.append(
-      element('p', 'The Lesson 1 download is pending.'),
-      link('index.html#library', 'Explore free teaching resources', 'button outline')
+      element('h3', product.sampleTitle),
+      element('p', status),
+      link(freeResourceURL('sample-' + product.id), 'View free sample', 'button outline')
     );
+    availability.append(sample);
   }
 
   const purchase = element('div', '', 'product-access-option');
-  purchase.append(element('h3', 'Full teaching pack'));
-  purchase.append(element('p', 'The complete lesson sequence and supporting materials.'));
-  if (product.priceLabel) purchase.append(element('p', product.priceLabel, 'product-price'));
-  if (product.purchaseUrl) {
-    purchase.append(link(product.purchaseUrl, 'Buy teaching pack', 'button primary'));
-  } else {
-    purchase.append(element('p', 'Purchase is currently unavailable.'));
+  purchase.append(element('h3', 'Full ' + formatName(product).toLowerCase()));
+  const checkout = getCheckout(product.id);
+  const status = element('p', checkout
+    ? 'Payhip handles payment and emails your receipt with the download link.'
+    : 'Purchasing is not open yet.');
+  status.id = 'purchase-status';
+  purchase.append(status);
+  if (checkout) {
+    if (checkout.priceLabel) purchase.append(element('p', checkout.priceLabel, 'product-price'));
+    purchase.append(link(checkout.url, 'Continue to Payhip', 'button primary'));
   }
-  availability.append(sample, purchase);
+  purchase.append(link('site-information.html#delivery', 'Delivery and purchase information', 'product-delivery-link'));
+  availability.append(purchase);
   return availability;
 }
 
 function createProductHero(product) {
   const hero = element('header', '', 'wrap product-hero');
   const copy = element('div', '', 'product-hero-copy');
-  const subject = element('p', categoryName(product.category) + ' · Teaching pack', 'eyebrow');
+  const subject = element('p', categoryName(product.category) + ' · ' + formatName(product), 'eyebrow');
   const cover = figure(product.cover, 'product-cover');
   cover.firstElementChild.loading = 'eager';
   copy.append(
@@ -188,7 +197,7 @@ function createProductHero(product) {
   const actions = element('div', '', 'actions');
   actions.append(
     link('#curriculum', 'View curriculum', 'button primary'),
-    link('#availability', 'Sample and purchase', 'button outline')
+    link('#availability', product.sampleTitle ? 'Sample and purchase' : 'Purchase information', 'button outline')
   );
   copy.append(actions);
   hero.append(copy, cover);
@@ -203,7 +212,7 @@ function createProductContent(product) {
   const outcomes = section('outcomes', 'Suggested learning outcomes');
   outcomes.append(bulletList(product.outcomes));
 
-  const curriculum = section('curriculum', 'Suggested lesson sequence');
+  const curriculum = section('curriculum', product.format === 'lesson' ? 'Suggested lesson outline' : 'Suggested lesson sequence');
   const lessons = element('ol', '', 'product-lessons');
   for (const lesson of product.lessons) {
     const item = element('li');
@@ -212,7 +221,7 @@ function createProductContent(product) {
   }
   curriculum.append(element('p', 'Exact lesson titles are pending confirmation.', 'product-section-note'), lessons);
 
-  const previews = section('previews', 'Pack previews');
+  const previews = section('previews', 'Resource previews');
   const previewImages = element('div', '', 'product-preview-grid');
   previewImages.append(...product.previews.map(asset => figure(asset, 'product-preview')));
   previews.append(previewImages);

@@ -11,7 +11,7 @@
 
 ## Architecture
 
-1. Use `index.html` for the homepage and the free library, studio, knowledge hub and About sections. Preserve the existing anchors. `shell.js` shares the navigation and footer across the homepage, catalogue, product details, contact and site information.
+1. Use `index.html` for the homepage and the free library, studio, knowledge hub and About sections. Preserve the existing anchors. `shell.js` shares the navigation and footer across the homepage, catalogue, product details, Free Resources directory and details, contact and site information.
 2. Use `style.css` for the responsive layout and design tokens, and `catalogue.css` for catalogue and product components. Keep illustrations in `assets/brand/` and `assets/products/`. The homepage logic lives in `site.js`, the free resources and articles in `content.js`, and catalogue rendering in `catalogue.js`.
 3. Share the EQ and dynamics console through `lab-panel.js`, with its engine in `audio.js`, DSP in `dsp.js` and AudioWorklet in `processor.js`. The standalone instruments and editors have their own page and audio graph. Keep audio assets and the worklet same-origin. Local files are decoded in the browser.
 4. Serve the static files from the repository root with no build command. Ensure the deployment serves JavaScript modules with a JavaScript MIME type and uses HTTPS. A host migration does not require changing the application.
@@ -48,9 +48,9 @@ Use a single page-width container, generous space between sections, and clear it
 
 ## Catalogue
 
-`products.js` houses the launch packs and planned subjects. Every pack has a stable ID and category, overview, draft lesson sequence and outcomes, inclusions, requirements, FAQ and artwork records with alt text and captions. The homepage and catalogue link to the same product details. Category filters use the URL query so filtered links stay shareable on static hosts.
+`products.js` houses the launch packs and planned subjects. Every product has a stable ID, category and format, overview, draft lesson sequence and outcomes, inclusions, requirements, FAQ and artwork records with alt text and captions. The homepage and catalogue link to the same product details. Category filters use the URL query so filtered links stay shareable on static hosts.
 
-To prepare a pack for release, replace the concept covers and diagrams with approved covers and sample slides, confirm the lesson sequence and exact technical requirements, and add the approved Lesson 1 URL. Set the external purchase URL and price label only once approved. Check that the free listing explains the distinction between Lesson 1 and the six-lesson pack, and that the purchase link offers the correct deliverable through the provider.
+To prepare a pack for release, replace the concept covers and diagrams with approved covers and sample slides, confirm the lesson sequence and exact technical requirements, and add the approved Lesson 1 URL in `resource-access.js`. Set the hosted Payhip URL and price label only once approved. [Commerce and downloads](commerce-and-downloads.md) describes publication and delivery. Check that the free listing explains the distinction between Lesson 1 and the six-lesson pack, and that the purchase link offers the correct deliverable through the provider.
 
 ## Publishing scope
 
