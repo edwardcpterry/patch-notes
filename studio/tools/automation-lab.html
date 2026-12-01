@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patch Notes | Automation &amp; Modulation Lab</title>
+<style>
+:root{--bg:#0c2826;--panel:#143b36;--mint:#9ce7d0;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a;--line:#46786f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:14px system-ui,-apple-system,sans-serif}
+main{max-width:1160px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap}
+h1{font-size:29px;margin:6px 0}h2{font-size:17px;margin:0 0 12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;margin:13px 0}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+button,select,input[type=range]{min-height:44px}
+button,select{background:#24584f;color:var(--cream);border:1px solid #62988c;border-radius:7px;padding:10px;font:inherit}
+button{cursor:pointer}button:disabled{opacity:.55;cursor:default}button.active{background:var(--mint);color:#102c29}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+input[type=range]{accent-color:var(--mint)}label{display:flex;align-items:center;gap:6px}
+.muted,small{color:#b4cfc6}p{line-height:1.5}
+canvas{width:100%;display:block;border-radius:8px;background:#0a2926}
+#automation{height:auto;min-height:165px;aspect-ratio:850/290;touch-action:none}#scope{height:115px}
+#status{color:var(--yellow);min-height:18px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:13px;align-items:start}
+.stack{display:grid;gap:12px}.knob{display:grid;gap:4px}.knob output{color:var(--mint)}
+.key{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--mint)}
+.hint{font-size:12px;color:#b4cfc6}
+@media(max-width:800px){.layout{grid-template-columns:1fr}main{padding:10px}h1{font-size:24px}}
+</style>
+<link rel="stylesheet" href="../tool-page.css">
+<script type="module" src="../tool-page.js"></script>
+</head>
+<body data-studio-tool="automation-lab">
+<main id="main" tabindex="-1">
+<header>
+  <div>
+    <small>PATCH NOTES · MUSIC EDUCATION, MADE CREATIVE</small>
+    <h1>Automation &amp; Modulation Lab</h1>
+    <small>Draw automation · Hear parameter changes · Compare LFO shapes</small>
+  </div>
+  <span class="muted">VIRTUAL STUDIO</span>
+</header>
+
+<section class="panel">
+  <div class="controls">
+    <button id="play">▶ Play loop</button>
+    <button id="stop">■ Stop</button>
+    <label>Sound
+      <select id="source">
+        <option value="pad">Synth pad</option>
+        <option value="pulse">Pulse synth</option>
+        <option value="bass">Bass sequence</option>
+      </select>
+    </label>
+    <label>Tempo
+      <input id="bpm" type="range" min="70" max="160" value="110">
+      <output id="bpmv">110 BPM</output>
+    </label>
+    <label><input id="loop" type="checkbox" checked> Loop</label>
+    <button id="reset">Reset curve</button>
+  </div>
+  <p id="status" role="status">Press Play to hear the automation. Drag the mint points to edit the curve.</p>
+</section>
+
+<div class="layout">
+  <section class="panel">
+    <h2>Automation lane</h2>
+    <div class="controls">
+      <label>Parameter
+        <select id="parameter">
+          <option value="filter">Filter cutoff</option>
+          <option value="volume">Volume</option>
+          <option value="pan">Stereo pan</option>
+        </select>
+      </label>
+      <label>Curve
+        <select id="shape">
+          <option value="linear">Linear</option>
+          <option value="step">Stepped</option>
+        </select>
+      </label>
+      <button id="add">+ Add point</button>
+      <button id="remove">Remove selected point</button>
+    </div>
+    <p class="muted" id="curve-guide">Four bars. Tap an empty area to add a point, or drag a point to move it. With the graph focused, use Page Up or Page Down to select a point and the arrow keys to move it. The peach line follows playback.</p>
+    <canvas id="automation" width="850" height="290" tabindex="0" aria-label="Editable automation graph" aria-describedby="curve-guide" aria-keyshortcuts="PageUp PageDown ArrowLeft ArrowRight ArrowUp ArrowDown"></canvas>
+    <p class="hint" id="point-status" role="status"></p>
+    <div class="controls">
+      <span class="key"></span><span class="hint">Automation curve</span>
+      <span style="color:var(--peach)">●</span><span class="hint">Playhead</span>
+    </div>
+  </section>
+
+  <section class="panel stack">
+    <div><h2>Modulation LFO</h2><label><input id="lfo" type="checkbox"> Enable LFO</label></div>
+    <label>Destination
+      <select id="destination">
+        <option value="filter">Filter cutoff</option>
+        <option value="volume">Volume</option>
+        <option value="pan">Stereo pan</option>
+      </select>
+    </label>
+    <label>Waveform
+      <select id="wave">
+        <option value="sine">Sine</option>
+        <option value="triangle">Triangle</option>
+        <option value="square">Square</option>
+        <option value="saw">Sawtooth</option>
+      </select>
+    </label>
+    <div class="knob">
+      <label for="rate">Rate <output id="ratev">1.0 Hz</output></label>
+      <input id="rate" type="range" min="0.1" max="8" step="0.1" value="1">
+    </div>
+    <div class="knob">
+      <label for="depth">Depth <output id="depthv">30%</output></label>
+      <input id="depth" type="range" min="0" max="100" value="30">
+    </div>
+    <div class="knob">
+      <label for="level">Output level <output id="levelv">70%</output></label>
+      <input id="level" type="range" min="0" max="100" value="70">
+    </div>
+    <p class="muted">Automation follows a timeline; an LFO repeatedly modulates a parameter. Both can act on the same destination.</p>
+  </section>
+</div>
+
+<section class="panel">
+  <h2>Live output waveform</h2>
+  <canvas id="scope" width="1100" height="115" aria-label="Live output waveform"></canvas>
+  <p class="hint">This waveform is measured from the processed audio output. Use headphones to hear stereo panning.</p>
+</section>
+
+<section class="panel">
+  <h2>Try these experiments</h2>
+  <p><strong>Filter sweep:</strong> choose Filter cutoff, then drag the first point low and the final point high. <strong>Volume fade:</strong> choose Volume and draw a gradual rise. <strong>Auto-pan:</strong> enable the LFO, select Stereo pan, and compare sine and square modulation.</p>
+  <p class="hint">Audio is synthesised in your browser. The lab uses a simple synthesiser to demonstrate how timeline automation and an LFO shape the same sound.</p>
+</section>
+</main>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
+const W=850,H=290,L=48,R=20,T=25,B=34;
+const initialPoints=[[0,.18],[.30,.78],[.65,.36],[1,.90]];
+let points=initialPoints.map(p=>p.slice());
+let selected=1,dragPointer=null;
+let audio=null,filter=null,pan=null,amp=null,gate=null,analyser=null;
+let voices=[],running=false,starting=false,startAt=0,raf=0,generation=0;
+let lastBassStep=-1;
+
+function status(s){$('status').textContent=s}
+function barDuration(){return 16*60/Number($('bpm').value)}
+function posAt(time){return ((time%barDuration())+barDuration())%barDuration()/barDuration()}
+function voiceSettings(){
+  const src=$('source').value;
+  return src==='bass' ? {base:110, ratios:[1,2],type:'sawtooth',level:.065} :
+         src==='pulse'? {base:220, ratios:[1,1.005],type:'square',level:.055} :
+                        {base:164.81,ratios:[1,1.2599,1.4983],type:'triangle',level:.085};
+}
+function setup(){
+  if(audio)return;
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+  filter=audio.createBiquadFilter();filter.type='lowpass';filter.Q.value=.7;
+  pan=audio.createStereoPanner();
+  amp=audio.createGain();
+  gate=audio.createGain();gate.gain.value=0;
+  analyser=audio.createAnalyser();analyser.fftSize=1024;
+  filter.connect(pan);pan.connect(amp);amp.connect(gate);gate.connect(analyser);analyser.connect(audio.destination);
+}
+function createVoices(){
+  const cfg=voiceSettings();
+  lastBassStep=-1;
+  cfg.ratios.forEach((ratio,i)=>{
+    const oscillator=audio.createOscillator();
+    const volume=audio.createGain();
+    oscillator.type=cfg.type;
+    oscillator.frequency.value=cfg.base*ratio;
+    volume.gain.value=cfg.level/(i+1);
+    oscillator.connect(volume).connect(filter);
+    oscillator.start();
+    voices.push({oscillator,volume,ratio});
+  });
+}
+function silence(){
+  if(gate && audio){
+    gate.gain.cancelScheduledValues(audio.currentTime);
+    gate.gain.setValueAtTime(0,audio.currentTime);
+  }
+  voices.forEach(({oscillator,volume})=>{
+    try{oscillator.stop()}catch(e){}
+    try{oscillator.disconnect()}catch(e){}
+    try{volume.disconnect()}catch(e){}
+  });
+  voices=[];
+}
+function stop(){
+  generation++;running=false;starting=false;
+  cancelAnimationFrame(raf);raf=0;
+  silence();
+  $('play').textContent='▶ Play loop';
+  $('play').classList.remove('active');
+  draw();drawScope(false);
+  status('Playback stopped.');
+}
+async function play(){
+  if(running||starting){stop();return}
+  starting=true;
+  const token=++generation;
+  try{
+    setup();await audio.resume();
+    if(token!==generation)return;
+    silence();
+    createVoices();
+    startAt=audio.currentTime;
+    apply(0,0);
+    gate.gain.setValueAtTime(1,audio.currentTime);
+    running=true;
+    $('play').textContent='❚❚ Stop';
+    $('play').classList.add('active');
+    status('Playing · edit the automation points and LFO while listening.');
+    tick();
+  }catch(e){
+    if(token===generation){stop();status('Audio could not start: '+e.message)}
+  }finally{if(token===generation)starting=false}
+}
+function valueAt(position){
+  if(position<=points[0][0])return points[0][1];
+  for(let i=1;i<points.length;i++){
+    const a=points[i-1],b=points[i];
+    if(position<=b[0]){
+      return $('shape').value==='step' ? a[1] :
+        a[1]+(b[1]-a[1])*(position-a[0])/Math.max(.0001,b[0]-a[0]);
+    }
+  }
+  return points[points.length-1][1];
+}
+function lfoAt(t){
+  const phase=t*Number($('rate').value);
+  const f=phase-Math.floor(phase);
+  switch($('wave').value){
+    case 'triangle':return 1-4*Math.abs(f-.5);
+    case 'square':return f<.5?1:-1;
+    case 'saw':return 2*f-1;
+    default:return Math.sin(phase*2*Math.PI);
+  }
+}
+function updateBass(t){
+  if($('source').value!=='bass')return;
+  const beat=60/Number($('bpm').value);
+  const idx=Math.floor(t/beat)%16;
+  if(idx===lastBassStep)return;
+  lastBassStep=idx;
+  const notes=[110,110,130.81,110,146.83,130.81,98,98,110,98,130.81,110,146.83,130.81,98,110];
+  const root=notes[idx];
+  voices.forEach(({oscillator,ratio})=>oscillator.frequency.setTargetAtTime(root*ratio,audio.currentTime,.015));
+}
+function apply(t,position){
+  const values={filter:.55,volume:1,pan:.5};
+  values[$('parameter').value]=valueAt(position);
+  if($('lfo').checked){
+    const dest=$('destination').value;
+    const depth=Number($('depth').value)/100;
+    values[dest]=clamp(values[dest]+lfoAt(t)*depth*.48,0,1);
+  }
+  const hz=80*Math.pow(140,values.filter);
+  const level=values.volume*Number($('level').value)/100;
+  filter.frequency.setTargetAtTime(hz,audio.currentTime,.012);
+  pan.pan.setTargetAtTime(values.pan*2-1,audio.currentTime,.012);
+  amp.gain.setTargetAtTime(level,audio.currentTime,.012);
+}
+function tick(){
+  if(!running)return;
+  const t=Math.max(0,audio.currentTime-startAt);
+  const d=barDuration();
+  if(!$('loop').checked&&t>=d){stop();status('Four bars finished.');return}
+  updateBass(t);
+  const position=(t%d)/d;
+  apply(t,position);
+  draw(position);
+  drawScope(true);
+  raf=requestAnimationFrame(tick);
+}
+function pointFromEvent(e){
+  const rect=$('automation').getBoundingClientRect();
+  const x=(e.clientX-rect.left)*W/rect.width;
+  const y=(e.clientY-rect.top)*H/rect.height;
+  return [clamp((x-L)/(W-L-R),0,1),clamp(1-(y-T)/(H-T-B),0,1)];
+}
+const px=p=>L+p[0]*(W-L-R);
+const py=p=>T+(1-p[1])*(H-T-B);
+function playbackPosition(){return running?posAt(Math.max(0,audio.currentTime-startAt)):null}
+function draw(position=playbackPosition()){
+  const g=$('automation').getContext('2d');
+  g.clearRect(0,0,W,H);
+  g.fillStyle='#092a27';g.fillRect(0,0,W,H);
+  g.font='12px system-ui';
+  for(let i=0;i<=4;i++){
+    const x=L+i*(W-L-R)/4;
+    g.strokeStyle='#3d6c62';g.beginPath();g.moveTo(x,T);g.lineTo(x,H-B);g.stroke();
+    g.fillStyle='#c3d6d0';g.fillText(i===4?'End':'Bar '+(i+1),x-(i===4?23:13),H-12);
+  }
+  for(let i=0;i<=4;i++){
+    const y=T+i*(H-T-B)/4;
+    g.strokeStyle='#32574f';g.beginPath();g.moveTo(L,y);g.lineTo(W-R,y);g.stroke();
+    g.fillStyle='#c3d6d0';g.fillText((100-i*25)+'%',8,y+4);
+  }
+  g.beginPath();g.moveTo(px(points[0]),py(points[0]));
+  for(let i=1;i<points.length;i++){
+    if($('shape').value==='step')g.lineTo(px(points[i]),py(points[i-1]));
+    g.lineTo(px(points[i]),py(points[i]));
+  }
+  g.strokeStyle='#9ce7d0';g.lineWidth=3;g.stroke();
+  for(let i=0;i<points.length;i++){
+    g.beginPath();g.arc(px(points[i]),py(points[i]),i===selected?8:6,0,2*Math.PI);
+    g.fillStyle=i===selected?'#f4d88a':'#9ce7d0';g.fill();
+    g.strokeStyle='#0b2826';g.lineWidth=2;g.stroke();
+  }
+  if(position!==null){
+    g.strokeStyle='#f2c6a6';g.lineWidth=2;g.beginPath();
+    g.moveTo(L+position*(W-L-R),T);g.lineTo(L+position*(W-L-R),H-B);g.stroke();
+  }
+}
+function announcePoint(){
+  const value=Math.round(points[selected][1]*100);
+  $('point-status').textContent='Point '+(selected+1)+' of '+points.length+' · '+value+'%';
+}
+function addPoint(x,y){
+  const near=points.findIndex(p=>Math.abs(p[0]-x)<.007);
+  if(near!==-1){selected=near}
+  else {
+    const point=[x,y];
+    points.push(point);
+    points.sort((a,b)=>a[0]-b[0]);
+    selected=points.indexOf(point);
+  }
+  draw();
+  announcePoint();
+}
+function movePoint(x,y){
+  const point=points[selected];
+  if(selected>0&&selected<points.length-1){
+    point[0]=clamp(x,points[selected-1][0]+.005,points[selected+1][0]-.005);
+  }
+  point[1]=clamp(y,0,1);
+  draw();
+}
+const lane=$('automation');
+lane.addEventListener('pointerdown',e=>{
+  if(dragPointer!==null||e.button!==0)return;
+  const rect=lane.getBoundingClientRect();
+  const [x,y]=pointFromEvent(e);
+  let index=-1,dist=Infinity;
+  points.forEach((p,i)=>{
+    const dx=(px(p)-L-x*(W-L-R))*rect.width/W;
+    const dy=(py(p)-T-(1-y)*(H-T-B))*rect.height/H;
+    const d=Math.hypot(dx,dy);
+    if(d<dist){dist=d;index=i}
+  });
+  if(dist>18)addPoint(x,y);
+  else {
+    selected=index;
+    draw();
+    announcePoint();
+  }
+  dragPointer=e.pointerId;
+  lane.setPointerCapture(e.pointerId);
+});
+lane.addEventListener('pointermove',e=>{
+  if(dragPointer!==e.pointerId)return;
+  movePoint(...pointFromEvent(e));
+});
+for(const eventName of ['pointerup','pointercancel','lostpointercapture']){
+  lane.addEventListener(eventName,e=>{
+    if(dragPointer!==e.pointerId)return;
+    dragPointer=null;
+    announcePoint();
+  });
+}
+lane.addEventListener('keydown',e=>{
+  const [x,y]=points[selected];
+  switch(e.key){
+    case 'PageUp':selected=Math.max(0,selected-1);break;
+    case 'PageDown':selected=Math.min(points.length-1,selected+1);break;
+    case 'ArrowLeft':movePoint(x-.01,y);break;
+    case 'ArrowRight':movePoint(x+.01,y);break;
+    case 'ArrowUp':movePoint(x,y+.05);break;
+    case 'ArrowDown':movePoint(x,y-.05);break;
+    default:return;
+  }
+  e.preventDefault();
+  draw();
+  announcePoint();
+});
+function drawScope(active){
+  const c=$('scope'),g=c.getContext('2d');
+  g.fillStyle='#0a2926';g.fillRect(0,0,c.width,c.height);
+  g.strokeStyle='#3b7166';g.beginPath();g.moveTo(0,c.height/2);g.lineTo(c.width,c.height/2);g.stroke();
+  if(!active||!analyser)return;
+  const data=new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(data);
+  g.strokeStyle='#9ce7d0';g.lineWidth=2;g.beginPath();
+  data.forEach((v,i)=>{
+    const x=i/(data.length-1)*c.width,y=v/255*c.height;
+    if(i)g.lineTo(x,y);else g.moveTo(x,y);
+  });
+  g.stroke();
+}
+$('play').onclick=play;
+$('stop').onclick=stop;
+$('reset').onclick=()=>{points=initialPoints.map(p=>p.slice());selected=1;draw();announcePoint();status('Automation curve reset.')};
+$('add').onclick=()=>{
+  let gap=-1,index=0;
+  for(let i=1;i<points.length;i++){
+    const width=points[i][0]-points[i-1][0];
+    if(width>gap){gap=width;index=i}
+  }
+  const a=points[index-1],b=points[index];
+  addPoint((a[0]+b[0])/2,(a[1]+b[1])/2);
+};
+$('remove').onclick=()=>{
+  if(points.length<=2){status('At least two points are required.');return}
+  if(selected===0||selected===points.length-1){status('Start and end points must remain.');return}
+  points.splice(selected,1);selected=Math.min(selected,points.length-2);draw();announcePoint();
+};
+$('shape').onchange=()=>draw();
+$('parameter').onchange=()=>draw();
+$('bpm').oninput=()=>{$('bpmv').textContent=$('bpm').value+' BPM';draw()};
+$('source').onchange=()=>{if(running||starting){stop();play()}};
+for(const [id,out,suffix] of [['rate','ratev',' Hz'],['depth','depthv','%'],['level','levelv','%']]){
+  $(id).oninput=()=>{$(out).textContent=(id==='rate'?Number($(id).value).toFixed(1):$(id).value)+suffix};
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||starting))stop()});
+window.addEventListener('pagehide',()=>{if(running||starting)stop()});
+draw();announcePoint();drawScope(false);
+</script>
+</body>
+</html>

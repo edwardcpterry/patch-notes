@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patch Notes | Advanced Mixing Desk</title>
+<style>
+:root {
+  --bg:#091f1d; --panel:#123b36; --strip:#12453f;
+  --edge:#427e71; --mint:#9ce7d0; --cream:#faf7f0;
+  --peach:#f2c6a6; --yellow:#f4d88a;
+}
+* {box-sizing:border-box}
+body {margin:0; background:var(--bg); color:var(--cream); font:14px system-ui,-apple-system,sans-serif}
+main {max-width:1260px; margin:auto; padding:16px}
+header {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px}
+h1 {font-size:clamp(24px,3vw,33px); margin:5px 0}
+h2 {font-size:17px; margin:0 0 12px}
+h3 {margin:0 0 10px; font-size:16px}
+small,.hint {color:#bdd9ce; line-height:1.5}
+.panel {border:1px solid var(--edge); border-radius:13px; background:var(--panel); padding:14px; margin:12px 0}
+.controls {display:flex; align-items:center; flex-wrap:wrap; gap:10px}
+button,select {background:#24594f; border:1px solid #679d90; color:var(--cream); border-radius:7px; padding:9px 11px; font:inherit; cursor:pointer}
+button.active {background:var(--mint); color:#0c2b26; font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible {outline:2px solid var(--yellow)}
+input[type=range] {accent-color:var(--mint); touch-action:pan-y}
+.controls label {display:inline-flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0; max-width:100%}
+.controls label select {max-width:100%}
+output {color:var(--yellow); font-variant-numeric:tabular-nums}
+#status,#snapStatus {color:var(--yellow); font-size:12px}
+.mixer {display:flex; gap:10px; overflow-x:auto; padding:3px 0 10px; -webkit-overflow-scrolling:touch}
+.strip {flex:1 0 164px; min-width:164px; text-align:center; background:linear-gradient(#1a5049,#0b2d29); border:1px solid var(--edge); border-radius:10px; padding:11px}
+.strip.master {border-color:var(--yellow); background:linear-gradient(#295b50,#123a33)}
+.strip h3 {margin:0 0 5px; font-size:17px}
+.strip .sub {font-size:11px; color:#bdd9ce; letter-spacing:.04em}
+.slot {border:1px solid #347268; background:#0b2b28; padding:6px 3px; font-size:11px; border-radius:5px; margin:7px 0}
+.control {margin:10px 0}
+.control label {display:block; font-size:11px; color:#d7e8d9; margin-bottom:4px}
+.control input[type=range] {width:100%}
+.control output {display:block; font-size:12px; margin-top:3px}
+details {background:#0b2a26; border:1px solid #40766b; border-radius:7px; padding:7px; margin:8px 0}
+summary {font-size:12px; padding-block:6px; font-weight:700; color:var(--yellow); cursor:pointer}
+.faderRow {display:flex; justify-content:center; align-items:center; gap:13px; margin:12px 0 7px}
+.fader {writing-mode:vertical-lr; direction:rtl; height:154px; width:30px; accent-color:var(--mint)}
+.meter {height:145px; width:18px; display:flex; flex-direction:column-reverse; border:1px solid #4f9083; background:#051d1a; border-radius:4px; overflow:hidden}
+.meterFill {width:100%; height:0%; background:linear-gradient(to top,#5be0b1 0%,#dcdd70 65%,#f0a36a 85%,#eb7d84 100%)}
+.level {font-size:12px; color:var(--yellow); margin:4px 0 8px}
+.pair {display:flex; gap:6px}
+.pair button {flex:1; padding:8px 0}
+.bottom {display:grid; grid-template-columns:1fr 1fr; gap:12px}
+canvas {display:block; width:100%; height:130px; background:#081f1c; border-radius:8px}
+.lesson {line-height:1.55; color:#deebe5}
+.bus {display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.bus input[type=range] {width:120px}
+@media(max-width:820px) {.bottom{grid-template-columns:1fr} main{padding:10px} .strip{flex-basis:155px;min-width:155px}}
+</style>
+<link rel="stylesheet" href="../tool-page.css">
+<script type="module" src="../tool-page.js"></script>
+</head>
+<body data-studio-tool="advanced-mixer">
+<main>
+<header>
+  <div>
+    <small>PATCH NOTES · MUSIC EDUCATION, MADE CREATIVE</small>
+    <h1>Advanced Mixing Desk</h1>
+    <small>Five channels · EQ · pan · sends · buses · compression · A/B comparison</small>
+  </div>
+  <div class="controls">
+    <button id="play">▶ Play demo</button>
+    <button id="stop">■ Stop</button>
+    <button id="reset">↺ Reset mix</button>
+  </div>
+</header>
+<section class="panel">
+  <div class="controls">
+    <label>Tempo <input id="tempo" type="range" min="70" max="160" value="110" style="width:120px"><output id="tempoOut">110 BPM</output></label>
+    <label>Lesson focus <select id="lessonSelect">
+      <option value="balance">Balance the mix</option>
+      <option value="pan">Explore stereo panning</option>
+      <option value="solo">Use mute and solo</option>
+      <option value="eq">Create frequency separation</option>
+      <option value="send">Explore effects sends</option>
+      <option value="bus">Group buses and compression</option>
+    </select></label>
+    <span id="status" role="status">Ready · Press Play to hear the demo</span>
+  </div>
+  <p class="lesson" id="lesson">Start the demo and adjust the channel faders. Try keeping the kick and bass audible without overpowering the melody.</p>
+</section>
+<section class="panel">
+  <div class="controls">
+    <strong>Mix snapshots</strong>
+    <button id="saveA">Save A</button><button id="saveB">Save B</button>
+    <button id="recallA">Recall A</button><button id="recallB">Recall B</button>
+    <button id="presetFlat">Flat mix</button><button id="presetWide">Wide mix</button>
+    <span id="snapStatus" role="status">Save two settings and compare them during playback.</span>
+  </div>
+</section>
+<section class="panel">
+  <h2>Group buses and master processing</h2>
+  <div class="controls">
+    <label class="bus">Rhythm (Drums + Bass)
+      <input id="rhythm" type="range" min="0" max="120" value="100"><output id="rhythmOut">0.0 dB</output>
+    </label>
+    <label class="bus">Music (Synth + Melody + FX)
+      <input id="music" type="range" min="0" max="120" value="100"><output id="musicOut">0.0 dB</output>
+    </label>
+    <label class="bus">Ambience return
+      <input id="return" type="range" min="0" max="120" value="50"><output id="returnOut">−6.0 dB</output>
+    </label>
+    <label><input id="masterComp" type="checkbox" checked> Master compressor</label>
+  </div>
+  <p class="hint">EQ is inserted before channel volume. The ambience send is after the channel fader. Rhythm and Music buses affect the dry channels; the ambience return feeds the master separately.</p>
+</section>
+<section class="panel">
+  <h2>Channel strips</h2>
+  <p class="hint">Swipe sideways on a narrow screen to see all five tracks and the master channel.</p>
+  <div class="mixer" id="mixer" tabindex="0" aria-label="Channel strips, scroll to see all channels"></div>
+</section>
+<div class="bottom">
+  <section class="panel">
+    <h2>Master output · live waveform</h2>
+    <canvas id="wave" width="750" height="170" aria-label="Master output waveform"></canvas>
+    <p class="hint">Channel and master meters react to the audio. This is a learning visualisation, not a calibrated mastering meter.</p>
+  </section>
+  <section class="panel">
+    <h2>Understanding the signal flow</h2>
+    <p class="lesson"><strong>Instrument → 3-band EQ → Pan → Channel fader → Group bus → Master → Speakers.</strong></p>
+    <p class="lesson">A post-fader send also feeds a synthetic convolution ambience effect, returned separately to the master. The optional compressor acts on the combined mix.</p>
+    <p class="hint">All five musical parts are synthesised in your browser. No audio files, external libraries or internet connection are required after the page loads. Headphones help reveal stereo panning.</p>
+  </section>
+</div>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const names = ['Drums','Bass','Synth','Melody','FX'];
+const colours = ['#f2c6a6','#f4d88a','#9ce7d0','#c2b8ee','#81c5eb'];
+const defaultVolumes = [.78,.65,.43,.58,.35];
+const channels = names.map((name,i)=>({name,vol:defaultVolumes[i],pan:0,send:.12,mute:false,solo:false,low:0,mid:0,high:0}));
+channels.push({name:'Master',vol:.85,pan:0,send:0,mute:false,solo:false});
+const snapshots = {A:null,B:null};
+let audio=null, master=null, masterComp=null, bypass=null, compressed=null;
+let outputGate=null, masterMeter=null, rhythmBus=null, musicBus=null;
+let ambienceInput=null, ambienceReturn=null, convolution=null;
+let strips=[],meterElements=[],noiseBuffer=null,activeSources=new Set();
+let playing=false,starting=false,schedulerTimer=0,animationId=0,nextTime=0,nextStep=0,generation=0;
+
+function db(x){return x<=.0001?'−∞':(20*Math.log10(x)).toFixed(1)}
+function setStatus(text){$('status').textContent=text}
+
+function drawStrips(){
+  const root=$('mixer'); root.innerHTML=''; meterElements=[];
+  channels.forEach((s,i)=>{
+    const isMaster=i===5;
+    const el=document.createElement('section');
+    el.className='strip'+(isMaster?' master':'');
+    el.innerHTML=`
+      <h3 style="color:${isMaster?'#f4d88a':colours[i]}">${s.name}</h3>
+      <div class="sub">${isMaster?'STEREO OUTPUT':'AUDIO CHANNEL'}</div>
+      <div class="slot">${isMaster?'Master bus':'Instrument → EQ'}</div>
+      <div class="slot">${isMaster?'Compressor / Out':'Post-fader send'}</div>
+      ${isMaster?'':`<details>
+        <summary>INSERT · 3-BAND EQ</summary>
+        ${[['low','LOW · 180 Hz'],['mid','MID · 1 kHz'],['high','HIGH · 6 kHz']].map(([key,label])=>`
+          <div class="control">
+            <label for="${key}${i}">${label}</label>
+            <input type="range" id="${key}${i}" min="-12" max="12" step="1" value="${s[key]}">
+            <output id="${key}Out${i}">${s[key]>0?'+':''}${s[key]} dB</output>
+          </div>`).join('')}
+        </details>
+        <div class="control"><label for="pan${i}">PAN</label>
+          <input type="range" id="pan${i}" min="-100" max="100" value="${Math.round(s.pan*100)}">
+          <output id="panOut${i}">${panText(s.pan)}</output>
+        </div>
+        <div class="control"><label for="send${i}">AMBIENCE SEND</label>
+          <input type="range" id="send${i}" min="0" max="100" value="${Math.round(s.send*100)}">
+          <output id="sendOut${i}">${Math.round(s.send*100)}%</output>
+        </div>`}
+      <div class="faderRow">
+        <input class="fader" aria-label="${s.name} volume" type="range" id="vol${i}" min="0" max="120" value="${Math.round(s.vol*100)}">
+        <div class="meter" aria-label="${s.name} output level"><div class="meterFill"></div></div>
+      </div>
+      <div class="level" id="volOut${i}">${db(s.vol)} dB</div>
+      <div class="pair">
+        <button id="mute${i}" aria-label="Mute ${s.name}" aria-pressed="false">M</button>
+        ${isMaster?'':`<button id="solo${i}" aria-label="Solo ${s.name}" aria-pressed="false">S</button>`}
+      </div>`;
+    root.appendChild(el);
+    meterElements.push(el.querySelector('.meterFill'));
+    $('vol'+i).oninput=e=>{s.vol=+e.target.value/100;$('volOut'+i).textContent=db(s.vol)+' dB';applyMix()};
+    $('mute'+i).onclick=()=>{s.mute=!s.mute;updateButtons();applyMix()};
+    if(!isMaster){
+      $('solo'+i).onclick=()=>{s.solo=!s.solo;updateButtons();applyMix()};
+      for(const key of ['low','mid','high']){
+        $(key+i).oninput=e=>{s[key]=+e.target.value;$(key+'Out'+i).textContent=(s[key]>0?'+':'')+s[key]+' dB';applyMix()};
+      }
+      $('pan'+i).oninput=e=>{s.pan=+e.target.value/100;$('panOut'+i).textContent=panText(s.pan);applyMix()};
+      $('send'+i).oninput=e=>{s.send=+e.target.value/100;$('sendOut'+i).textContent=Math.round(s.send*100)+'%';applyMix()};
+    }
+  });
+  updateButtons();
+}
+function panText(x){return !x?'C':x<0?'L '+Math.round(Math.abs(x)*100):'R '+Math.round(x*100)}
+function updateButtons(){
+  channels.forEach((s,i)=>{
+    const m=$('mute'+i);m.classList.toggle('active',s.mute);m.setAttribute('aria-pressed',String(s.mute));
+    if(i<5){const b=$('solo'+i);b.classList.toggle('active',s.solo);b.setAttribute('aria-pressed',String(s.solo))}
+  });
+}
+
+function makeIR(ctx){
+  const sr=ctx.sampleRate, length=Math.round(sr*1.9);
+  const buffer=ctx.createBuffer(2,length,sr);
+  for(let ch=0;ch<2;ch++){
+    const data=buffer.getChannelData(ch);
+    let seed=24531+ch*9841, smooth=0;
+    for(let i=0;i<length;i++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const n=seed/2147483648-1;
+      smooth+=.4*(n-smooth);
+      const t=i/sr;
+      data[i]=.18*smooth*Math.exp(-t*5)*(1-Math.exp(-t*95));
+    }
+    for(let j=0;j<9;j++){
+      const at=Math.floor((.026+j*.031+ch*.003)*sr);
+      if(at<length)data[at]+=.32*Math.pow(.72,j)*(j%2?-1:1);
+    }
+  }
+  return buffer;
+}
+function installAmbience(){
+  if(!audio)return;
+  if(convolution){try{ambienceInput.disconnect()}catch{}try{convolution.disconnect()}catch{}}
+  convolution=audio.createConvolver();
+  convolution.buffer=makeIR(audio);
+  ambienceInput.connect(convolution);
+  convolution.connect(ambienceReturn);
+}
+function initAudio(){
+  if(audio)return;
+  audio=new (window.AudioContext||window.webkitAudioContext)();
+  master=audio.createGain();
+  masterComp=audio.createDynamicsCompressor();
+  masterComp.threshold.value=-12;
+  masterComp.ratio.value=2.6;
+  masterComp.knee.value=9;
+  masterComp.attack.value=.012;
+  masterComp.release.value=.2;
+  bypass=audio.createGain();compressed=audio.createGain();
+  outputGate=audio.createGain(); outputGate.gain.value=0;
+  masterMeter=audio.createAnalyser();masterMeter.fftSize=1024;
+  master.connect(bypass).connect(outputGate);
+  master.connect(masterComp).connect(compressed).connect(outputGate);
+  outputGate.connect(masterMeter).connect(audio.destination);
+  rhythmBus=audio.createGain();musicBus=audio.createGain();
+  rhythmBus.connect(master);musicBus.connect(master);
+  ambienceInput=audio.createGain();ambienceReturn=audio.createGain();
+  ambienceReturn.connect(master);
+  installAmbience();
+  strips=channels.slice(0,5).map((s,i)=>{
+    const input=audio.createGain(),low=audio.createBiquadFilter(),mid=audio.createBiquadFilter(),high=audio.createBiquadFilter();
+    const pan=audio.createStereoPanner(),fader=audio.createGain(),send=audio.createGain(),meter=audio.createAnalyser();
+    low.type='lowshelf';low.frequency.value=180;
+    mid.type='peaking';mid.frequency.value=1000;mid.Q.value=.85;
+    high.type='highshelf';high.frequency.value=6000;
+    meter.fftSize=256;
+    input.connect(low).connect(mid).connect(high).connect(pan).connect(fader);
+    fader.connect(meter).connect(i<2?rhythmBus:musicBus);
+    fader.connect(send).connect(ambienceInput);
+    return {input,low,mid,high,pan,fader,send,meter};
+  });
+  applyMix();
+}
+function applyMix(){
+  if(!audio)return;
+  const t=audio.currentTime,hasSolo=channels.slice(0,5).some(s=>s.solo);
+  strips.forEach((strip,i)=>{
+    const s=channels[i],on=!s.mute&&(!hasSolo||s.solo);
+    strip.fader.gain.setTargetAtTime(on?s.vol:0,t,.012);
+    strip.pan.pan.setTargetAtTime(s.pan,t,.012);
+    strip.send.gain.setTargetAtTime(s.send*.6,t,.02);
+    for(const key of ['low','mid','high'])strip[key].gain.setTargetAtTime(s[key],t,.02);
+  });
+  master.gain.setTargetAtTime(channels[5].mute?0:channels[5].vol,t,.015);
+  rhythmBus.gain.setTargetAtTime(+$('rhythm').value/100,t,.015);
+  musicBus.gain.setTargetAtTime(+$('music').value/100,t,.015);
+  ambienceReturn.gain.setTargetAtTime(+$('return').value/100,t,.02);
+  const comp=$('masterComp').checked;
+  bypass.gain.setTargetAtTime(comp?0:1,t,.01);
+  compressed.gain.setTargetAtTime(comp?1:0,t,.01);
+}
+
+function source(o,at,until){
+  activeSources.add(o);
+  o.onended=()=>{activeSources.delete(o);try{o.disconnect()}catch{}};
+  o.start(at);o.stop(until);
+}
+function tone(track,t,frequency,duration,type='sine',vol=.2){
+  const o=audio.createOscillator(),g=audio.createGain();
+  o.type=type;o.frequency.setValueAtTime(frequency,t);
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(Math.max(.001,vol),t+.008);
+  g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  o.connect(g).connect(strips[track].input);
+  source(o,t,t+duration+.015);
+}
+function kick(t){
+  const o=audio.createOscillator(),g=audio.createGain();o.type='sine';
+  o.frequency.setValueAtTime(160,t);
+  o.frequency.exponentialRampToValueAtTime(49,t+.12);
+  g.gain.setValueAtTime(.75,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+.25);
+  o.connect(g).connect(strips[0].input);
+  source(o,t,t+.26);
+}
+function noise(track,t,duration,level,highpass){
+  if(!noiseBuffer){
+    noiseBuffer=audio.createBuffer(1,audio.sampleRate,audio.sampleRate);
+    const values=noiseBuffer.getChannelData(0);let seed=1945;
+    for(let i=0;i<values.length;i++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      values[i]=seed/2147483648-1;
+    }
+  }
+  const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();
+  src.buffer=noiseBuffer;f.type=highpass?'highpass':'bandpass';
+  f.frequency.value=highpass?6600:1500;
+  g.gain.setValueAtTime(level,t);
+  g.gain.exponentialRampToValueAtTime(.001,t+duration);
+  src.connect(f).connect(g).connect(strips[track].input);
+  source(src,t,t+duration+.005);
+}
+const bass=[55,55,65.41,55,73.42,65.41,49,49,55,49,65.41,55,73.42,65.41,49,55];
+const melody=[330,392,440,392,294,330,392,330,349,440,494,440,392,349,330,294];
+function playStep(n,t,sixteenth){
+  const k=n%16;
+  if(k%4===0)kick(t);
+  if(k===4||k===12)noise(0,t,.17,.36,false);
+  if(k%2===0)noise(0,t,.055,.09,true);
+  if(k%2===0)tone(1,t,bass[k],sixteenth*1.7,'sawtooth',.16);
+  if(k%4===0){
+    const semitones=[0,3,5,7][Math.floor(k/4)];
+    const mult=Math.pow(2,semitones/12);
+    tone(2,t,220*mult,sixteenth*3.5,'triangle',.11);
+    tone(2,t,330*mult,sixteenth*3.5,'sine',.09);
+  }
+  if(k%2===1)tone(3,t,melody[k],sixteenth*1.5,'sine',.16);
+  if(k===0||k===8){noise(4,t,.6,.13,true);tone(4,t,660,sixteenth*3,'triangle',.07)}
+}
+function scheduler(){
+  if(!playing||!audio)return;
+  const beat=60/(+$('tempo').value)/4;
+  while(nextTime<audio.currentTime+.13){
+    playStep(nextStep,nextTime,beat);
+    nextTime+=beat;nextStep++;
+  }
+  schedulerTimer=setTimeout(scheduler,25);
+}
+function drawWaveform(){
+  const c=$('wave'),g=c.getContext('2d');
+  g.fillStyle='#081f1c';g.fillRect(0,0,c.width,c.height);
+  g.strokeStyle='#355e55';g.beginPath();g.moveTo(0,c.height/2);g.lineTo(c.width,c.height/2);g.stroke();
+  if(masterMeter){
+    const data=new Uint8Array(masterMeter.fftSize);masterMeter.getByteTimeDomainData(data);
+    g.strokeStyle='#9ce7d0';g.lineWidth=2;g.beginPath();
+    data.forEach((v,i)=>{
+      const x=i/(data.length-1)*c.width,y=v/255*c.height;
+      if(i===0)g.moveTo(x,y);else g.lineTo(x,y);
+    });g.stroke();
+  }
+}
+function rms(analyser){
+  const a=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(a);
+  let sum=0;
+  for(let i=0;i<a.length;i++){const v=(a[i]-128)/128;sum+=v*v}
+  return Math.sqrt(sum/a.length);
+}
+function animate(){
+  if(!playing){animationId=0;return}
+  drawWaveform();
+  [...strips.map(t=>t.meter),masterMeter].forEach((a,i)=>{
+    if(meterElements[i])meterElements[i].style.height=Math.min(100,rms(a)*260)+'%';
+  });
+  animationId=requestAnimationFrame(animate);
+}
+async function play(){
+  if(playing){stop();return}
+  if(starting){stop();return}
+  starting=true;
+  const token=++generation;
+  try{
+    initAudio();await audio.resume();
+    if(token!==generation)return;
+    installAmbience();
+    applyMix();
+    outputGate.gain.cancelScheduledValues(audio.currentTime);
+    outputGate.gain.setTargetAtTime(1,audio.currentTime,.008);
+    playing=true;nextStep=0;nextTime=audio.currentTime+.07;
+    $('play').textContent='❚❚ Stop playback';$('play').classList.add('active');
+    setStatus('Playing · Change channels and snapshots while listening');
+    scheduler();if(!animationId)animate();
+  }catch(e){
+    if(token===generation){stop();setStatus('Unable to start audio: '+e.message)}
+  }finally{
+    if(token===generation)starting=false;
+  }
+}
+function stop(){
+  generation++;playing=false;starting=false;
+  clearTimeout(schedulerTimer);schedulerTimer=0;
+  if(audio){
+    outputGate?.gain.cancelScheduledValues(audio.currentTime);
+    outputGate?.gain.setValueAtTime(0,audio.currentTime);
+    for(const s of activeSources){try{s.stop()}catch{}}
+    activeSources.clear();
+    if(convolution){try{ambienceInput.disconnect()}catch{}try{convolution.disconnect()}catch{}convolution=null}
+  }
+  if(animationId){cancelAnimationFrame(animationId);animationId=0}
+  for(const meter of meterElements)meter.style.height='0%';
+  drawWaveform();
+  $('play').textContent='▶ Play demo';$('play').classList.remove('active');
+  setStatus('Stopped · Ready to play again');
+}
+
+function capture(){return {
+  channels:channels.map(c=>({...c})),
+  buses:Object.fromEntries(['rhythm','music','return'].map(id=>[id,$(id).value])),
+  comp:$('masterComp').checked
+}}
+function restore(data){
+  if(!data)return;
+  data.channels.forEach((c,i)=>Object.assign(channels[i],c));
+  for(const id of ['rhythm','music','return']){
+    $(id).value=data.buses[id];$(id+'Out').textContent=db(+data.buses[id]/100)+' dB';
+  }
+  $('masterComp').checked=data.comp;
+  drawStrips();applyMix();
+}
+function reset(){
+  channels.forEach((s,i)=>{
+    s.vol=i===5?.85:defaultVolumes[i];s.pan=0;s.send=i===5?0:.12;
+    s.mute=false;s.solo=false;s.low=0;s.mid=0;s.high=0;
+  });
+  for(const [id,v] of [['rhythm',100],['music',100],['return',50]]){
+    $(id).value=v;$(id+'Out').textContent=db(v/100)+' dB';
+  }
+  $('masterComp').checked=true;
+  drawStrips();applyMix();
+}
+$('play').onclick=play;$('stop').onclick=stop;$('reset').onclick=reset;
+$('tempo').oninput=e=>$('tempoOut').textContent=e.target.value+' BPM';
+$('lessonSelect').onchange=e=>{
+  $('lesson').textContent={
+    balance:'Set every channel to a similar level, then balance the kick, bass and melody by ear. Which instrument should be most prominent?',
+    pan:'Use headphones to spread the synth, melody and effects across the stereo field. Keep the bass near the centre.',
+    solo:'Press S to hear one instrument in isolation. Press M to remove an instrument from the mix. Compare the result.',
+    eq:'Open the channel EQ section. Cut some low frequencies on the synth and melody, then adjust the bass. Describe the change.',
+    send:'Increase the ambience send on the melody, then lower the channel fader. Does the ambience level change?',
+    bus:'Change the Rhythm and Music group levels, then compare the master compressor on and off at similar loudness.'
+  }[e.target.value];
+};
+for(const id of ['rhythm','music','return']){
+  $(id).oninput=e=>{$(id+'Out').textContent=db(+e.target.value/100)+' dB';applyMix()};
+}
+$('masterComp').onchange=applyMix;
+for(const key of ['A','B']){
+  $('save'+key).onclick=()=>{snapshots[key]=capture();$('snapStatus').textContent='Mix '+key+' saved'};
+  $('recall'+key).onclick=()=>{
+    if(!snapshots[key]){$('snapStatus').textContent='Save mix '+key+' first';return}
+    restore(snapshots[key]);$('snapStatus').textContent='Recalled mix '+key;
+  };
+}
+$('presetFlat').onclick=()=>{
+  channels.slice(0,5).forEach(s=>{s.vol=.65;s.pan=0;s.send=0;s.low=s.mid=s.high=0;s.mute=s.solo=false});
+  drawStrips();applyMix();$('snapStatus').textContent='Flat mix loaded';
+};
+$('presetWide').onclick=()=>{
+  channels.slice(0,5).forEach((s,i)=>{
+    s.pan=[0,0,-.7,.7,.35][i];s.send=[.08,.05,.18,.25,.4][i];
+    s.low=[2,3,-2,-3,-4][i];s.mid=[0,1,-1,2,-1][i];s.high=[1,-2,2,3,4][i];
+  });
+  drawStrips();applyMix();$('snapStatus').textContent='Wide mix loaded';
+};
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&(playing||starting))stop();
+});
+window.addEventListener('pagehide',()=>{
+  if(playing||starting)stop();
+});
+drawStrips();drawWaveform();
+</script>
+</body>
+</html>

@@ -13,7 +13,7 @@
 
 1. Use `index.html` for the homepage and the free library, studio, knowledge hub and About sections. Preserve the existing anchors. `shell.js` shares the navigation and footer across the homepage, catalogue, product details, contact and site information.
 2. Use `style.css` for the responsive layout and design tokens, and `catalogue.css` for catalogue and product components. Keep illustrations in `assets/brand/` and `assets/products/`. The homepage logic lives in `site.js`, the free resources and articles in `content.js`, and catalogue rendering in `catalogue.js`.
-3. Keep the Web Audio engine in `audio.js`, DSP in `dsp.js` and the AudioWorklet in `processor.js`. Keep audio assets and the worklet same-origin. Local files are decoded in the browser.
+3. Share the EQ and dynamics console through `lab-panel.js`, with its engine in `audio.js`, DSP in `dsp.js` and AudioWorklet in `processor.js`. The standalone instruments and editors have their own page and audio graph. Keep audio assets and the worklet same-origin. Local files are decoded in the browser.
 4. Serve the static files from the repository root with no build command. Ensure the deployment serves JavaScript modules with a JavaScript MIME type and uses HTTPS. A host migration does not require changing the application.
 
 ## Visual direction
@@ -54,6 +54,6 @@ To prepare a pack for release, replace the concept covers and diagrams with appr
 
 ## Publishing scope
 
-The site presents the two confirmed Music Technology teaching packs alongside the existing free materials and four labs. GCSE Music, Secondary Music and Primary Music are planned catalogue categories. The additional tool prototypes in the handoff remain reference material for later work.
+The site presents the two confirmed Music Technology teaching packs alongside the existing free materials and four labs. GCSE Music, Secondary Music and Primary Music are planned catalogue categories. The nine tools from the audio handoff are integrated in the [Virtual Studio](virtual-studio.md).
 
 The public contact address and final privacy, licence, terms and returns wording need owner review. Enable commerce only after those are finalised and approved sample files, purchase links and any displayed prices are ready.

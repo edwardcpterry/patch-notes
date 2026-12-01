@@ -24,7 +24,13 @@ Edit the teaching catalogue in `products.js`. The catalogue, homepage teasers, f
 
 Leave `sampleUrl`, `purchaseUrl` and `priceLabel` as `null` until you have an approved free file, a verified external purchase link and an approved price. Sample links can point to approved public files. Keep the full pack files behind the delivery provider. Check the product and free resource pages after adding a link. See [the catalogue publishing notes](docs/brand-and-architecture.md#catalogue) for the remaining checks.
 
-## Audio labs
+## Virtual Studio
+
+Open `studio.html` for the tool directory. The nine instruments and editors from the supplied handoff run as separate pages under `studio/tools/`. The EQ and dynamics labs use the same audio engine on the homepage and on the dedicated lab route. Descriptions and classroom challenges live in `studio-tools.js`.
+
+Audio starts from the controls. Audio imports, microphone recordings and WAV rendering stay on the device. The Multitrack Audio Editor needs microphone permission and HTTPS or localhost to record. Import a file if recording is unavailable. See [the Studio guide](docs/virtual-studio.md) for tools, exports and device checks.
+
+### EQ and dynamics labs
 
 - **EQ** uses one Web Audio peaking biquad. The plotted response uses the same digital filter equation.
 - **Compressor** uses a linked peak detector, hard-knee dBFS transfer and exponential gain smoothing. Attack and release act on gain.

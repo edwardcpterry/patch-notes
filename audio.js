@@ -51,7 +51,7 @@ export class StudioAudio {
   async initialise() {
     if (this.ready) return this.ready;
     this.context ??= new AudioContext();
-    this.ready = this.context.audioWorklet.addModule('./processor.js').catch(error => {
+    this.ready = this.context.audioWorklet.addModule(new URL('./processor.js', import.meta.url)).catch(error => {
       this.ready = null;
       throw error;
     });

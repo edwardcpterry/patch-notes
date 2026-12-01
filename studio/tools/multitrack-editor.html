@@ -1,0 +1,461 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patch Notes | Multitrack Audio Editor</title><style>
+:root{--bg:#0b2422;--panel:#123630;--line:#3b7166;--mint:#9ce7d0;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:14px system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:18px}header,.toolbar,.trackhead,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:7px 0;font-size:26px}h2{font-size:17px;margin:0 0 12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:13px 0}button,select,input[type=file]{background:#25554d;color:var(--cream);border:1px solid #5d9589;border-radius:7px;padding:9px;font:inherit}button{cursor:pointer}button:disabled{opacity:.4}button.active{background:#9ce7d0;color:#102d2b}input[type=range]{accent-color:var(--mint);width:105px}label{display:inline-flex;align-items:center;gap:6px}small,.muted{color:#b5cec6}#timeline{overflow-x:auto;touch-action:pan-x}.lane{display:flex;min-height:108px;border-top:1px solid #37685f}.trackhead{width:170px;min-width:170px;align-content:center;padding:8px;display:flex;flex-direction:column;align-items:stretch;background:#19413b}.trackhead input[type=text]{width:100%;background:#0d2a27;border:1px solid #52786f;color:white;padding:5px;border-radius:4px}.trackhead .row{gap:4px}.trackhead button{padding:5px 7px}.trackhead input[type=range]{width:100%}.trackhead .muted{font-size:11px}.trackcanvas{height:108px;min-width:750px;flex:1;display:block;touch-action:none;cursor:crosshair;background:#092825}.ruler{display:flex;margin-left:170px;height:24px;position:relative;background:#0a2a27;border-bottom:1px solid #52786f}.ruler span{position:absolute;font-size:11px;color:#a7cfc4}#help{line-height:1.5}#status{min-height:18px;color:var(--yellow)}.pill{padding:4px 8px;border:1px solid #477c70;border-radius:20px}.selected{outline:2px solid var(--yellow)}@media(max-width:650px){main{padding:9px}.trackhead{width:128px;min-width:128px}.ruler{margin-left:128px}.trackcanvas{min-width:680px}button{padding:8px 7px}h1{font-size:22px}}
+input[type=range]:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, #timeline:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+.toolbar > label { max-width:100%; flex-wrap:wrap }
+.toolbar input[type=file], #clip-select { min-width:0; max-width:min(100%, 270px) }
+#timeline { overscroll-behavior-inline:contain }
+.trackhead { position:sticky; left:0; z-index:1 }
+.timeline-controls { margin-block:.6rem }
+.timeline-controls input[type=range] { width: min(100%, 160px) }
+.timeline-controls output { min-width:4ch; font-variant-numeric:tabular-nums }
+@media(pointer:coarse) {
+  button, select, input[type=file] { min-height:44px }
+  .trackhead button { min-width:44px }
+}
+</style>
+<link rel="stylesheet" href="../tool-page.css">
+<script type="module" src="../tool-page.js"></script>
+</head><body data-studio-tool="multitrack-editor"><main>
+<header><div><small>PATCH NOTES · MUSIC EDUCATION, MADE CREATIVE</small><h1>Multitrack Audio Editor</h1><small>Record · split · duplicate · normalise · crossfade · mix</small></div><span class="pill">STUDIO / AUDIO</span></header>
+<section class="panel"><div class="toolbar">
+<button id="demo">Load multitrack demo</button><label>Import audio <input id="import" type="file" accept="audio/*"></label>
+<button id="record">● Record microphone</button><button id="stoprec" disabled>■ Stop recording</button>
+<button id="play">▶ Play</button><button id="stop">■ Stop</button><label><input id="loop" type="checkbox"> Loop</label>
+<label>Tempo <input id="bpm" type="number" min="50" max="220" value="110" style="width:65px"></label>
+<label><input id="snap" type="checkbox" checked> Snap to beat</label>
+</div><p id="status" role="status">Load the multitrack demo to begin. Tap a clip to select it.</p></section>
+<section class="panel"><h2>Arrangement timeline</h2>
+<div class="toolbar timeline-controls">
+  <label>Playhead <input id="seek" type="range" min="0" max="16" step=".01" value="0"><output id="seek-value" aria-hidden="true">0.00 s</output></label>
+  <label>Scroll arrangement <input id="timeline-scroll" type="range" min="0" max="0" step="1" value="0" aria-controls="timeline"></label>
+</div><div id="timeline" tabindex="0" aria-label="Multitrack arrangement"><div class="ruler" id="ruler"></div><div id="lanes"></div></div>
+<p class="muted">Tap a clip to select it and set the playhead. Drag its centre to move it or drag an edge to trim it. Use Scroll arrangement to reach later bars on touch screens. A yellow outline marks the selected clip.</p></section>
+<section class="panel"><h2>Selected clip editor</h2><div class="toolbar timeline-controls"><label>Clip <select id="clip-select"><option value="">Choose a clip</option></select></label></div><div class="toolbar"><button id="split">Split at playhead</button><button id="duplicate">Duplicate clip</button><button id="delete">Delete clip</button><button id="normalize">Normalise clip</button><button id="reverse">Reverse clip</button><button id="crossfade">Crossfade adjacent clips</button></div>
+<div class="toolbar" style="margin-top:10px"><label>Fade in <input id="fadein" type="range" min="0" max="2" step=".05" value="0"><output id="fadeinv">0.00 s</output></label><label>Fade out <input id="fadeout" type="range" min="0" max="2" step=".05" value="0"><output id="fadeoutv">0.00 s</output></label><label>Clip gain <input id="clipgain" type="range" min="-24" max="12" step="1" value="0"><output id="clipgainv">0 dB</output></label><span id="selection" class="muted">No clip selected</span></div></section>
+<section class="panel"><h2>Mix and export</h2><div class="toolbar"><button id="addtrack">+ Add empty track</button><button id="export">Export full mix as WAV</button><label>Export sample rate <select id="sr"><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option></select></label></div><p class="muted">Track faders and mute/solo affect playback and exported mixes. Recording adds a new track at the playhead. Crossfades use overlapping clips on the same track; adjacent clips can be overlapped automatically.</p></section>
+<section class="panel" id="help"><strong>Teaching prompts:</strong> Split a drum loop at a transient; duplicate a phrase; compare its peak before and after normalisation; overlap two clips and apply a crossfade; record a spoken phrase and mix it with the backing tracks. <strong>Recording and export:</strong> Audio is processed on your device. Export a WAV to keep a mix before closing the page. Microphone recording requires browser permission and a secure page such as HTTPS or localhost. If recording is unavailable, record in another app and import the audio.</section>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id), colors=['#9ce7d0','#f2c6a6','#f4d88a','#b9b5f5','#80c9ec'];
+let tracks=[],selected=null,playhead=0,playing=false,startedAt=0,activeSources=[],raf=0,drag=null,trackNodes=new Map();
+let ctx2 = null;
+let starting = false;
+let transportGeneration = 0;
+let recordingGeneration = 0;
+let recorder = null;
+let stream = null;
+const WIDTH=1152,PPS=72;
+
+function audioContext() {
+  if (!ctx2) {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) throw new Error('This browser does not support Web Audio.');
+    ctx2 = new Context();
+  }
+  return ctx2;
+}
+
+function newBuffer(channels, length, sampleRate) {
+  if (window.AudioBuffer) return new AudioBuffer({numberOfChannels:channels, length, sampleRate});
+  const OfflineContext = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  return new OfflineContext(channels, length, sampleRate).createBuffer(channels, length, sampleRate);
+}
+function msg(t){$('status').textContent=t}
+function sampleTime(t){return Math.max(0,Math.min(duration(),t))}
+function secondsPerBeat() {
+  const tempo = Math.max(50, Math.min(220, Number($('bpm').value) || 110));
+  return 60 / tempo;
+}
+
+function snap(time) {
+  if (!$('snap').checked) return time;
+  const beat = secondsPerBeat();
+  return Math.round(time / beat) * beat;
+}
+function mkTrack(name){return {id:Math.random().toString(36).slice(2),name,clips:[],gain:1,pan:0,mute:false,solo:false}}
+function clip(buf,start,offset=0,duration=buf.duration){return {id:Math.random().toString(36).slice(2),buf,start,offset,duration,fadeIn:0,fadeOut:0,gain:1}}
+function duration(){return Math.max(16,...tracks.flatMap(t=>t.clips.map(c=>c.start+c.duration)))}
+function sel(){return tracks.flatMap(t=>t.clips.map(c=>({t,c}))).find(x=>x.c.id===selected)}
+function db(g){return 20*Math.log10(Math.max(g,1e-8))}
+function gain(d){return Math.pow(10,d/20)}
+function buildBuffer(data,sr){let b=newBuffer(1,data.length,sr);b.copyToChannel(data,0);return b}
+function generated(kind,seconds=4,sr=44100){const d=new Float32Array(Math.floor(seconds*sr));let seed=42;function noise(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296*2-1}
+for(let i=0;i<d.length;i++){const t=i/sr,step=Math.floor(t*4),phase=t*4-step;let v=0;
+if(kind==='drums'){if(step%4===0){const k=phase/4;v+=.85*Math.sin(2*Math.PI*(75*k+95*(1-Math.exp(-k*45))/45))*Math.exp(-k*22)}if(step%4===2){const s=phase/4;v+=noise()*.45*Math.exp(-s*28)}if(step%2===1){const h=phase/4;v+=noise()*.13*Math.exp(-h*75)}}
+if(kind==='bass')v=.25*Math.sin(2*Math.PI*(t*55+Math.sin(t*2)*.12))*(.55+.45*Math.sin(Math.PI*2*t));
+if(kind==='pad')v=.12*(Math.sin(2*Math.PI*220*t)+.55*Math.sin(2*Math.PI*277.18*t)+.4*Math.sin(2*Math.PI*329.63*t))*(.75+.25*Math.sin(t*1.4));
+d[i]=Math.max(-1,Math.min(1,v))}return buildBuffer(d,sr)}
+function loadDemo(){stop();tracks=['Drums','Bass','Pad'].map((n,i)=>{let t=mkTrack(n),b=generated(['drums','bass','pad'][i]);for(let j=0;j<4;j++)t.clips.push(clip(b,j*4));return t});selected=tracks[0].clips[0].id;playhead=0;render();msg('Three demo tracks loaded. Try splitting, duplicating and crossfading clips.')}
+function makeTrackUI(track) {
+  const lane = document.createElement('div');
+  lane.className = 'lane';
+  const head = document.createElement('div');
+  head.className = 'trackhead';
+  head.innerHTML = '<input type="text" aria-label="Track name"><div class="row"><button class="mute" type="button" aria-label="Mute track">M</button><button class="solo" type="button" aria-label="Solo track">S</button><label class="muted">Pan <input class="pan" type="range" min="-1" max="1" step=".05" value="0" style="width:58px"></label></div><label class="muted">Volume <input class="volume" type="range" min="0" max="1.5" step=".01" value="1"></label>';
+  const name = head.querySelector('input[type=text]');
+  name.value = track.name;
+  name.onchange = event => {
+    track.name = event.target.value;
+    updateClipChoices();
+    updateEditor();
+  };
+  for (const key of ['mute', 'solo']) {
+    const button = head.querySelector('.' + key);
+    const update = () => {
+      button.classList.toggle('active', track[key]);
+      button.setAttribute('aria-pressed', String(track[key]));
+    };
+    button.onclick = () => { track[key] = !track[key]; syncLiveMix(); update(); };
+    update();
+  }
+  for (const [selector, key] of [['.pan', 'pan'], ['.volume', 'gain']]) {
+    const input = head.querySelector(selector);
+    input.value = track[key];
+    input.oninput = event => { track[key] = +event.target.value; syncLiveMix(); };
+  }
+  const canvas = document.createElement('canvas');
+  canvas.className = 'trackcanvas';
+  canvas.width = Math.max(WIDTH, Math.ceil(duration() * PPS));
+  canvas.height = 108;
+  canvas.style.width = canvas.width + 'px';
+  canvas.dataset.id = track.id;
+  canvas.setAttribute('aria-hidden', 'true');
+  canvas.addEventListener('pointerdown', pointerDown);
+  canvas.addEventListener('pointermove', pointerMove);
+  canvas.addEventListener('pointerup', pointerUp);
+  canvas.addEventListener('pointercancel', pointerUp);
+  lane.append(head, canvas);
+  return lane;
+}
+function drawTrack(canvas,t,i){const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height;c.clearRect(0,0,w,h);c.fillStyle='#092825';c.fillRect(0,0,w,h);let beat=secondsPerBeat();for(let k=0;k<w/PPS/beat;k++){let x=k*beat*PPS;c.strokeStyle=k%4===0?'#3d675e':'#244a43';c.beginPath();c.moveTo(x,0);c.lineTo(x,h);c.stroke()}for(let cl of t.clips){const x=cl.start*PPS,cw=cl.duration*PPS;if(cw<1)continue;c.fillStyle=colors[i%colors.length]+'38';c.fillRect(x+1,5,cw-2,h-10);c.strokeStyle=cl.id===selected?'#f4d88a':colors[i%colors.length];c.lineWidth=cl.id===selected?3:1;c.strokeRect(x+1,5,cw-2,h-10);c.save();c.beginPath();c.rect(x+3,8,Math.max(0,cw-6),h-16);c.clip();const samples=cl.buf.getChannelData(0),len=samples.length,mid=h/2;const step=Math.max(1,Math.floor(cl.duration*cl.buf.sampleRate/Math.max(1,cw)));c.strokeStyle=colors[i%colors.length];c.lineWidth=1;c.beginPath();for(let px=0;px<cw;px+=2){const from=Math.floor((cl.offset+px/PPS)*cl.buf.sampleRate);let peak=0;for(let q=0;q<step;q+=Math.max(1,Math.floor(step/8)))peak=Math.max(peak,Math.abs(samples[Math.min(len-1,from+q)]||0));let xx=x+px;c.moveTo(xx,mid-peak*43);c.lineTo(xx,mid+peak*43)}c.stroke();c.fillStyle='#faf7f0';c.font='11px system-ui';c.fillText('Clip · '+cl.duration.toFixed(2)+'s',x+7,19);c.restore();c.fillStyle='#f4d88a';c.fillRect(x,5,4,h-10);c.fillRect(x+cw-4,5,4,h-10)}c.strokeStyle='#f4d88a';c.lineWidth=1;c.beginPath();c.moveTo(playhead*PPS,0);c.lineTo(playhead*PPS,h);c.stroke()}
+function render(){const lanes=$('lanes');lanes.innerHTML='';tracks.forEach((t,i)=>{let lane=makeTrackUI(t,i);lanes.append(lane);drawTrack(lane.querySelector('canvas'),t,i)});let r=$('ruler');r.innerHTML='';r.style.width=Math.max(WIDTH,Math.ceil(duration()*PPS))+'px';for(let s=0;s<duration();s+=2){let e=document.createElement('span');e.textContent=s+' s';e.style.left=s*PPS+4+'px';r.append(e)}updateClipChoices();updateEditor();updateSeek();updateScrollControl()}
+function redraw(){tracks.forEach((t,i)=>{let canvas=document.querySelector('canvas[data-id="'+t.id+'"]');if(canvas)drawTrack(canvas,t,i)})}
+function point(e){let rect=e.currentTarget.getBoundingClientRect();return (e.clientX-rect.left)*e.currentTarget.width/rect.width/PPS}
+function pointerDown(event) {
+  const track = tracks.find(item => item.id === event.currentTarget.dataset.id);
+  const time = point(event);
+  const item = [...track.clips].reverse().find(clip => time >= clip.start && time <= clip.start + clip.duration);
+  if (playing || starting) stop();
+  if (item) {
+    selected = item.id;
+    const fromLeft = Math.abs(time - item.start);
+    const fromRight = Math.abs(time - item.start - item.duration);
+    let mode = 'move';
+    if (fromLeft < .13) mode = 'left';
+    else if (fromRight < .13) mode = 'right';
+    drag = {id:item.id, x:time, start:item.start, offset:item.offset, duration:item.duration, mode};
+    event.currentTarget.setPointerCapture(event.pointerId);
+    updateEditor();
+  }
+  setPlayhead(time);
+}
+function pointerMove(e){if(!drag)return;let found=sel();if(!found||found.c.id!==drag.id)return;let c=found.c,delta=point(e)-drag.x;if(drag.mode==='move'){c.start=sampleTime(snap(drag.start+delta))}else if(drag.mode==='left'){let left=Math.max(0,drag.start-drag.offset,Math.min(drag.start+drag.duration-.05,snap(drag.start+delta)));c.offset=drag.offset+left-drag.start;c.duration=drag.duration-(left-drag.start);c.start=left}else{c.duration=Math.max(.05,Math.min(c.buf.duration-c.offset,snap(drag.duration+delta)))}redraw();updateEditor()}
+function pointerUp(){if(drag){drag=null;render()}}
+function updateClipChoices() {
+  const select = $('clip-select');
+  const options = [new Option('Choose a clip', '')];
+  for (const track of tracks) {
+    track.clips.forEach((item, index) => {
+      options.push(new Option(track.name + ' · Clip ' + (index + 1) + ' · ' + item.start.toFixed(2) + ' s', item.id));
+    });
+  }
+  select.replaceChildren(...options);
+  select.value = selected ?? '';
+}
+
+function updateSeek() {
+  const seek = $('seek');
+  seek.max = duration();
+  seek.step = $('snap').checked ? secondsPerBeat() : .01;
+  seek.value = playhead;
+  const text = playhead.toFixed(2) + ' s';
+  $('seek-value').textContent = text;
+  seek.setAttribute('aria-valuetext', text);
+}
+
+function setPlayhead(time) {
+  playhead = sampleTime(snap(time));
+  updateSeek();
+  redraw();
+}
+
+function updateScrollControl() {
+  const timeline = $('timeline');
+  const control = $('timeline-scroll');
+  control.max = Math.max(0, timeline.scrollWidth - timeline.clientWidth);
+  control.value = timeline.scrollLeft;
+  control.disabled = +control.max === 0;
+}
+
+function updateEditor(){ $('clip-select').value=selected??'';let x=sel();$('selection').textContent=x?`${x.t.name} · ${x.c.start.toFixed(2)}s · length ${x.c.duration.toFixed(2)}s`:'No clip selected';for(let id of ['fadein','fadeout','clipgain'])$(id).disabled=!x;if(!x)return;$('fadein').value=x.c.fadeIn;$('fadeout').value=x.c.fadeOut;$('clipgain').value=Math.round(db(x.c.gain));$('fadeinv').textContent=x.c.fadeIn.toFixed(2)+' s';$('fadeoutv').textContent=x.c.fadeOut.toFixed(2)+' s';$('clipgainv').textContent=Math.round(db(x.c.gain))+' dB'}
+function applyEnv(node, clip, when, elapsed = 0) {
+  const fadeIn = Math.min(clip.fadeIn, clip.duration / 2);
+  const fadeOut = Math.min(clip.fadeOut, clip.duration / 2);
+  const fadeOutStart = clip.duration - fadeOut;
+  let initial = clip.gain;
+  if (fadeIn && elapsed < fadeIn) initial *= elapsed / fadeIn;
+  if (fadeOut && elapsed > fadeOutStart) initial *= (clip.duration - elapsed) / fadeOut;
+  node.gain.setValueAtTime(initial, when);
+  if (elapsed < fadeIn) {
+    node.gain.linearRampToValueAtTime(clip.gain, when + fadeIn - elapsed);
+  }
+  if (fadeOut) {
+    if (elapsed < fadeOutStart) node.gain.setValueAtTime(clip.gain, when + fadeOutStart - elapsed);
+    node.gain.linearRampToValueAtTime(0, when + clip.duration - elapsed);
+  }
+}
+function syncLiveMix(){if(!ctx2)return;let solo=tracks.some(t=>t.solo);for(let t of tracks){let n=trackNodes.get(t.id);if(!n)continue;n.pan.pan.setTargetAtTime(t.pan,ctx2.currentTime,.015);n.vol.gain.setTargetAtTime(t.mute||(solo&&!t.solo)?0:t.gain,ctx2.currentTime,.015)}}
+function stop() {
+  transportGeneration++;
+  starting = false;
+  playing = false;
+  cancelAnimationFrame(raf);
+  for (const {source, gain} of activeSources) {
+    try { source.stop(); } catch {}
+    source.disconnect();
+    gain.disconnect();
+  }
+  activeSources = [];
+  for (const {pan, vol} of trackNodes.values()) {
+    pan.disconnect();
+    vol.disconnect();
+  }
+  trackNodes.clear();
+  $('play').textContent = '▶ Play';
+}
+
+async function play() {
+  if (playing || starting) {
+    stop();
+    msg('Playback paused.');
+    return;
+  }
+  if (!tracks.some(track => track.clips.length)) {
+    msg('Add a clip or load the demo before playing.');
+    return;
+  }
+
+  const generation = ++transportGeneration;
+  starting = true;
+  try {
+    const audio = audioContext();
+    await audio.resume();
+    if (generation !== transportGeneration) return;
+
+    if (playhead >= duration()) playhead = 0;
+    const hasSolo = tracks.some(track => track.solo);
+    const start = audio.currentTime + .05;
+    startedAt = start - playhead;
+    playing = true;
+    $('play').textContent = '❚❚ Pause';
+    msg('Playing the arrangement.');
+    for (const track of tracks) {
+      const pan = audio.createStereoPanner();
+      const vol = audio.createGain();
+      pan.pan.value = track.pan;
+      vol.gain.value = track.mute || (hasSolo && !track.solo) ? 0 : track.gain;
+      pan.connect(vol).connect(audio.destination);
+      trackNodes.set(track.id, {pan, vol});
+      for (const item of track.clips) {
+        const from = Math.max(item.start, playhead);
+        const end = item.start + item.duration;
+        if (end <= from) continue;
+        const source = audio.createBufferSource();
+        const gain = audio.createGain();
+        source.buffer = item.buf;
+        source.connect(gain).connect(pan);
+        const elapsed = from - item.start;
+        const when = start + from - playhead;
+        applyEnv(gain, item, when, elapsed);
+        activeSources.push({source, gain});
+        source.start(when, item.offset + elapsed, end - from);
+      }
+    }
+
+    function tick() {
+      if (!playing || generation !== transportGeneration) return;
+      playhead = Math.max(0, audio.currentTime - startedAt);
+      if (playhead >= duration()) {
+        stop();
+        playhead = 0;
+        updateSeek();
+        redraw();
+        if ($('loop').checked) play();
+        else msg('Playback finished.');
+        return;
+      }
+      updateSeek();
+      redraw();
+      raf = requestAnimationFrame(tick);
+    }
+    tick();
+  } catch (error) {
+    if (generation === transportGeneration) {
+      stop();
+      msg('Unable to start audio: ' + error.message);
+    }
+  } finally {
+    if (generation === transportGeneration) starting = false;
+  }
+}
+function edit(fn){let x=sel();if(!x)return msg('Select a clip first.');stop();fn(x.t,x.c);render()}
+function split(){edit((t,c)=>{let at=snap(playhead),delta=at-c.start;if(delta<=.02||delta>=c.duration-.02){msg('Place the playhead inside the selected clip before splitting.');return}let b=clip(c.buf,at,c.offset+delta,c.duration-delta);b.gain=c.gain;b.fadeOut=c.fadeOut;c.duration=delta;c.fadeOut=0;t.clips.push(b);selected=b.id;msg('Clip split at '+at.toFixed(2)+' seconds.')})}
+function duplicate(){edit((t,c)=>{let b=clip(c.buf,c.start+c.duration,c.offset,c.duration);b.gain=c.gain;b.fadeIn=c.fadeIn;b.fadeOut=c.fadeOut;t.clips.push(b);selected=b.id;msg('Clip duplicated.')})}
+function reverse(){edit((t,c)=>{const len=Math.max(1,Math.floor(c.duration*c.buf.sampleRate)),b=newBuffer(c.buf.numberOfChannels,len,c.buf.sampleRate);for(let ch=0;ch<b.numberOfChannels;ch++){let a=c.buf.getChannelData(ch),d=b.getChannelData(ch);for(let i=0;i<len;i++)d[i]=a[Math.min(a.length-1,Math.floor((c.offset+c.duration)*c.buf.sampleRate)-1-i)]||0}c.buf=b;c.offset=0;msg('Selected clip reversed (new audio buffer).')})}
+function normalize() {
+  edit((track, item) => {
+    let peak = 0;
+    const start = Math.floor(item.offset * item.buf.sampleRate);
+    const end = Math.min(item.buf.length, Math.floor((item.offset + item.duration) * item.buf.sampleRate));
+    for (let channel = 0; channel < item.buf.numberOfChannels; channel++) {
+      const samples = item.buf.getChannelData(channel);
+      for (let i = start; i < end; i++) peak = Math.max(peak, Math.abs(samples[i]));
+    }
+    if (peak < 1e-5) {
+      msg('Clip is silent. Normalisation was skipped.');
+      return;
+    }
+    item.gain = .95 / peak;
+    msg('Peak normalised to approximately −0.45 dBFS using clip gain.');
+  });
+}
+function crossfade(){edit((t,c)=>{let next=t.clips.filter(q=>q.id!==c.id&&q.start>=c.start).sort((a,b)=>a.start-b.start)[0];if(!next)return msg('No following clip on this track. Duplicate the clip first.');let overlap=Math.min(.4,c.duration/3,next.duration/3);next.start=c.start+c.duration-overlap;c.fadeOut=overlap;next.fadeIn=overlap;msg('Applied '+overlap.toFixed(2)+'s overlapping linear crossfade.')})}
+async function exportMix(){if(!tracks.length)return msg('No tracks to export.');msg('Rendering WAV…');try{let sr=+$('sr').value,len=Math.ceil(duration()*sr),offline=new OfflineAudioContext(2,len,sr),solo=tracks.some(t=>t.solo);for(let t of tracks){if(t.mute||(solo&&!t.solo))continue;let p=offline.createStereoPanner(),v=offline.createGain();p.pan.value=t.pan;v.gain.value=t.gain;p.connect(v).connect(offline.destination);for(let c of t.clips){let s=offline.createBufferSource(),g=offline.createGain();s.buffer=c.buf;s.connect(g).connect(p);let when=c.start;s.start(when,c.offset,c.duration);applyEnv(g,c,when)}}let b=await offline.startRendering(),bytes=44+b.length*4,ab=new ArrayBuffer(bytes),dv=new DataView(ab),pos=0;function str(x){for(let c of x)dv.setUint8(pos++,c.charCodeAt(0))}function u16(x){dv.setUint16(pos,x,true);pos+=2}function u32(x){dv.setUint32(pos,x,true);pos+=4}str('RIFF');u32(bytes-8);str('WAVEfmt ');u32(16);u16(1);u16(2);u32(sr);u32(sr*4);u16(4);u16(16);str('data');u32(b.length*4);let l=b.getChannelData(0),r=b.getChannelData(1);for(let i=0;i<b.length;i++){for(let n of [l[i],r[i]]){n=Math.max(-1,Math.min(1,n));dv.setInt16(pos,n<0?n*32768:n*32767,true);pos+=2}}let url=URL.createObjectURL(new Blob([ab],{type:'audio/wav'})),a=document.createElement('a');a.href=url;a.download='Patch_Notes_Multitrack_Mix.wav';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);msg('Stereo WAV exported.')}catch(e){msg('Export failed: '+e.message)}}
+$('demo').onclick=loadDemo;$('play').onclick=play;$('stop').onclick=()=>{stop();playhead=0;updateSeek();redraw();msg('Playback stopped.')};$('split').onclick=split;$('duplicate').onclick=duplicate;$('delete').onclick=()=>edit((t,c)=>{t.clips=t.clips.filter(q=>q!==c);selected=null});$('normalize').onclick=normalize;$('reverse').onclick=reverse;$('crossfade').onclick=crossfade;$('export').onclick=exportMix;$('addtrack').onclick=()=>{tracks.push(mkTrack('Audio '+(tracks.length+1)));render()};
+for(let [id,key] of [['fadein','fadeIn'],['fadeout','fadeOut'],['clipgain','gain']])$(id).oninput=e=>{let x=sel();if(!x)return;x.c[key]=key==='gain'?gain(+e.target.value):+e.target.value;updateEditor()};
+$('seek').oninput = event => {
+  if (playing || starting) stop();
+  setPlayhead(+event.target.value);
+};
+$('timeline-scroll').oninput = event => { $('timeline').scrollLeft = +event.target.value; };
+$('timeline').addEventListener('scroll', updateScrollControl);
+new ResizeObserver(updateScrollControl).observe($('timeline'));
+$('clip-select').onchange = event => {
+  selected = event.target.value || null;
+  updateEditor();
+  redraw();
+};
+
+function addAudioTrack(name, buffer, at) {
+  const track = mkTrack(name);
+  const item = clip(buffer, at);
+  track.clips.push(item);
+  tracks.push(track);
+  selected = item.id;
+  render();
+}
+
+$('import').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+  try {
+    const buffer = await audioContext().decodeAudioData(await file.arrayBuffer());
+    addAudioTrack(file.name, buffer, playhead);
+    msg('Imported ' + file.name);
+  } catch (error) {
+    msg('Audio import failed. Try a WAV or MP3 file.');
+  }
+};
+
+function releaseMicrophone(capture) {
+  capture?.getTracks().forEach(track => track.stop());
+}
+
+function resetRecording() {
+  $('record').disabled = false;
+  $('stoprec').disabled = true;
+}
+
+async function recordMicrophone() {
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    msg('Microphone recording is unavailable here. Use HTTPS or localhost, or import an audio file.');
+    return;
+  }
+  const generation = ++recordingGeneration;
+  let capture;
+  $('record').disabled = true;
+  msg('Waiting for microphone permission.');
+  try {
+    const audio = audioContext();
+    capture = await navigator.mediaDevices.getUserMedia({audio:true});
+    if (generation !== recordingGeneration) {
+      releaseMicrophone(capture);
+      return;
+    }
+    const recording = new MediaRecorder(capture);
+    const chunks = [];
+    const start = playhead;
+    stream = capture;
+    recorder = recording;
+    recording.addEventListener('dataavailable', event => {
+      if (event.data.size) chunks.push(event.data);
+    });
+    recording.addEventListener('error', () => {
+      recordingGeneration++;
+      releaseMicrophone(capture);
+      recorder = null;
+      stream = null;
+      resetRecording();
+      msg('Microphone recording failed. Try recording again or import an audio file.');
+    }, {once:true});
+    recording.addEventListener('stop', async () => {
+      releaseMicrophone(capture);
+      recorder = null;
+      stream = null;
+      if (generation !== recordingGeneration) return;
+      try {
+        const file = await new Blob(chunks,{type:recording.mimeType}).arrayBuffer();
+        const buffer = await audio.decodeAudioData(file);
+        if (generation !== recordingGeneration) return;
+        addAudioTrack('Mic recording', buffer, start);
+        msg('Recording added as a new track.');
+      } catch {
+        msg('The browser could not read the recording. Record in another app and import the audio.');
+      } finally {
+        if (generation === recordingGeneration) resetRecording();
+      }
+    }, {once:true});
+    recording.start();
+    $('stoprec').disabled = false;
+    msg('Recording. Select Stop recording to finish.');
+  } catch {
+    releaseMicrophone(capture);
+    if (generation !== recordingGeneration) return;
+    recorder = null;
+    stream = null;
+    resetRecording();
+    msg('Microphone unavailable. Check browser permission or import an audio file.');
+  }
+}
+
+$('record').onclick = recordMicrophone;
+$('stoprec').onclick = () => {
+  if (recorder?.state === 'recording') {
+    $('stoprec').disabled = true;
+    recorder.stop();
+  }
+};
+$('bpm').onchange = render;
+$('snap').onchange = updateSeek;
+
+function stopBackgroundAudio() {
+  if (playing || starting) stop();
+  if (recorder?.state === 'recording') {
+    recorder.stop();
+    releaseMicrophone(stream);
+  } else if (!recorder && $('record').disabled) {
+    recordingGeneration++;
+    resetRecording();
+  }
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stopBackgroundAudio();
+});
+window.addEventListener('pagehide', stopBackgroundAudio);
+loadDemo();
+</script></body></html>

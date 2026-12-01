@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/brand/waveform.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="catalogue.css">
+<link rel="stylesheet" href="studio/studio.css">
 <script type="module" src="shell.js"></script>
 <script type="module" src="catalogue.js"></script>
 <script type="module" src="site.js"></script>
@@ -65,23 +66,8 @@
       <p class="eyebrow">Interactive audio labs</p>
       <h2 id="studio-heading">Virtual studio</h2>
       <p class="section-intro">Listen to a demo or load your own audio. Adjust the controls, compare with bypass and hear what changes.</p>
-      <div class="console">
-        <div class="lab-picker" role="group" aria-label="Choose an audio lab">
-          <button type="button" data-lab="eq" aria-pressed="true">EQ</button><button type="button" data-lab="compressor" aria-pressed="false">Compressor</button><button type="button" data-lab="gate" aria-pressed="false">Noise gate</button><button type="button" data-lab="limiter" aria-pressed="false">Limiter</button>
-        </div>
-        <div class="console-body">
-          <div class="lab-head"><div><h3 id="lab-title"></h3><p id="lab-description"></p></div><label class="bypass"><input id="bypass" type="checkbox"> Bypass</label></div>
-          <figure class="graph"><canvas id="graph" aria-hidden="true"></canvas><figcaption id="graph-caption"></figcaption></figure>
-          <div class="parameters" id="parameters"></div>
-          <div class="transport">
-            <button id="play" class="button primary" type="button">Play audio</button>
-            <label>Source <select id="source"><option value="demo">Studio demo</option></select></label>
-            <label class="upload">Load audio <input id="upload" type="file" accept="audio/*"></label>
-            <label class="volume">Listening volume <input id="volume" type="range" min="0" max="1" step=".01" value=".35"></label>
-          </div>
-          <p class="audio-status" id="audio-status" role="status">Audio starts when you press Play audio.</p>
-        </div>
-      </div>
+      <a class="button outline studio-browse" href="studio.html">Browse all studio tools</a>
+      <div id="lab-panel"></div>
       <noscript><p>Enable JavaScript to use the audio labs.</p></noscript>
     </div>
   </section>

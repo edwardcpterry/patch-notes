@@ -1,0 +1,273 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patch Notes — Synth Engine</title><style>
+:root{--bg:#071e1d;--panel:#13312f;--edge:#50736c;--mint:#8fe0c8;--cream:#faf7f0;--peach:#f2c6a6;--muted:#b0c6be}*{box-sizing:border-box}body{margin:0;background:#071817;color:var(--cream);font:14px system-ui,Arial,sans-serif}.shell{max-width:1500px;margin:auto;padding:16px}.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#173d39;border:1px solid var(--edge);border-radius:14px;padding:16px 22px;margin-bottom:14px}.brand{font-size:27px;font-weight:800;letter-spacing:-.6px}.sub{font-size:17px;color:#c9e2d8}.preset{margin-left:auto;background:#0b2422;border:1px solid var(--edge);color:white;padding:10px 16px;border-radius:8px}.grid{display:grid;grid-template-columns:1.15fr 1.25fr 1fr;gap:12px}.panel{background:linear-gradient(145deg,#1b413d,#102b29);border:1px solid var(--edge);border-radius:12px;padding:15px;min-width:0;box-shadow:0 8px 20px #0003}.panel h2{font-size:17px;margin:0 0 14px;border-bottom:1px solid #54776f;padding-bottom:10px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.control{display:flex;flex-direction:column;gap:5px;min-width:0}.control label{font-size:12px;color:#d6e6e0}.control output{color:var(--mint);font-size:12px;min-height:17px}input[type=range]{width:100%;accent-color:var(--mint);cursor:pointer}select,button{background:#0a2523;color:var(--cream);border:1px solid #688a82;border-radius:7px;padding:8px;min-width:0}button{cursor:pointer}button:hover{background:#2a5950}.toggle.active{background:#a0e2ce;color:#102e2b}.wide{grid-column:span 2}.full{grid-column:1/-1}.display{background:#0a2322;border:1px solid #496d65;border-radius:8px;width:100%;height:110px;display:block;margin-bottom:12px}.route{display:grid;grid-template-columns:1fr 1fr 90px;gap:6px;align-items:center;margin:8px 0}.route label{font-size:12px}.route select{width:100%}.keyboard-area{grid-column:1/-1;display:grid;grid-template-columns:180px 1fr 150px;gap:12px}.keys{position:relative;height:190px;min-width:420px;display:flex;touch-action:none;user-select:none}.white{flex:1;background:linear-gradient(#fff,#dbe3df);border:1px solid #22322f;border-radius:0 0 5px 5px;position:relative;cursor:pointer;padding:0}.white.pressed{background:#9be2cd}.black{position:absolute;z-index:2;width:3.65%;height:60%;background:linear-gradient(#172a2b,#050e0f);border:1px solid #34433f;border-radius:0 0 4px 4px;cursor:pointer;padding:0}.black.pressed{background:#4f9f8b}.keylabel{position:absolute;bottom:8px;left:5px;color:#4b5e58;font-size:10px}.meters{display:flex;gap:8px;align-items:end;height:105px}.meter{width:24px;height:100px;background:#071715;border:1px solid #506b62;display:flex;align-items:end;padding:3px}.bar{width:100%;height:0;background:linear-gradient(to top,#50db9b,#f0e26a)}.small{font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.foot{margin-top:14px;color:#aac4ba;font-size:12px}.focus:focus-visible,button:focus-visible{outline:2px solid var(--peach)}@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.keyboard-area{grid-template-columns:1fr}.keys{height:145px}}@media(max-width:650px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{font-size:23px}}
+.keyboard-area{margin-bottom:4px}.keyboard-area>.panel:nth-child(2){overflow-x:auto}.keys button:focus-visible{outline:3px solid #9b6122;outline-offset:-3px}#status{font-weight:700;color:var(--mint);margin-top:12px}</style>
+<link rel="stylesheet" href="../tool-page.css">
+<script type="module" src="../tool-page.js"></script>
+</head><body data-studio-tool="synth-engine"><main class="shell"><header class="top"><div class="brand">∿ Patch Notes</div><div class="sub">Synth Engine <span class="small">/ subtractive synthesiser</span></div><select class="preset" id="preset" aria-label="Preset"><option value="pad">Classic Analog Pad</option><option value="bass">Deep Bass</option><option value="pluck">Soft Pluck</option><option value="lead">Bright Lead</option></select><div class="actions"><button id="start">Enable Audio</button><button id="panic">Stop All</button></div></header><section class="grid"><div class="keyboard-area"><div class="panel"><h2>GLOBAL</h2><div class="controls" style="grid-template-columns:1fr 1fr"><div class="control"><label for="transpose">Transpose</label><input id="transpose" type="range" min="-24" max="24" value="0"><output data-for="transpose" data-unit=" st"></output></div><div class="control"><label for="master">Master</label><input id="master" type="range" min="0" max="100" value="65"><output data-for="master" data-unit="%"></output></div></div><p class="small">Computer keys: A–K, W E T Y U. Octave: Z / X.</p><div id="status" class="small" role="status">Audio off</div></div><div class="panel"><h2>KEYBOARD <span class="small" id="octLabel">C4–B5</span></h2><p class="small">Click or tap the keys to play. Computer keyboard: A S D F G H J K and W E T Y U.</p><div id="keyboard" class="keys" aria-label="Playable two-octave keyboard"></div></div><div class="panel"><h2>OUTPUT</h2><div class="meters"><div class="meter"><div class="bar" id="meterL"></div></div><div class="meter"><div class="bar" id="meterR"></div></div><div class="small">Stereo<br>Output</div></div><p class="small">Use headphones and start at a low volume.</p></div></div><div class="panel"><h2>OSCILLATOR A</h2><div class="controls"><div class="control wide"><label for="wave">Waveform</label><select id="wave"><option value="sawtooth">Sawtooth</option><option value="sine">Sine</option><option value="square">Square</option><option value="triangle">Triangle</option></select></div><div class="control"><label for="octave">Octave</label><select id="octave"><option value="-2">−2</option><option value="-1">−1</option><option value="0" selected>0</option><option value="1">+1</option><option value="2">+2</option></select></div><div class="control"><label for="semi">Semitones</label><input id="semi" type="range" min="-12" max="12" value="0"><output data-for="semi"></output></div><div class="control"><label for="fine">Fine tune</label><input id="fine" type="range" min="-50" max="50" value="0"><output data-for="fine" data-unit=" cents"></output></div><div class="control"><label for="level">Level</label><input id="level" type="range" min="0" max="100" value="85"><output data-for="level" data-unit="%"></output></div></div><h2 style="margin-top:18px">UNISON</h2><div class="controls"><div class="control"><label for="voices">Voices</label><select id="voices"><option>1</option><option>2</option><option selected>4</option><option>6</option></select></div><div class="control"><label for="detune">Detune</label><input id="detune" type="range" min="0" max="50" value="13"><output data-for="detune" data-unit=" cents"></output></div><div class="control"><label for="spread">Stereo spread</label><input id="spread" type="range" min="0" max="100" value="70"><output data-for="spread" data-unit="%"></output></div></div></div>
+<div class="panel"><h2>FILTER</h2><canvas id="filterGraph" class="display" width="600" height="170" aria-label="Illustrative filter response"></canvas><div class="controls"><div class="control wide"><label for="filterType">Filter type</label><select id="filterType"><option value="lowpass">Low-pass</option><option value="highpass">High-pass</option><option value="bandpass">Band-pass</option><option value="notch">Notch</option></select></div><div class="control"><label for="cutoff">Cutoff</label><input id="cutoff" type="range" min="0" max="100" value="72"><output data-for="cutoff"></output></div><div class="control"><label for="res">Resonance</label><input id="res" type="range" min="0" max="100" value="25"><output data-for="res"></output></div><div class="control"><label for="envAmount">Env amount</label><input id="envAmount" type="range" min="-100" max="100" value="30"><output data-for="envAmount" data-unit="%"></output></div><div class="control"><label for="drive">Drive</label><input id="drive" type="range" min="0" max="100" value="0"><output data-for="drive" data-unit="%"></output></div></div><p class="small">Filter display is illustrative, not a calibrated frequency-response measurement.</p></div>
+<div class="panel"><h2>AMP ENVELOPE</h2><canvas id="envGraph" class="display" width="600" height="170" aria-label="ADSR amplitude envelope"></canvas><div class="controls"><div class="control"><label for="attack">Attack</label><input id="attack" type="range" min="0" max="3000" value="70"><output data-for="attack" data-unit=" ms"></output></div><div class="control"><label for="decay">Decay</label><input id="decay" type="range" min="0" max="3000" value="700"><output data-for="decay" data-unit=" ms"></output></div><div class="control"><label for="sustain">Sustain</label><input id="sustain" type="range" min="0" max="100" value="70"><output data-for="sustain" data-unit="%"></output></div><div class="control"><label for="release">Release</label><input id="release" type="range" min="0" max="4000" value="1800"><output data-for="release" data-unit=" ms"></output></div></div></div>
+<div class="panel"><h2>MODULATION MATRIX</h2><div class="route"><label for="route1">LFO 1 →</label><select id="route1"><option value="cutoff">Filter cutoff</option><option value="pitch">Oscillator pitch</option><option value="gain">Oscillator level</option><option value="none">Off</option></select><input id="depth1" type="range" min="-100" max="100" value="25" aria-label="LFO 1 depth"></div><div class="route"><label for="route2">LFO 2 →</label><select id="route2"><option value="gain">Oscillator level</option><option value="cutoff">Filter cutoff</option><option value="pitch">Oscillator pitch</option><option value="none">Off</option></select><input id="depth2" type="range" min="-100" max="100" value="0" aria-label="LFO 2 depth"></div><p class="small">Routes update notes while they play. Modulation depth is bipolar.</p></div>
+<div class="panel"><h2>LFO 1</h2><canvas id="lfoGraph1" class="display" width="600" height="130" aria-label="LFO 1 waveform"></canvas><div class="controls"><div class="control"><label for="lfoWave1">Wave</label><select id="lfoWave1"><option value="sine">Sine</option><option value="triangle">Triangle</option><option value="square">Square</option><option value="sawtooth">Saw</option></select></div><div class="control"><label for="lfoRate1">Rate</label><input id="lfoRate1" type="range" min="1" max="200" value="15"><output data-for="lfoRate1"></output></div></div></div>
+<div class="panel"><h2>LFO 2</h2><canvas id="lfoGraph2" class="display" width="600" height="130" aria-label="LFO 2 waveform"></canvas><div class="controls"><div class="control"><label for="lfoWave2">Wave</label><select id="lfoWave2"><option value="triangle">Triangle</option><option value="sine">Sine</option><option value="square">Square</option><option value="sawtooth">Saw</option></select></div><div class="control"><label for="lfoRate2">Rate</label><input id="lfoRate2" type="range" min="1" max="200" value="40"><output data-for="lfoRate2"></output></div></div></div>
+</section><p class="foot">Patch Notes Virtual Studio • Original educational synthesiser • Web Audio API • Runs locally in a modern browser. This is a functional subtractive synth, not an emulation of Logic Pro or Alchemy.</p></main><script>
+'use strict';const $=id=>document.getElementById(id),num=id=>Number($(id).value);let ctx, master, analyser, oct = 4;
+const notes = new Map();
+const pendingNotes = new Map();
+const sounding = new Set();
+const pointers = new Map();
+function hz(n){return 440*Math.pow(2,(n-69)/12)}function cutoff(){return 35*Math.pow(20000/35,num('cutoff')/100)}function value(id){let n=num(id);if(id==='cutoff')return Math.round(cutoff())+' Hz';if(id.startsWith('lfoRate'))return (n/10).toFixed(1)+' Hz';if(id==='res')return (n/10).toFixed(1);return n+(document.querySelector(`[data-for="${id}"]`)?.dataset.unit||'')}function refresh(){document.querySelectorAll('output[data-for]').forEach(o=>o.textContent=value(o.dataset.for));drawAll();if(master)master.gain.setTargetAtTime(num('master')/100*.28,ctx.currentTime,.015)}function drawLine(canvas,pts,fill=false){let c=$(canvas),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);g.strokeStyle='#34534e';g.lineWidth=1;for(let i=1;i<8;i++){g.beginPath();g.moveTo(i*w/8,0);g.lineTo(i*w/8,h);g.stroke()}for(let i=1;i<4;i++){g.beginPath();g.moveTo(0,i*h/4);g.lineTo(w,i*h/4);g.stroke()}g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x*w,(1-y)*h):g.moveTo(x*w,(1-y)*h));if(fill){g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fillStyle='#f2c6a626';g.fill()}g.strokeStyle='#f2c6a6';g.lineWidth=4;g.stroke()}
+function drawAll(){let a=num('attack')/3000,d=num('decay')/3000,r=num('release')/4000,s=num('sustain')/100;let total=.1+a+d+1+r;let xs=[0,.1,.1+a,.1+a+d,.1+a+d+1,total].map(v=>v/total);drawLine('envGraph',[[xs[0],0],[xs[1],0],[xs[2],1],[xs[3],s],[xs[4],s],[xs[5],0]],true);let f=cutoff(),ft=$('filterType').value,res=num('res')/100;let p=Array.from({length:151},(_,i)=>{let x=i/150,fr=30*Math.pow(20000/30,x),q=fr/f;let y=ft==='lowpass'?1/(1+q*q*q*q):ft==='highpass'?q*q*q*q/(1+q*q*q*q):ft==='bandpass'?Math.exp(-Math.pow(Math.log2(q)*2,2)):1-.9*Math.exp(-Math.pow(Math.log2(q)*3,2));y=Math.min(1,Math.max(0,y+res*.22*Math.exp(-Math.pow(Math.log2(q)*4,2))));return[x,.09+.83*y]});drawLine('filterGraph',p,true);for(let k=1;k<=2;k++){let wave=$('lfoWave'+k).value;let pts=Array.from({length:201},(_,i)=>{let x=i/200,t=x*2*Math.PI*2,y=wave==='sine'?Math.sin(t):wave==='triangle'?2/Math.PI*Math.asin(Math.sin(t)):wave==='square'?(Math.sin(t)>=0?1:-1):2*(x*2-Math.floor(x*2+.5));return[x,.5+.36*y]});drawLine('lfoGraph'+k,pts)}}
+async function enable() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain();
+    master.gain.value = num('master') / 100 * .28;
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 512;
+    master.connect(analyser);
+    analyser.connect(ctx.destination);
+    meters();
+  }
+  if (ctx.state !== 'running') await ctx.resume();
+  $('start').textContent = 'Audio On';
+}
+
+function audioError(error) {
+  $('status').textContent = 'Audio unavailable: ' + error.message;
+}
+
+function lfoVal(w,t){let p=t%1;return w==='sine'?Math.sin(2*Math.PI*p):w==='triangle'?1-4*Math.abs(p-.5):w==='square'?(p<.5?1:-1):2*p-1}function modValue(dest,t){let sum=0;for(let i=1;i<=2;i++){if($('route'+i).value===dest)sum+=lfoVal($('lfoWave'+i).value,t*num('lfoRate'+i)/10)*num('depth'+i)/100}return sum}
+function noteElement(midi) {
+  return $('keyboard').querySelector(`[data-note="${midi}"]`);
+}
+
+function noteFrequency(midi) {
+  return hz(midi + num('transpose') + num('octave') * 12 + num('semi'));
+}
+
+async function on(midi, key) {
+  if (notes.has(key) || pendingNotes.has(key)) return;
+  const request = {};
+  pendingNotes.set(key, request);
+  try {
+    await enable();
+  } catch (error) {
+    if (pendingNotes.get(key) === request) {
+      pendingNotes.delete(key);
+      audioError(error);
+    }
+    return;
+  }
+  if (pendingNotes.get(key) !== request) return;
+  pendingNotes.delete(key);
+
+  const now = ctx.currentTime;
+  const frequency = noteFrequency(midi);
+  const voiceCount = num('voices');
+  const vca = ctx.createGain();
+  const drive = ctx.createWaveShaper();
+  const driveAmount = num('drive') / 100 * 18;
+  drive.curve = Float32Array.from({length: 1024}, (_, i) => {
+    const x = i / 511.5 - 1;
+    return (1 + driveAmount) * x / (1 + driveAmount * Math.abs(x));
+  });
+  drive.oversample = '2x';
+
+  const attack = Math.max(.005, num('attack') / 1000);
+  const decay = Math.max(.005, num('decay') / 1000);
+  const sustain = num('sustain') / 100;
+  vca.gain.setValueAtTime(0, now);
+  vca.gain.linearRampToValueAtTime(1, now + attack);
+  vca.gain.linearRampToValueAtTime(sustain, now + attack + decay);
+  vca.connect(drive);
+  drive.connect(master);
+
+  const voices = [];
+  for (let i = 0; i < voiceCount; i++) {
+    const oscillator = ctx.createOscillator();
+    const filter = ctx.createBiquadFilter();
+    const panner = ctx.createStereoPanner();
+    const level = ctx.createGain();
+    const position = voiceCount === 1 ? 0 : i / (voiceCount - 1) * 2 - 1;
+    oscillator.type = $('wave').value;
+    oscillator.frequency.value = frequency;
+    oscillator.detune.value = num('fine') + position * num('detune');
+    filter.type = $('filterType').value;
+    filter.frequency.value = cutoff();
+    filter.Q.value = .6 + num('res') / 100 * 18;
+    panner.pan.value = position * num('spread') / 100;
+    level.gain.value = num('level') / 100 / voiceCount;
+    oscillator.connect(filter);
+    filter.connect(panner);
+    panner.connect(level);
+    level.connect(vca);
+    oscillator.start(now);
+    voices.push({ oscillator, filter, panner, level, position });
+  }
+
+  const state = { voices, vca, drive, midi, started: now, attack, decay, sustain };
+  notes.set(key, state);
+  sounding.add(state);
+  voices[0].oscillator.onended = () => cleanUp(state);
+  noteElement(midi)?.classList.add('pressed');
+  $('status').textContent = 'Audio enabled — play the keyboard';
+  state.interval = setInterval(() => updateNote(state), 30);
+}
+
+function updateNote(state) {
+  const now = ctx.currentTime;
+  const time = now - state.started;
+  const pitchMod = modValue('pitch', time);
+  const levelMod = Math.max(0, Math.min(2, 1 + modValue('gain', time)));
+  const cutoffMod = modValue('cutoff', time);
+  const shape = Math.min(1, time / state.attack);
+  const filterFrequency = cutoff() * Math.pow(2, cutoffMod * 4 + num('envAmount') / 100 * shape * 3);
+
+  for (const { oscillator, filter, panner, level, position } of state.voices) {
+    if (oscillator.type !== $('wave').value) oscillator.type = $('wave').value;
+    if (filter.type !== $('filterType').value) filter.type = $('filterType').value;
+    oscillator.frequency.setTargetAtTime(noteFrequency(state.midi), now, .02);
+    oscillator.detune.setTargetAtTime(num('fine') + position * num('detune') + pitchMod * 200, now, .02);
+    filter.frequency.setTargetAtTime(Math.min(20000, Math.max(30, filterFrequency)), now, .02);
+    filter.Q.setTargetAtTime(.6 + num('res') / 100 * 18, now, .03);
+    panner.pan.setTargetAtTime(position * num('spread') / 100, now, .02);
+    level.gain.setTargetAtTime(num('level') / 100 / state.voices.length * levelMod, now, .02);
+  }
+}
+
+function cleanUp(state) {
+  if (!sounding.delete(state)) return;
+  clearInterval(state.interval);
+  state.drive.disconnect();
+  state.vca.disconnect();
+  for (const { oscillator, filter, panner, level } of state.voices) {
+    oscillator.disconnect();
+    filter.disconnect();
+    panner.disconnect();
+    level.disconnect();
+  }
+}
+
+function off(key) {
+  pendingNotes.delete(key);
+  const state = notes.get(key);
+  if (!state) return;
+  notes.delete(key);
+  clearInterval(state.interval);
+  const now = ctx.currentTime;
+  const release = Math.max(.01, num('release') / 1000);
+  const elapsed = now - state.started;
+  const attackLevel = elapsed / state.attack;
+  const decayFraction = (elapsed - state.attack) / state.decay;
+  const envelope = state.vca.gain;
+  const heldLevel = elapsed < state.attack
+    ? attackLevel
+    : 1 + (state.sustain - 1) * Math.min(1, decayFraction);
+  if (typeof envelope.cancelAndHoldAtTime === 'function') {
+    envelope.cancelAndHoldAtTime(now);
+  } else {
+    envelope.cancelScheduledValues(now);
+    envelope.setValueAtTime(heldLevel, now);
+  }
+  envelope.linearRampToValueAtTime(0, now + release);
+  for (const { oscillator } of state.voices) oscillator.stop(now + release + .04);
+  if (![...notes.values()].some(note => note.midi === state.midi)) {
+    noteElement(state.midi)?.classList.remove('pressed');
+  }
+}
+
+function panic() {
+  pendingNotes.clear();
+  notes.clear();
+  pointers.clear();
+  for (const state of sounding) {
+    cleanUp(state);
+    for (const { oscillator } of state.voices) oscillator.stop();
+  }
+  $('keyboard').querySelectorAll('.pressed').forEach(key => key.classList.remove('pressed'));
+  $('status').textContent = ctx ? 'All notes stopped' : 'Audio off';
+}
+
+function meters(){let data=new Uint8Array(analyser.frequencyBinCount);function tick(){analyser.getByteFrequencyData(data);let v=Math.sqrt(data.reduce((s,n)=>s+n*n,0)/data.length)/255*100;$('meterL').style.height=Math.min(100,v*2.1)+'%';$('meterR').style.height=Math.min(100,v*1.9)+'%';requestAnimationFrame(tick)}tick()}
+function keyboard() {
+  const root = $('keyboard');
+  const labels = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'];
+  let whites = 0;
+  for (let i = 0; i < 24; i++) {
+    const name = labels[i % 12];
+    const black = name.includes('♯');
+    const key = document.createElement('button');
+    key.type = 'button';
+    key.className = black ? 'black' : 'white';
+    key.dataset.note = 60 + i;
+    const noteName = name + (4 + Math.floor(i / 12));
+    key.setAttribute('aria-label', noteName);
+    if (black) {
+      key.style.left = `calc(${whites * 100 / 14}% - 1.825%)`;
+    } else {
+      whites++;
+      if (name === 'C') {
+        const label = document.createElement('span');
+        label.className = 'keylabel';
+        label.textContent = noteName;
+        key.append(label);
+      }
+    }
+    key.addEventListener('keydown', event => {
+      if (!['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      if (!event.repeat) void on(60 + i, 'focus' + i);
+    });
+    key.addEventListener('keyup', event => {
+      if (!['Enter', ' '].includes(event.key)) return;
+      event.preventDefault();
+      off('focus' + i);
+    });
+    key.addEventListener('blur', () => off('focus' + i));
+    key.addEventListener('click', async event => {
+      if (event.detail !== 0) return;
+      const id = 'activation' + i;
+      await on(60 + i, id);
+      if (notes.has(id)) setTimeout(() => off(id), 180);
+    });
+    root.append(key);
+  }
+  root.addEventListener('pointerdown', event => {
+    const key = event.target.closest('[data-note]');
+    if (!key || event.button !== 0) return;
+    event.preventDefault();
+    const midi = Number(key.dataset.note);
+    pointers.set(event.pointerId, midi);
+    root.setPointerCapture(event.pointerId);
+    void on(midi, 'pointer' + event.pointerId);
+  });
+  root.addEventListener('pointermove', event => {
+    if (!pointers.has(event.pointerId)) return;
+    const key = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-note]');
+    const midi = key && root.contains(key) ? Number(key.dataset.note) : null;
+    if (midi === pointers.get(event.pointerId)) return;
+    const id = 'pointer' + event.pointerId;
+    off(id);
+    pointers.set(event.pointerId, midi);
+    if (midi !== null) void on(midi, id);
+  });
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    root.addEventListener(name, event => {
+      if (pointers.delete(event.pointerId)) off('pointer' + event.pointerId);
+    });
+  }
+}
+
+const mapping={'a':0,'w':1,'s':2,'e':3,'d':4,'f':5,'t':6,'g':7,'y':8,'h':9,'u':10,'j':11,'k':12};document.addEventListener('keydown',e=>{if(e.defaultPrevented||e.repeat||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;let k=e.key.toLowerCase();if(k==='z'){oct=Math.max(1,oct-1);$('octLabel').textContent='Computer octave C'+oct;return}if(k==='x'){oct=Math.min(7,oct+1);$('octLabel').textContent='Computer octave C'+oct;return}if(mapping[k]!==undefined){e.preventDefault();on(12*(oct+1)+mapping[k],'key'+k)}});document.addEventListener('keyup',e=>off('key'+e.key.toLowerCase()));window.addEventListener('blur', panic);
+window.addEventListener('pagehide', panic);
+document.addEventListener('visibilitychange', () => { if (document.hidden) panic(); });
+$('start').addEventListener('click', async () => {
+  try {
+    await enable();
+    $('status').textContent = 'Audio enabled — play the keyboard';
+  } catch (error) {
+    audioError(error);
+  }
+});
+$('panic').addEventListener('click',panic);document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',refresh));$('preset').addEventListener('change',()=>{let p={pad:{wave:'sawtooth',cutoff:72,res:25,attack:350,decay:800,sustain:75,release:2100,voices:4,detune:13,spread:70},bass:{wave:'square',cutoff:42,res:20,attack:10,decay:320,sustain:55,release:250,voices:1,detune:0,spread:0},pluck:{wave:'triangle',cutoff:77,res:12,attack:5,decay:250,sustain:0,release:350,voices:2,detune:6,spread:30},lead:{wave:'sawtooth',cutoff:85,res:28,attack:12,decay:140,sustain:85,release:180,voices:2,detune:9,spread:35}}[$('preset').value];Object.entries(p).forEach(([k,v])=>$(k).value=v);refresh()});keyboard();refresh();
+</script></body></html>

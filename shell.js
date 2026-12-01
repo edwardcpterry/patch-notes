@@ -5,7 +5,7 @@ const mark = '<img src="assets/brand/waveform.svg" width="42" height="42" alt=""
 const mainLinks = [
   ['Teaching resources', 'teaching-resources.html', 'catalogue'],
   ['Free resources', homePath + '#library'],
-  ['Virtual studio', homePath + '#studio'],
+  ['Virtual studio', 'studio.html', 'studio'],
   ['Knowledge hub', homePath + '#hub'],
   ['About', homePath + '#about'],
   ['Contact', 'contact.html', 'contact']

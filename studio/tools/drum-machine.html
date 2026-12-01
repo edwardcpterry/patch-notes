@@ -1,0 +1,124 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patch Notes · Drum Machine</title><style>:root{--bg:#0b2523;--panel:#143c36;--line:#3b6b62;--mint:#9ce7d0;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:14px system-ui,sans-serif}main{max-width:1180px;margin:auto;padding:18px}h1{font-size:28px;margin:8px 0}h2{font-size:17px;margin:0 0 12px}small,.hint{color:#b5cec6}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}header,.controls,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}button,select,input[type=number]{background:#24564c;border:1px solid #65958a;border-radius:8px;color:var(--cream);font:inherit;padding:10px;cursor:pointer}button.active{background:var(--mint);color:#0d2926}button:focus-visible,input:focus-visible{outline:2px solid var(--yellow)}input[type=range]{accent-color:var(--mint)}.gridwrap{overflow-x:auto}.sequence{min-width:825px}.track{display:grid;grid-template-columns:130px repeat(16,minmax(36px,1fr));gap:5px;align-items:center;margin:9px 0}.trackname{display:flex;flex-direction:column;gap:4px}.trackname strong{font-size:13px}.trackname button{padding:4px 7px;font-size:11px;width:max-content}.step{height:56px;padding:0;position:relative;border:1px solid #54766e;background:#23463f;border-radius:7px;touch-action:manipulation}.step.on{background:#6cc9b0;color:#082521}.step.accent{background:var(--yellow);color:#082521}.step.beat{border-left:3px solid #b2b3a2}.step.playing{outline:3px solid var(--peach);outline-offset:1px}.step span{font-size:11px;position:absolute;bottom:4px;right:6px;opacity:.85}.step b{font-size:18px}.controls label{display:flex;align-items:center;gap:7px}.controls output{min-width:32px;color:var(--yellow)}.pattern{min-width:52px}.legend{display:flex;gap:15px;flex-wrap:wrap}.swatch{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}@media(max-width:650px){main{padding:9px}.two{grid-template-columns:1fr}h1{font-size:23px}.panel{padding:11px}}canvas{width:100%;height:100px;background:#0b2926;border-radius:8px;border:1px solid #3b6b62}#status{color:var(--yellow);min-height:20px} .step.reduced{outline:1px dashed #f4d88a;outline-offset:-3px} #song button{white-space:nowrap}
+.sequence{min-width:calc(130px + 49px * var(--steps, 16))}
+.track{grid-template-columns:130px repeat(var(--steps, 16),minmax(44px,1fr))}
+.trackname button{min-height:34px}
+.gridwrap{padding:3px;scrollbar-color:var(--line) var(--bg)}
+.gridwrap:focus-visible,.step:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+#song .section-bars{display:flex;align-items:center;gap:.4rem;margin-top:.4rem}
+</style>
+<link rel="stylesheet" href="../tool-page.css">
+<script type="module" src="../tool-page.js"></script>
+</head>
+<body data-studio-tool="drum-machine">
+<main><header><div><small>PATCH NOTES · MUSIC EDUCATION, MADE CREATIVE</small><h1>Drum Machine & Step Sequencer</h1><small>Rhythm · velocity · swing · patterns · arrangement</small></div><span>STUDIO / RHYTHM</span></header><section class="panel"><div class="controls"><button id="play">▶ Play</button><button id="stop">■ Stop</button><label>Tempo <input id="tempo" type="range" min="60" max="180" value="110"><output id="tempov">110</output> BPM</label><label>Swing <input id="swing" type="range" min="0" max="65" value="0"><output id="swingv">0</output>%</label><label>Master <input id="master" type="range" min="0" max="100" value="75"><output id="masterv">75</output>%</label></div><p id="status" role="status">Tap a step to add or remove a hit. Use Accent mode for velocity and Probability mode for chance-based triggering. Switch between 16 and 32 steps.</p></section><section class="panel"><div class="row" style="justify-content:space-between"><h2>16 / 32-step pattern</h2><div class="controls"><label><input id="accentMode" type="checkbox"> Accent edit mode</label><label><input id="probMode" type="checkbox"> Probability edit mode</label><label>Steps <select id="steps"><option value="16">16</option><option value="32">32</option></select></label><button id="clear">Clear pattern</button><button id="random">Generate variation</button></div></div><div class="gridwrap" tabindex="0" role="region" aria-label="Step sequencer grid"><div class="sequence" id="sequence"></div></div><div class="legend"><span><i class="swatch" style="background:#23463f"></i>Off</span><span><i class="swatch" style="background:#6cc9b0"></i>Normal velocity</span><span><i class="swatch" style="background:#f4d88a"></i>Accent</span><span><i class="swatch" style="outline:2px solid #f2c6a6"></i>Current step</span></div></section><div class="two"><section class="panel"><h2>Pattern bank</h2><div class="row" id="patterns"></div><p class="hint">Four independent patterns. Sixteen steps make one bar of 4/4, and 32 steps make two. Tap a step in Probability mode to reduce its chance of playing in 25% increments.</p><div class="row"><button id="copy">Copy current pattern to…</button><select id="copyTarget" aria-label="Destination pattern"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div></section><section class="panel"><h2>Drum kits & sound shaping</h2><div class="controls"><label>Kit <select id="kit"><option value="electronic">Electronic</option><option value="acoustic">Acoustic-inspired</option><option value="retro">Retro / 8-bit</option></select></label></div><div class="controls"><label>Kick pitch <input id="kickPitch" type="range" min="35" max="110" value="58"><output id="kickPitchv">58</output> Hz</label><label>Hat decay <input id="hatDecay" type="range" min="20" max="250" value="80"><output id="hatDecayv">80</output> ms</label></div><p class="hint">Kick, snare, closed hat and clap are generated using Web Audio—no external samples required.</p></section></div><section class="panel"><h2>Song arranger</h2><div class="controls"><label><input type="checkbox" id="songMode"> Play song arrangement</label><button id="addSection">+ Add section</button><button id="removeSection">Remove last section</button><button id="resetSong">Reset song</button></div><p class="hint">Each section repeats one pattern. Tap the section button to change the pattern and set the number of repeats.</p><div id="song" class="controls" style="align-items:stretch;gap:10px;flex-wrap:wrap"></div></section><section class="panel"><h2>Live output waveform</h2><canvas id="scope" width="1000" height="140" aria-label="Live output waveform"></canvas><div class="controls" style="margin-top:12px"><button id="export">Export WAV</button><label>Export pattern <select id="exportPattern"><option value="current">Current pattern · four repeats</option><option value="sequence">Patterns A, B, C and D</option><option value="song">Song arrangement</option></select></label></div><p class="hint">The WAV uses the selected kit, tempo and swing. Hits with reduced probability are chosen again for each export.</p></section></main><script>
+'use strict';const $=id=>document.getElementById(id);const names=['Kick','Snare','Closed Hat','Clap'];const initial=[[[2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0],[0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],[[2,0,0,0,2,0,1,0,2,0,0,0,2,0,1,0],[0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0],[1,0,1,0,1,0,1,1,1,0,1,0,1,0,1,1],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0]],[[2,0,0,0,0,0,2,0,2,0,0,0,0,0,2,0],[0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0]],[[2,0,0,0,2,0,0,0,2,0,0,0,2,0,0,0],[0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0],[1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0],[0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0]]];let bank=initial.map(pattern=>pattern.map(row=>row.concat(Array(16).fill(0)))),prob=Array.from({length:4},()=>Array.from({length:4},()=>Array(32).fill(100))),song=[{pattern:0,bars:2},{pattern:1,bars:2},{pattern:2,bars:2},{pattern:3,bars:2}],songBar=0,stepCount=16,current=0,step=-1,running=false,ctx=null,master=null,analyser=null,timer=null,nextTime=0,nextStep=0,visualQueue=[],transportToken=0;const tempo=()=>+$('tempo').value,swing=()=>+$('swing').value/100;
+function paintStep(button, track, index) {
+  const velocity = bank[current][track][index];
+  const chance = prob[current][track][index];
+  button.className = 'step' + (velocity ? ' on' : '') + (velocity === 2 ? ' accent' : '') +
+    (index % 4 === 0 ? ' beat' : '') + (step === index ? ' playing' : '') + (chance < 100 ? ' reduced' : '');
+  button.setAttribute('aria-pressed', String(velocity !== 0));
+  button.setAttribute('aria-label', `${names[track]} step ${index + 1}, ${['off','normal','accent'][velocity]}, ${chance}% probability`);
+  button.innerHTML = '<b>' + (velocity === 2 ? '●' : velocity ? '•' : '') + '</b><span>' + (index+1) + '</span>' +
+    (chance < 100 ? '<em style="font-size:9px">' + chance + '%</em>' : '');
+}
+function render() {
+  const root = $('sequence');
+  root.replaceChildren();
+  root.style.setProperty('--steps', stepCount);
+  bank[current].forEach((line, track) => {
+    const row = document.createElement('div');
+    row.className = 'track';
+    const label = document.createElement('div');
+    label.className = 'trackname';
+    const title = document.createElement('strong');
+    title.textContent = names[track];
+    const audition = document.createElement('button');
+    audition.textContent = 'Audition';
+    audition.setAttribute('aria-label', 'Audition ' + names[track]);
+    audition.onclick = async () => {
+      const token = transportToken;
+      try {
+        await init();
+        if (token === transportToken) sound(ctx,master,track,ctx.currentTime+.02,1);
+      } catch (error) {
+        $('status').textContent = 'Audio could not start. ' + error.message;
+      }
+    };
+    label.append(title,audition);
+    row.append(label);
+    for (let index = 0; index < stepCount; index++) {
+      const button = document.createElement('button');
+      paintStep(button, track, index);
+      button.onclick = event => {
+        if ($('probMode').checked) {
+          prob[current][track][index] = (prob[current][track][index] + 100) % 125;
+        } else {
+          const velocity = line[index];
+          line[index] = $('accentMode').checked || event.shiftKey ? (velocity === 2 ? 1 : 2) : (velocity ? 0 : 1);
+        }
+        paintStep(button, track, index);
+      };
+      row.append(button);
+    }
+    root.append(row);
+  });
+  $('patterns').replaceChildren();
+  for (const [index, letter] of [...'ABCD'].entries()) {
+    const button = document.createElement('button');
+    button.className = 'pattern' + (index === current ? ' active' : '');
+    button.textContent = letter;
+    button.setAttribute('aria-pressed', String(index === current));
+    button.setAttribute('aria-label', 'Pattern ' + letter);
+    button.onclick = () => {
+      current = index;
+      render();
+      $('patterns').children[index].focus({preventScroll:true});
+    };
+    $('patterns').append(button);
+  }
+  renderSong();
+}
+function renderSong() {
+  const root = $('song');
+  root.replaceChildren();
+  song.forEach((part,index) => {
+    const section = document.createElement('div');
+    section.style.cssText = 'background:#1b4c43;border:1px solid #6b998b;border-radius:9px;padding:9px;min-width:116px';
+    const changePattern = document.createElement('button');
+    function labelPattern() {
+      changePattern.textContent = 'Section ' + (index+1) + ' · ' + 'ABCD'[part.pattern];
+    }
+    labelPattern();
+    changePattern.onclick = () => {
+      part.pattern = (part.pattern + 1) % 4;
+      labelPattern();
+    };
+    const row = document.createElement('label');
+    row.className = 'section-bars';
+    row.textContent = 'Repeats';
+    const repeats = document.createElement('input');
+    repeats.type = 'number';
+    repeats.min = 1;
+    repeats.max = 16;
+    repeats.value = part.bars;
+    repeats.setAttribute('aria-label', 'Section ' + (index + 1) + ' repeats');
+    repeats.style.width = '4rem';
+    repeats.onchange = () => {
+      part.bars = Math.min(16,Math.max(1,Math.round(+repeats.value || 1)));
+      repeats.value = part.bars;
+    };
+    row.append(repeats);
+    section.append(changePattern,row);
+    root.append(section);
+  });
+}
+function songPattern(bar){let cursor=0;for(let part of song){if(bar<cursor+part.bars)return part.pattern;cursor+=part.bars}return null}function noiseBuffer(c){let b=c.createBuffer(1,Math.floor(c.sampleRate*.35),c.sampleRate),d=b.getChannelData(0),seed=19293;for(let i=0;i<d.length;i++){seed=(1664525*seed+1013904223)>>>0;d[i]=(seed/4294967296)*2-1}return b}let noiseCache=new WeakMap();function sound(c,dest,r,t,velocity){let kit=$('kit').value;let out=c.createGain();out.gain.value=velocity*(kit==='retro'?.85:1);out.connect(dest);if(r===0){let o=c.createOscillator(),g=c.createGain();o.type=kit==='retro'?'square':'sine';o.frequency.setValueAtTime(+$('kickPitch').value*(kit==='acoustic'?1.8:2.4),t);o.frequency.exponentialRampToValueAtTime(+$('kickPitch').value,t+.09);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.42);o.connect(g).connect(out);o.start(t);o.stop(t+.43)}else{let b=noiseCache.get(c);if(!b){b=noiseBuffer(c);noiseCache.set(c,b)}let s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type=r===2?'highpass':'bandpass';f.frequency.value=kit==='retro'?(r===2?4200:950):kit==='acoustic'?(r===2?9500:2400):(r===2?7500:r===1?1800:1200);f.Q.value=r===2?.7:.8;let dur=r===2?+$('hatDecay').value/1000:r===1?(kit==='acoustic'?.28:.2):.12;g.gain.setValueAtTime(r===2?.33:r===1?.68:.45,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+dur+.01);if(r===1){let o=c.createOscillator(),og=c.createGain();o.type='triangle';o.frequency.setValueAtTime(180,t);o.frequency.exponentialRampToValueAtTime(100,t+.12);og.gain.setValueAtTime(.32,t);og.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(og).connect(out);o.start(t);o.stop(t+.14)}}}async function init(){if(!ctx){const Context=window.AudioContext||window.webkitAudioContext;ctx=new Context();master=ctx.createGain();analyser=ctx.createAnalyser();analyser.fftSize=2048;master.connect(analyser).connect(ctx.destination)}await ctx.resume();master.gain.value=+$('master').value/100}function updatePlayhead(){document.querySelectorAll('.step.playing').forEach(el=>el.classList.remove('playing'));if(step>=0)document.querySelectorAll('.track').forEach(row=>{let btn=row.querySelectorAll('.step')[step];if(btn)btn.classList.add('playing')})}function schedule(){if(!running)return;if(nextTime<ctx.currentTime-.12)nextTime=ctx.currentTime+.02;let horizon=ctx.currentTime+.12;while(nextTime<horizon){let st=nextStep,pi=$('songMode').checked?songPattern(songBar):current;if(pi===null){songBar=0;pi=songPattern(0)}for(let r=0;r<4;r++){let v=bank[pi][r][st]||0;if(v&&Math.random()*100<prob[pi][r][st])sound(ctx,master,r,nextTime,v===2?1:.58)}visualQueue.push({t:nextTime,step:st});let base=60/tempo()/4;nextTime+=base*(st%2===0?1+swing()/2:1-swing()/2);nextStep=(st+1)%stepCount;if(nextStep===0&&$('songMode').checked)songBar++}while(visualQueue.length&&visualQueue[0].t<=ctx.currentTime){step=visualQueue.shift().step;updatePlayhead()}if(running)timer=setTimeout(schedule,25)}function stopTransport(){running=false;transportToken++;if(timer!==null){clearTimeout(timer);timer=null}visualQueue=[];step=-1;nextStep=0;songBar=0; // Silence all scheduled and currently sounding voices immediately.
+if(master&&ctx){let old=master;old.gain.cancelScheduledValues(ctx.currentTime);old.gain.setValueAtTime(old.gain.value,ctx.currentTime);old.gain.setTargetAtTime(0,ctx.currentTime,.004);setTimeout(()=>old.disconnect(),30);master=ctx.createGain();master.gain.value=+$('master').value/100;master.connect(analyser)}$('play').classList.remove('active');$('play').disabled=false;$('play').textContent='▶ Play';updatePlayhead();$('status').textContent='Stopped. Ready to play again.'}
+$('play').onclick=async()=>{if(running){stopTransport();return}let token=++transportToken;$('play').disabled=true;try{await init();if(token!==transportToken)return;$('play').disabled=false;running=true;nextTime=ctx.currentTime+.06;nextStep=0;step=-1;songBar=0;visualQueue=[];$('play').classList.add('active');$('play').textContent='❚❚ Stop playback';$('status').textContent='Playing. You can edit steps and patterns while the beat runs.';schedule()}catch(e){if(token!==transportToken)return;stopTransport();$('status').textContent='Playback error: '+e.message}};
+$('stop').onclick=stopTransport;
+$('clear').onclick=()=>{bank[current]=Array.from({length:4},()=>Array(32).fill(0));render()};$('random').onclick=()=>{bank[current]=bank[current].map((row,r)=>row.map((v,i)=>r===0?(i%4===0?2:Math.random()<.1?1:0):r===1?(i===4||i===12?2:Math.random()<.08?1:0):r===2?(i%2===0?1:Math.random()<.35?1:0):Math.random()<.12?1:0));render()};$('copy').onclick=()=>{let target=+$('copyTarget').value;bank[target]=bank[current].map(row=>row.slice());prob[target]=prob[current].map(row=>row.slice());current=target;render()};$('steps').onchange=()=>{stepCount=+$('steps').value;nextStep%=stepCount;visualQueue=visualQueue.filter(item=>item.step<stepCount);step=-1;render()};$('addSection').onclick=()=>{song.push({pattern:current,bars:1});renderSong()};$('removeSection').onclick=()=>{if(song.length>1)song.pop();renderSong()};$('resetSong').onclick=()=>{song=[{pattern:0,bars:2},{pattern:1,bars:2},{pattern:2,bars:2},{pattern:3,bars:2}];renderSong()};for(let id of ['tempo','swing','master','kickPitch','hatDecay'])$(id).oninput=()=>{$(id+'v').textContent=$(id).value;if(id==='master'&&master)master.gain.value=+$('master').value/100};function draw(){let canvas=$('scope'),g=canvas.getContext('2d'),w=canvas.width,h=canvas.height;g.fillStyle='#0b2926';g.fillRect(0,0,w,h);g.strokeStyle='#315e55';g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.stroke();if(analyser){let data=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(data);g.beginPath();for(let x=0;x<w;x++){let y=h/2-data[Math.floor(x/w*data.length)]*h*.43;if(x===0)g.moveTo(x,y);else g.lineTo(x,y)}g.strokeStyle='#9ce7d0';g.lineWidth=2;g.stroke()}requestAnimationFrame(draw)}draw();function wav(buf){let length=buf.length,ab=new ArrayBuffer(44+length*4),v=new DataView(ab),p=0;function str(s){for(let ch of s)v.setUint8(p++,ch.charCodeAt(0))}function u16(n){v.setUint16(p,n,true);p+=2}function u32(n){v.setUint32(p,n,true);p+=4}str('RIFF');u32(ab.byteLength-8);str('WAVEfmt ');u32(16);u16(1);u16(2);u32(buf.sampleRate);u32(buf.sampleRate*4);u16(4);u16(16);str('data');u32(length*4);let l=buf.getChannelData(0),r=buf.getChannelData(1);for(let i=0;i<length;i++)for(let x of [l[i],r[i]]){x=Math.max(-1,Math.min(1,x));v.setInt16(p,x<0?x*32768:x*32767,true);p+=2}return new Blob([ab],{type:'audio/wav'})}$('export').onclick=async()=>{
+$('export').disabled=true;try{$('status').textContent='Rendering audio…';let base=60/tempo()/4,bar=base*stepCount,rate=44100,mode=$('exportPattern').value,parts=mode==='song'?song:mode==='sequence'?[0,1,2,3].map(pattern=>({pattern,bars:1})):[{pattern:current,bars:4}],bars=parts.reduce((n,p)=>n+p.bars,0),seconds=bars*bar+1,OfflineContext=window.OfflineAudioContext||window.webkitOfflineAudioContext,offline=new OfflineContext(2,Math.ceil(seconds*rate),rate),g=offline.createGain();g.gain.value=+$('master').value/100;g.connect(offline.destination);let t=0;for(let part of parts)for(let b=0;b<part.bars;b++)for(let st=0;st<stepCount;st++){for(let r=0;r<4;r++){let v=bank[part.pattern][r][st];if(v&&Math.random()*100<prob[part.pattern][r][st])sound(offline,g,r,t,v===2?1:.58)}t+=base*(st%2===0?1+swing()/2:1-swing()/2)}let buffer=await offline.startRendering(),url=URL.createObjectURL(wav(buffer)),a=document.createElement('a');a.href=url;a.download='Patch_Notes_Drum_Arrangement.wav';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('status').textContent='WAV exported.'}catch(e){$('status').textContent='Export failed: '+e.message}finally{$('export').disabled=false}};
+window.addEventListener('pagehide',stopTransport);
+render();
+</script></body></html>
