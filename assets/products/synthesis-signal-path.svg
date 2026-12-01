@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Subtractive signal path</title>
+  <desc id="desc">A signal travels from the oscillator through a filter and then to the amplifier.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M2 1l6 4-6 4" fill="none" stroke="#21483b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <path fill="#f6f3e9" d="M0 0h960v540H0z"/>
+  <path fill="#21483b" d="M0 0h960v16H0z"/>
+  <g fill="#21483b" font-family="Arial, sans-serif">
+    <text x="65" y="74" font-size="16" font-weight="700" letter-spacing="2">PATCH NOTES / SYNTHESIS</text>
+    <text x="63" y="136" font-size="44" font-weight="700" letter-spacing="-1.7">Subtractive signal path</text>
+    <text x="65" y="172" font-size="20">Follow the audio through three stages.</text>
+    <g fill="#d7e8d9" stroke="#21483b" stroke-width="1.5">
+      <rect x="65" y="222" width="225" height="146" rx="12"/>
+      <rect x="367" y="222" width="225" height="146" rx="12"/>
+      <rect x="669" y="222" width="225" height="146" rx="12"/>
+    </g>
+    <g fill="none" stroke="#21483b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M97 291c8-19 17-19 25 0s17 19 25 0 17-19 25 0 17 19 25 0 17-19 25 0 17 19 25 0"/>
+      <path d="M400 271h63c31 0 31 14 61 28l33 14"/>
+      <path d="M703 291c8-31 17-31 25 0s17 31 25 0 17-31 25 0 17 31 25 0 17-31 25 0 17 31 25 0"/>
+      <path d="M306 295h44" marker-end="url(#arrow)"/>
+      <path d="M608 295h44" marker-end="url(#arrow)"/>
+    </g>
+    <g font-size="24" font-weight="700">
+      <text x="65" y="414">Oscillator</text>
+      <text x="367" y="414">Filter</text>
+      <text x="669" y="414">Amplifier</text>
+    </g>
+    <g font-size="18">
+      <text x="65" y="445">Generates a waveform</text>
+      <text x="367" y="445">Shapes its spectrum</text>
+      <text x="669" y="445">Controls the level</text>
+    </g>
+  </g>
+  <path d="M65 485h829" stroke="#21483b" stroke-opacity=".3"/>
+</svg>

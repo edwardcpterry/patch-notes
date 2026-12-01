@@ -7,22 +7,14 @@
 <title>Patch Notes | Music education, made creative</title>
 <link rel="icon" href="assets/brand/waveform.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="catalogue.css">
+<script type="module" src="shell.js"></script>
+<script type="module" src="catalogue.js"></script>
 <script type="module" src="site.js"></script>
 </head>
-<body id="top">
+<body id="top" data-page="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="masthead">
-  <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="Patch Notes home"><img src="assets/brand/waveform.svg" width="42" height="42" alt="">Patch Notes</a>
-    <button class="button outline menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="#library">Teaching resources</a>
-      <a href="#studio">Virtual studio</a>
-      <a href="#hub">Knowledge hub</a>
-      <a href="#about">About</a>
-    </nav>
-  </div>
-</header>
+<header class="masthead" data-site-header></header>
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="hero-heading">
     <div class="wrap hero-grid">
@@ -30,16 +22,29 @@
         <p class="eyebrow">Independent UK music education publisher</p>
         <h1 id="hero-heading">Better resources.<br>More creative classrooms.</h1>
         <p class="intro">Practical teaching packs, standalone lessons and interactive audio labs for secondary and sixth-form Music Technology.</p>
-        <div class="actions"><a class="button primary" href="#library">Explore free resources</a><a class="button outline" href="#studio">Try the virtual studio</a></div>
+        <div class="actions"><a class="button primary" href="teaching-resources.html">Browse teaching packs</a><a class="button outline" href="#library">Explore free resources</a></div>
       </div>
       <div class="hero-art">
         <img src="assets/brand/listening-study.svg" width="540" height="410" alt="">
       </div>
     </div>
   </section>
+  <section class="featured" aria-labelledby="featured-heading">
+    <div class="wrap section">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow">Music Technology</p>
+          <h2 id="featured-heading">Teaching packs for Logic Pro</h2>
+          <p class="section-intro">Six connected lessons in each pack, with editable teaching materials and practical work students can hear and make.</p>
+        </div>
+        <a class="button outline" href="teaching-resources.html">View teaching catalogue</a>
+      </div>
+      <div class="product-card-grid" id="featured-packs"></div>
+    </div>
+  </section>
   <section class="wrap section" id="library" tabindex="-1" aria-labelledby="library-heading">
-    <p class="eyebrow">Music Technology</p>
-    <h2 id="library-heading">Resource library</h2>
+    <p class="eyebrow">Classroom materials</p>
+    <h2 id="library-heading">Free resources</h2>
     <p class="section-intro">Free teaching packs and individual lessons with guided listening, classroom activities and downloadable teaching notes.</p>
     <div class="filters" role="group" aria-label="Filter resources">
       <button type="button" data-filter="all" aria-pressed="true">All resources</button>
@@ -48,6 +53,11 @@
     </div>
     <div class="cards" id="resources"></div>
     <p id="resource-status" class="sr-only" role="status"></p>
+    <section class="samples" id="samples" tabindex="-1" aria-labelledby="samples-heading">
+      <h3 id="samples-heading">Free Lesson 1 samples</h3>
+      <p class="section-intro">Each sample covers Lesson 1. See the extra lessons and materials included in the full packs.</p>
+      <div class="sample-grid" id="pack-samples"></div>
+    </section>
     <noscript><p>Enable JavaScript to read and download the teaching resources.</p></noscript>
   </section>
   <section class="studio section" id="studio" tabindex="-1" aria-labelledby="studio-heading">
@@ -90,19 +100,14 @@
         <h2 id="about-heading">Music education,<br>made creative.</h2>
       </div>
       <div>
-        <p>Patch Notes is an independent UK publisher creating practical, creative resources for music teachers. We’re starting with Music Technology for secondary schools and sixth forms, including teachers working with Logic Pro.</p>
-        <p>We plan to expand into Primary, Secondary and GCSE Music.</p>
+        <p>Patch Notes is an educator-led independent UK publisher founded by Ed Terry, an experienced music teacher and Director of Music with an interest in music technology and creative teaching.</p>
+        <p>We create practical resources that give teachers a clear sequence to build on and students time to experiment. We’re starting with Music Technology for secondary schools and sixth forms, with Primary, Secondary and GCSE Music resources planned.</p>
+        <a class="button outline" href="contact.html">Contact Patch Notes</a>
       </div>
     </div>
   </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap footer">
-    <a class="brand" href="#top" aria-label="Patch Notes home"><img src="assets/brand/waveform.svg" width="42" height="42" alt="">Patch Notes</a>
-    <nav aria-label="Footer navigation"><a href="#library">Teaching resources</a><a href="#studio">Virtual studio</a><a href="#hub">Knowledge hub</a></nav>
-    <a href="https://github.com/edwardcpterry/patch-notes">GitHub</a>
-  </div>
-</footer>
+<footer class="site-footer" data-site-footer></footer>
 <dialog id="reader" aria-labelledby="reader-title">
   <div class="reader-top"><p id="reader-type" class="eyebrow"></p><form method="dialog"><button type="submit" class="button outline">Close</button></form></div>
   <h2 id="reader-title"></h2><div id="reader-body"></div><div id="reader-actions"></div>

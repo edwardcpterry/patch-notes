@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Peak levels and headroom</title>
+  <desc id="desc">The first peak meter reaches minus 12 dBFS and leaves 12 decibels of headroom. The second reaches 0 dBFS and has no headroom.</desc>
+  <path fill="#f6f3e9" d="M0 0h960v540H0z"/>
+  <path fill="#21483b" d="M0 0h960v16H0z"/>
+  <g fill="#21483b" font-family="Arial, sans-serif">
+    <text x="65" y="74" font-size="16" font-weight="700" letter-spacing="2">PATCH NOTES / MIXING</text>
+    <text x="63" y="136" font-size="44" font-weight="700" letter-spacing="-1.7">Peak levels and headroom</text>
+    <text x="65" y="172" font-size="20">Headroom is the gap between the signal peak and full scale.</text>
+    <rect x="272" y="220" width="34" height="192" rx="4" fill="#d7e8d9"/>
+    <path d="M272 284h34v124a4 4 0 0 1-4 4h-26a4 4 0 0 1-4-4z" fill="#21483b"/>
+    <rect x="652" y="220" width="34" height="192" rx="4" fill="#21483b"/>
+    <path d="M652 224a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v16h-34z" fill="#f2c6a6"/>
+    <path d="M248 220h86m-86 64h86m-86 64h17m-17 64h17m363-192h86m-86 64h17m-17 64h17m-17 64h17" fill="none" stroke="#21483b" stroke-width="1.5"/>
+    <path d="M342 223h10v58h-10" fill="none" stroke="#21483b" stroke-width="1.5"/>
+    <g font-size="16" text-anchor="end">
+      <text x="239" y="226">0</text>
+      <text x="239" y="290">−12</text>
+      <text x="239" y="354">−24</text>
+      <text x="239" y="418">−36 dBFS</text>
+      <text x="619" y="226">0</text>
+      <text x="619" y="290">−12</text>
+      <text x="619" y="354">−24</text>
+      <text x="619" y="418">−36 dBFS</text>
+    </g>
+    <g font-size="18" font-weight="700">
+      <text x="367" y="258">12 dB gap</text>
+      <text x="703" y="226">Full scale</text>
+    </g>
+    <g font-size="20" font-weight="700" text-anchor="middle">
+      <text x="289" y="451">Peak at −12 dBFS</text>
+      <text x="669" y="451">Peak at 0 dBFS</text>
+    </g>
+  </g>
+  <path d="M65 485h829" stroke="#21483b" stroke-opacity=".3"/>
+</svg>

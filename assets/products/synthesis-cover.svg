@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Synthesis in Logic Pro cover concept</title>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0v28" fill="none" stroke="#21483b" stroke-opacity=".17"/>
+    </pattern>
+  </defs>
+  <path fill="#f6f3e9" d="M0 0h800v600H0z"/>
+  <path fill="#d7e8d9" d="M0 304h800v222H0z"/>
+  <path fill="url(#grid)" d="M0 304h800v222H0z"/>
+  <path fill="#21483b" d="M0 526h800v74H0z"/>
+  <g fill="#21483b" font-family="Arial, sans-serif">
+    <svg x="52" y="42" width="36" height="36" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="11"/>
+      <path d="M8 24h7l4-9 5 18 5-18 4 9h7" fill="none" stroke="#f6f3e9" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <text x="101" y="68" font-size="26" font-weight="700">Patch Notes</text>
+    <text x="52" y="129" font-size="17" font-weight="700" letter-spacing="2.2">MUSIC TECHNOLOGY</text>
+    <text x="47" y="199" font-size="68" font-weight="700" letter-spacing="-3">Synthesis in</text>
+    <text x="47" y="269" font-size="68" font-weight="700" letter-spacing="-3">Logic Pro</text>
+    <text x="53" y="344" font-size="14" letter-spacing="2">OSCILLATOR</text>
+    <text x="611" y="490" font-size="14" letter-spacing="2">SIGNAL STUDY</text>
+  </g>
+  <path d="M52 418h695" stroke="#21483b" stroke-opacity=".45" stroke-dasharray="3 6"/>
+  <path d="M53 418c32-61 64-61 96 0s64 61 96 0 64-61 96 0 64 61 96 0 64-61 96 0 64 61 96 0 64-61 96 0l22 0" fill="none" stroke="#21483b" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#f6f3e9" font-family="Arial, sans-serif" font-size="17" font-weight="700">
+    <text x="52" y="570">Teaching pack</text>
+    <text x="748" y="570" text-anchor="end">Suggested level · Secondary and sixth form</text>
+  </g>
+</svg>

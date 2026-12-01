@@ -11,31 +11,6 @@ const make = (tag, content, className) => {
 };
 
 const reader = $('#reader');
-const menuToggle = $('#menu-toggle');
-const siteNav = $('#site-nav');
-const mobileMenu = matchMedia('(max-width: 819px)');
-
-function setMenu(open) {
-  menuToggle.hidden = !mobileMenu.matches;
-  menuToggle.setAttribute('aria-expanded', String(mobileMenu.matches && open));
-  siteNav.hidden = mobileMenu.matches && !open;
-}
-
-mobileMenu.addEventListener('change', () => setMenu(false));
-menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') === 'false'));
-document.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.key !== 'Escape' || reader.open || menuToggle.getAttribute('aria-expanded') !== 'true') return;
-  setMenu(false);
-  menuToggle.focus();
-});
-siteNav.addEventListener('click', event => {
-  const link = event.target.closest('a[href^="#"]');
-  if (!mobileMenu.matches || !link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  setMenu(false);
-  document.getElementById(link.hash.slice(1))?.focus({preventScroll:true});
-});
-setMenu(false);
-
 let downloadURL;
 
 function readResource(resource) {

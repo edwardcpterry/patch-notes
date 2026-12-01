@@ -18,7 +18,11 @@ In the repository's **Settings → Pages**, choose **Deploy from a branch**, sel
 
 ## Edit the library
 
-Add packs, lessons and reference articles in `content.js`. Resources use stable IDs and a pack or lesson type. The reader generates free Markdown downloads directly from the teaching notes. A future catalogue can attach subjects, files and pricing to the same IDs. Checkout, accounts, payment processing and download entitlements are outside the current release.
+Edit the standalone free resources and knowledge articles in `content.js`. Resources use stable IDs and a pack or lesson type. The reader generates free Markdown downloads directly from the teaching notes.
+
+Edit the teaching catalogue in `products.js`. The catalogue, homepage teasers, free sample listings and product pages all use this file. Give each pack a stable ID, assign a category and include accessible descriptions for approved images. A product page is linked as `product.html?pack=YOUR-ID`, and the category filter can be linked as `teaching-resources.html?category=YOUR-CATEGORY`.
+
+Leave `sampleUrl`, `purchaseUrl` and `priceLabel` as `null` until you have an approved free file, a verified external purchase link and an approved price. Sample links can point to approved public files. Keep the full pack files behind the delivery provider. Check the product and free resource pages after adding a link. See [the catalogue publishing notes](docs/brand-and-architecture.md#catalogue) for the remaining checks.
 
 ## Audio labs
 

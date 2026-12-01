@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">The ADSR envelope</title>
+  <desc id="desc">Level rises during attack, falls to a sustain level during decay, holds until note off and then falls to zero during release.</desc>
+  <path fill="#f6f3e9" d="M0 0h960v540H0z"/>
+  <path fill="#21483b" d="M0 0h960v16H0z"/>
+  <g fill="#21483b" font-family="Arial, sans-serif">
+    <text x="65" y="74" font-size="16" font-weight="700" letter-spacing="2">PATCH NOTES / SYNTHESIS</text>
+    <text x="63" y="136" font-size="44" font-weight="700" letter-spacing="-1.7">The ADSR envelope</text>
+    <text x="65" y="172" font-size="20">Sustain sets a level. Attack, decay and release set times.</text>
+    <path d="M136 410h699m-699 0V230" fill="none" stroke="#21483b" stroke-width="1.5"/>
+    <path d="M153 410 296 243 427 333H650l162 77Z" fill="#d7e8d9"/>
+    <path d="M153 410 296 243 427 333H650l162 77" fill="none" stroke="#21483b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M296 245v165m131-75v75m223-75v75" fill="none" stroke="#21483b" stroke-opacity=".5" stroke-dasharray="4 6"/>
+    <g font-size="18" font-weight="700">
+      <text x="194" y="391">Attack</text>
+      <text x="311" y="391">Decay</text>
+      <text x="488" y="391">Sustain</text>
+      <text x="698" y="391">Release</text>
+    </g>
+    <g font-size="16">
+      <text x="86" y="236">Level</text>
+      <text x="843" y="416">Time</text>
+      <text x="153" y="446" text-anchor="middle">Note on</text>
+      <text x="650" y="446" text-anchor="middle">Note off</text>
+    </g>
+  </g>
+  <path d="M65 485h829" stroke="#21483b" stroke-opacity=".3"/>
+</svg>

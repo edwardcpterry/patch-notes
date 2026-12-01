@@ -11,8 +11,8 @@
 
 ## Architecture
 
-1. Use `index.html` for the shared shell and homepage. Keep the library, studio and hub at `#library`, `#studio` and `#hub` so existing links keep working.
-2. Use `style.css` for the responsive layout, design tokens and shared components, and `assets/brand/` for site artwork and the waveform mark. Keep interactions in `site.js` and editable resources and articles in `content.js`.
+1. Use `index.html` for the homepage and the free library, studio, knowledge hub and About sections. Preserve the existing anchors. `shell.js` shares the navigation and footer across the homepage, catalogue, product details, contact and site information.
+2. Use `style.css` for the responsive layout and design tokens, and `catalogue.css` for catalogue and product components. Keep illustrations in `assets/brand/` and `assets/products/`. The homepage logic lives in `site.js`, the free resources and articles in `content.js`, and catalogue rendering in `catalogue.js`.
 3. Keep the Web Audio engine in `audio.js`, DSP in `dsp.js` and the AudioWorklet in `processor.js`. Keep audio assets and the worklet same-origin. Local files are decoded in the browser.
 4. Serve the static files from the repository root with no build command. Ensure the deployment serves JavaScript modules with a JavaScript MIME type and uses HTTPS. A host migration does not require changing the application.
 
@@ -46,6 +46,14 @@ DM Sans and Nunito Sans are self-hosted Latin variable fonts from Google Fonts. 
 
 Use a single page-width container, generous space between sections, and clear item groupings within each section. Use solid forest for the principal action on cream, an outlined treatment for secondary actions, and native controls for the studio. Keep resource covers consistent in ratio and framing. The title, age or teaching level, and resource type should be available as text beside the cover or on the cover itself.
 
+## Catalogue
+
+`products.js` houses the launch packs and planned subjects. Every pack has a stable ID and category, overview, draft lesson sequence and outcomes, inclusions, requirements, FAQ and artwork records with alt text and captions. The homepage and catalogue link to the same product details. Category filters use the URL query so filtered links stay shareable on static hosts.
+
+To prepare a pack for release, replace the concept covers and diagrams with approved covers and sample slides, confirm the lesson sequence and exact technical requirements, and add the approved Lesson 1 URL. Set the external purchase URL and price label only once approved. Check that the free listing explains the distinction between Lesson 1 and the six-lesson pack, and that the purchase link offers the correct deliverable through the provider.
+
 ## Publishing scope
 
-This stage serves the existing free materials and four labs. Primary, Secondary and GCSE Music remain expansion areas. The additional tool prototypes in the source handoff are reference material for later work. They are neither integrated into this release nor redistributed. Account features, checkout, paid teaching materials and download delivery are outside the current stage.
+The site presents the two confirmed Music Technology teaching packs alongside the existing free materials and four labs. GCSE Music, Secondary Music and Primary Music are planned catalogue categories. The additional tool prototypes in the handoff remain reference material for later work.
+
+The public contact address and final privacy, licence, terms and returns wording need owner review. Enable commerce only after those are finalised and approved sample files, purchase links and any displayed prices are ready.
