@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 410">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0v24" fill="none" stroke="#D7E8D9" stroke-opacity=".16"/>
+    </pattern>
+    <clipPath id="frame"><rect x="31" y="29" width="478" height="352"/></clipPath>
+  </defs>
+  <rect width="540" height="410" rx="14" fill="#21483B"/>
+  <rect x="31" y="29" width="478" height="352" rx="2" fill="url(#grid)" stroke="#D7E8D9" stroke-opacity=".3"/>
+  <g clip-path="url(#frame)" fill="none" stroke="#D7E8D9">
+    <path d="M23 205h494m-247-184v368" stroke-opacity=".35" stroke-dasharray="3 6"/>
+    <g stroke-opacity=".43" transform="rotate(-18 278 206)">
+      <ellipse cx="278" cy="206" rx="89" ry="63"/>
+      <ellipse cx="278" cy="206" rx="111" ry="79"/>
+      <ellipse cx="278" cy="206" rx="133" ry="95"/>
+      <ellipse cx="278" cy="206" rx="155" ry="111"/>
+      <ellipse cx="278" cy="206" rx="177" ry="127"/>
+      <ellipse cx="278" cy="206" rx="199" ry="143"/>
+      <ellipse cx="278" cy="206" rx="221" ry="159"/>
+    </g>
+    <path d="M30 205c22 0 38-2 53-8s21-8 33 1 21 20 36 9 25-64 43-53 24 128 44 115 22-160 40-170 23 179 43 165 23-99 40-93 27 55 47 50 32-29 49-21 32 5 54 5" stroke="#F4D88A" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M30 205c41 0 51 20 72 20s38-44 64-44 42 70 67 68 38-94 64-91 40 82 69 77 38-43 65-43 44 13 78 13" stroke="#D7E8D9" stroke-opacity=".65" stroke-width="1.6"/>
+  </g>
+  <g fill="#F6F3E9">
+    <circle cx="31" cy="29" r="3"/><circle cx="509" cy="29" r="3"/>
+    <circle cx="31" cy="381" r="3"/><circle cx="509" cy="381" r="3"/>
+  </g>
+  <circle cx="279" cy="99" r="5" fill="#F4D88A"/>
+</svg>

@@ -1,6 +1,7 @@
 export const resources = [
   {
     id:'shaping-sound', type:'pack', title:'Shaping Sound', duration:'3 × 50 min',
+    level:'Secondary and sixth form',
     description:'A three-lesson unit on EQ, dynamics and making informed mix decisions.',
     sections:[
       ['Unit overview','By the end of the unit, students can describe the effect of EQ and dynamics by ear, choose a processor for a specific mix problem and justify their settings. Use headphones, one browser per pair and the studio demos. Set a comfortable listening level before playback.'],
@@ -13,6 +14,7 @@ export const resources = [
   },
   {
     id:'eq-by-ear',type:'lesson',title:'EQ by Ear',duration:'45 min',
+    level:'Secondary and sixth form',art:'eq',
     description:'Build confidence with frequency, gain and Q through guided listening.',
     sections:[
       ['Learning objective','Identify three frequency regions by ear and use one peaking EQ band to make a deliberate tonal change. Prepare headphones and open the EQ lab.'],
@@ -23,6 +25,7 @@ export const resources = [
   },
   {
     id:'taming-peaks',type:'lesson',title:'Taming Peaks',duration:'50 min',
+    level:'Secondary and sixth form',art:'peaks',
     description:'Compare compression and limiting with the same drum loop.',
     sections:[
       ['Learning objective','Use a transfer curve to distinguish a compressor ratio from a limiter ceiling and describe how each affects drum peaks.'],

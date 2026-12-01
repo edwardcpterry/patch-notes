@@ -1,12 +1,18 @@
 # Patch Notes
 
-Patch Notes is an independent music education and technology resource platform. The first subject is Music Technology, with room for Primary, Secondary and GCSE Music.
+Patch Notes is an independent UK music education publisher. The first subject is Music Technology, with room for Primary, Secondary and GCSE Music.
 
 ## Run locally
 
-Run `python3 -m http.server 8000` from the repository root and visit `http://localhost:8000`. The static site has no dependencies or build step. Use localhost or HTTPS so the browser can load the AudioWorklet.
+Run `python3 -m http.server 4173` from the repository root and visit `http://localhost:4173`. The static site has no dependencies or build step. Use localhost or HTTPS so the browser can load the AudioWorklet.
 
-## Publish on GitHub Pages
+See [the brand and architecture guide](docs/brand-and-architecture.md) for the site structure, design system and stage scope. [AGENTS.md](AGENTS.md) describes contributor conventions and verification steps.
+
+## Deploy to a static host
+
+For Cloudflare Pages or Netlify, connect the GitHub repository, leave the build command empty and use the repository root as the output or publish directory. The host should serve JavaScript modules with a JavaScript MIME type and provide HTTPS. Deploying needs no environment variables.
+
+### GitHub Pages prototype
 
 In the repository's **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save. GitHub Pages serves the root directly. Asset paths are relative so they work under the repository subpath. The `.nojekyll` file keeps publication buildless.
 
@@ -21,4 +27,4 @@ Add packs, lessons and reference articles in `content.js`. Resources use stable 
 - **Noise gate** uses linked peak detection, a 12 ms hold and a configurable attenuation range. Attack opens the gate and release closes it.
 - **Limiter** uses instantaneous sample-peak reduction with smoothed gain recovery. Its ceiling applies to samples before the separate listening volume control. It has no lookahead or oversampled true-peak detection. High drive can introduce audible distortion.
 
-The graphs show filter response or steady-state transfer curves. They do not show gain trajectories or live metering. The limiter graph takes its input after drive. Bypass routes around the processor and its drive while leaving listening volume in the signal path. Demo loops are synthesized in the browser. Uploaded audio is decoded locally and held in memory. Supported formats depend on the browser. Use mono or stereo audio for the most predictable comparison.
+The graphs show filter response or steady-state transfer curves. They do not show gain trajectories or live metering. The limiter graph takes its input after drive. Bypass routes around the processor and its drive while leaving listening volume in the signal path. Demo loops are synthesised in the browser. Uploaded audio is decoded locally and held in memory. Supported formats depend on the browser. Use mono or stereo audio for the most predictable comparison.

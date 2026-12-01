@@ -10,61 +10,32 @@ const make = (tag, content, className) => {
   return node;
 };
 
-function artwork(canvas, variant) {
-  const ctx = canvas.getContext('2d');
-  const {width:w,height:h} = canvas;
-  const palettes = [['#153d31','#d6ed91','#7ebc94'],['#e1e9cb','#214b38','#839d62'],['#e9ddd0','#763c32','#b48267'],['#cdded6','#244e48','#6d998a']];
-  const [background, ink, accent] = palettes[variant];
-  ctx.fillStyle = background;
-  ctx.fillRect(0,0,w,h);
-  ctx.strokeStyle = accent;
-  ctx.globalAlpha = .27;
-  ctx.lineWidth = 1;
-  for (let i = 1; i < 16; i++) {
-    ctx.beginPath();
-    ctx.moveTo(w*i/16,0);
-    ctx.lineTo(w*i/16,h);
-    ctx.stroke();
-  }
-  for (let i = 1; i < 8; i++) {
-    ctx.beginPath();
-    ctx.moveTo(0,h*i/8);
-    ctx.lineTo(w,h*i/8);
-    ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-  if (variant === 0) {
-    const cx = w*.53;
-    const cy = h*.5;
-    for (let ring = 16; ring > 0; ring--) {
-      ctx.strokeStyle = ring % 4 === 0 ? ink : accent;
-      ctx.globalAlpha = ring % 4 === 0 ? .65 : .43;
-      ctx.beginPath();
-      for (let step = 0; step <= 360; step++) {
-        const a = step*Math.PI/180;
-        const radius = ring * h*.023 * (1 + .11*Math.sin(a*3+ring*.21) + .045*Math.cos(a*7));
-        ctx.lineTo(cx+Math.cos(a)*radius,cy+Math.sin(a)*radius);
-      }
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-  }
-  ctx.beginPath();
-  ctx.lineWidth = variant === 0 ? 2.5 : 2;
-  ctx.strokeStyle = ink;
-  for (let x = 0; x <= w; x++) {
-    const t = x/w;
-    const envelope = variant === 0
-      ? Math.exp(-((t-.52)**2)*15) * (.4+.6*Math.sin(t*19)**2)
-      : .55 + .45*Math.sin(t*(variant+2)*Math.PI)**2;
-    const y = h*.5 + h*.28*envelope*(Math.sin(t*(55+variant*18))+.25*Math.sin(t*252));
-    ctx.lineTo(x,y);
-  }
-  ctx.stroke();
+const reader = $('#reader');
+const menuToggle = $('#menu-toggle');
+const siteNav = $('#site-nav');
+const mobileMenu = matchMedia('(max-width: 819px)');
+
+function setMenu(open) {
+  menuToggle.hidden = !mobileMenu.matches;
+  menuToggle.setAttribute('aria-expanded', String(mobileMenu.matches && open));
+  siteNav.hidden = mobileMenu.matches && !open;
 }
 
-artwork($('#cover'),0);
-const reader = $('#reader');
+mobileMenu.addEventListener('change', () => setMenu(false));
+menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') === 'false'));
+document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.key !== 'Escape' || reader.open || menuToggle.getAttribute('aria-expanded') !== 'true') return;
+  setMenu(false);
+  menuToggle.focus();
+});
+siteNav.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!mobileMenu.matches || !link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  setMenu(false);
+  document.getElementById(link.hash.slice(1))?.focus({preventScroll:true});
+});
+setMenu(false);
+
 let downloadURL;
 
 function readResource(resource) {
@@ -82,21 +53,20 @@ function readResource(resource) {
 }
 reader.addEventListener('close', () => URL.revokeObjectURL(downloadURL));
 
-const cards = resources.map((resource,index) => {
+const cards = resources.map(resource => {
   const card = make('article',null,'card');
-  const art = make('canvas',null,'card-art');
-  art.width = 500;
-  art.height = 130;
-  art.setAttribute('aria-hidden','true');
-  artwork(art,index+1);
+  const cover = make('header',null,'card-cover');
+  if (resource.art) cover.dataset.art = resource.art;
+  const type = resource.type === 'pack' ? 'Teaching pack' : 'Individual lesson';
+  cover.append(make('p',type,'cover-type'),make('h3',resource.title));
+  if (resource.level) cover.append(make('p',resource.level,'cover-level'));
   const body = make('div',null,'card-content');
-  const type = resource.type === 'pack' ? 'Teaching pack' : 'Lesson';
   const open = make('button',resource.type === 'pack' ? 'View teaching pack' : 'View lesson','button outline');
   open.type = 'button';
   open.setAttribute('aria-label',open.textContent + ' · ' + resource.title);
   open.addEventListener('click', () => readResource(resource));
-  body.append(make('p',type+' · '+resource.duration+' · Free','meta'),make('h3',resource.title),make('p',resource.description),open);
-  card.append(art,body);
+  body.append(make('p',resource.duration+' · Free','meta'),make('p',resource.description),open);
+  card.append(cover,body);
   return card;
 });
 $('#resources').append(...cards);
@@ -230,6 +200,8 @@ function eqResponse(freq, {frequency,gain,q}, rate) {
   return db(Math.hypot(real,imaginary*a)/Math.hypot(real,imaginary/a));
 }
 
+const theme = getComputedStyle(document.documentElement);
+
 function graph() {
   const canvas = $('#graph');
   const {width,height} = canvas.getBoundingClientRect();
@@ -253,7 +225,7 @@ function graph() {
   const x = value => left + plotW*(eq ? Math.log(value/20)/Math.log(upper/20) : (value+90)/90);
   const line = (x1,y1,x2,y2) => {ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();};
   ctx.strokeStyle = '#354f43';
-  ctx.fillStyle = '#b9cfbc';
+  ctx.fillStyle = theme.getPropertyValue('--pn-sage').trim();
   ctx.font = '11px monospace';
   ctx.textAlign = 'right';
   for (const value of eq ? [-24,-12,0,12,24] : [-90,-60,-30,0]) {
@@ -283,7 +255,7 @@ function graph() {
       : input+(bypass.checked ? 0 : targetGain(mode,input,values.threshold,values.ratio,values.range));
     ctx.lineTo(x(input),y(output));
   }
-  ctx.strokeStyle = '#d9ed99';
+  ctx.strokeStyle = theme.getPropertyValue('--pn-yellow').trim();
   ctx.lineWidth = 2.3;
   ctx.stroke();
   ctx.restore();
