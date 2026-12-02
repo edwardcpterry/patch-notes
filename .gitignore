@@ -1,3 +1,5 @@
 # ZIP archives in Git are limited to approved public teaching samples.
 *.[zZ][iI][pP]
 !downloads/free/*.[zZ][iI][pP]
+
+/dist/

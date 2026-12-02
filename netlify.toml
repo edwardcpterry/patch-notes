@@ -1,0 +1,15 @@
+[build]
+  command = "node scripts/build-release.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[build.processing]
+  skip_processing = true
+
+[build.processing.html]
+  pretty_urls = false
+
+[context.production]
+  command = "node scripts/build-release.mjs --production"

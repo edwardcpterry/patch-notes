@@ -4,7 +4,7 @@ Patch Notes is an independent UK music education publisher. Write in British Eng
 
 ## Site conventions
 
-- Keep the site buildless and use relative URLs. Use the existing HTML, CSS and native JavaScript modules before adding a tool or dependency.
+- Keep the site static and use relative URLs. Use the existing HTML, CSS and native JavaScript modules before adding a dependency. The Netlify build assembles a public artifact and generates metadata with Node.js.
 - Keep the landmarks, section IDs and public links stable. Use native links for navigation and buttons for actions. Preserve keyboard focus, visible focus indicators, touch targets and reduced-motion preferences.
 - Use the shared CSS tokens and components. Keep illustrative diagrams deliberate and technically accurate. Use the documented waveform mark and maintain clear space, proportions and contrast.
 - Keep free teaching notes and knowledge articles in `content.js`. Keep product and category data in `products.js`. Preserve stable IDs. Use `resource-access.js` for approved public sample URLs and verified Payhip links. Leave unconfigured entries as `null`. Confirm pack claims and compatibility before publishing changes to product copy.
@@ -15,4 +15,4 @@ Patch Notes is an independent UK music education publisher. Write in British Eng
 
 ## Verification
 
-Run `python3 -m http.server 4173` at the repository root and open `http://localhost:4173`. Use localhost or HTTPS for AudioWorklet loading. Check desktop and mobile navigation, keyboard focus, catalogue filters, product and resource links, configured and unavailable checkout states, the free resource reader and download, the knowledge hub, and all four labs with demo audio, bypass and a local audio file. Check individual Studio tools for playback, Stop, a live parameter change, editing and export where available. Include a touch viewport and report physical-device gaps. Run JavaScript syntax checks and `git diff --check` before opening a pull request.
+Run `node scripts/generate-public-pages.mjs --check`, build with `node scripts/build-release.mjs` and serve the output with `python3 -m http.server 4173 --directory dist`. Open `http://localhost:4173`. Use localhost or HTTPS for AudioWorklet loading. Check desktop and mobile navigation, keyboard focus, catalogue filters, product and resource links, configured and unavailable checkout states, the free resource reader and download, the knowledge hub, and all four labs with demo audio, bypass and a local audio file. Check individual Studio tools for playback, Stop, a live parameter change, editing and export where available. Include a touch viewport and report physical-device gaps. Run JavaScript syntax checks and `git diff --check` before opening a pull request.

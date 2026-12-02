@@ -29,7 +29,7 @@ The structured data describes the site and publisher, collections, and education
 
 ## Set the approved public URL
 
-In [`site-config.js`](../site-config.js), set `publicBaseURL` to the verified HTTPS site, including the project path when the site lives beneath one. Run the generator, check the resulting absolute URLs, and deploy the generated files alongside the rest of the site. The blank setting keeps domain-specific canonical URLs, social image URLs and the sitemap out of an unconfigured deployment. Site links and images continue to work at a root path or a repository subpath.
+For Netlify, set the verified HTTPS URL as `SITE_URL` in the production build environment. The production build generates metadata and the sitemap in `dist/`. If managing generated pages for another host, you can set `publicBaseURL` in [`site-config.js`](../site-config.js) and regenerate the pages. Include the project path if the site lives beneath one. Review builds omit domain-specific canonical URLs, social image URLs and the sitemap. Site links and images use relative paths. [Deployment settings](deployment.md)
 
 For a local metadata review with a test base URL, use a separate output directory.
 

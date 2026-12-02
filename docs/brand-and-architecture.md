@@ -14,7 +14,7 @@
 1. Use `index.html` for the homepage, legacy section anchors and quick access to the free library and audio labs. Dedicated routes serve the catalogue, resource details, Virtual Studio, Knowledge Hub, About, Contact and site information. `shell.js` shares the main navigation and footer. The homepage imports its audio lab only when the visitor opens it.
 2. Use `style.css` for the responsive layout and design tokens, and `catalogue.css` for catalogue and product components. Keep illustrations in `assets/brand/` and `assets/products/`. The homepage logic lives in `site.js`, the free resources and articles in `content.js`, and catalogue rendering in `catalogue.js`.
 3. Share the EQ and dynamics console through `lab-panel.js`, with its engine in `audio.js`, DSP in `dsp.js` and AudioWorklet in `processor.js`. The standalone instruments and editors have their own page and audio graph. Keep audio assets and the worklet same-origin. Local files are decoded in the browser.
-4. Serve the static files from the repository root with no build command. Ensure the deployment serves JavaScript modules with a JavaScript MIME type and uses HTTPS. A host migration does not require changing the application.
+4. Keep the website portable between static hosts. Netlify assembles the public files and production metadata into `dist/` with the dependency-free [release build](deployment.md). Serve JavaScript modules with a JavaScript MIME type and use HTTPS in production.
 
 ## Visual direction
 
