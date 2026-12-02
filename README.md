@@ -35,6 +35,6 @@ node scripts/build-release.mjs
 
 ## Deployment and launch
 
-Netlify builds and publishes `dist/` using [netlify.toml](netlify.toml). For production, supply the verified HTTPS base URL through the `SITE_URL` build variable or [site-config.js](site-config.js). [Deployment settings](docs/deployment.md) · [Search and sharing](docs/search-and-sharing.md)
+Netlify builds and publishes `dist/` using [netlify.toml](netlify.toml) and the project's primary HTTPS address. For a local production build, supply the verified base URL through `SITE_URL` or [site-config.js](site-config.js). [Deployment settings](docs/deployment.md) · [Search and sharing](docs/search-and-sharing.md)
 
 Review the [site inventory](docs/website-inventory.md), [test report](docs/pre-launch-testing.md) and [owner launch checklist](docs/launch-checklist.md) before publishing. GitHub Pages can serve the free prototype with purchases disabled. Use the commercial static host for the shop.

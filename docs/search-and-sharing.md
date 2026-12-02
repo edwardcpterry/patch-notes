@@ -29,7 +29,7 @@ The structured data describes the site and publisher, collections, and education
 
 ## Set the approved public URL
 
-For Netlify, set the verified HTTPS URL as `SITE_URL` in the production build environment. The production build generates metadata and the sitemap in `dist/`. If managing generated pages for another host, you can set `publicBaseURL` in [`site-config.js`](../site-config.js) and regenerate the pages. Include the project path if the site lives beneath one. Review builds omit domain-specific canonical URLs, social image URLs and the sitemap. Site links and images use relative paths. [Deployment settings](deployment.md)
+On Netlify, the production build uses the project's primary HTTPS address and generates metadata and the sitemap in `dist/`. For a different verified address, set `SITE_URL` for the build or `publicBaseURL` in [`site-config.js`](../site-config.js). Include the project path if the site lives beneath one. Review builds omit domain-specific canonical URLs, social image URLs and the sitemap. Site links and images use relative paths. [Deployment settings](deployment.md)
 
 For a local metadata review with a test base URL, use a separate output directory.
 

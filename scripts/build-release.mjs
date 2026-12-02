@@ -56,12 +56,14 @@ const secretPatterns = [
 
 function baseURL() {
   if (!production) return '';
-  const value = process.env.SITE_URL ?? siteConfig.publicBaseURL;
+  const {SITE_URL, NETLIFY, CONTEXT, URL: netlifyURL} = process.env;
+  const netlifyPrimaryURL = NETLIFY === 'true' && CONTEXT === 'production' ? netlifyURL : undefined;
+  const value = SITE_URL ?? siteConfig.publicBaseURL ?? netlifyPrimaryURL;
   let url;
   try {
     url = new URL(value);
   } catch {
-    throw new Error('Set the approved production HTTPS URL in SITE_URL or siteConfig.publicBaseURL.');
+    throw new Error('Set SITE_URL or siteConfig.publicBaseURL to the approved HTTPS URL, or build in a connected Netlify production project.');
   }
   if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash ||
       url.hostname === 'localhost' || url.hostname.endsWith('.localhost')) {
