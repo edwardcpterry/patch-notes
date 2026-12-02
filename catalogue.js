@@ -1,5 +1,6 @@
 import {categories, productFormats, products} from './products.js';
-import {freeResourceURL, getCheckout, getSampleDownload} from './resource-access.js';
+import {getCheckout, getSampleDownload} from './resource-access.js';
+import {productURL, freeResourceURL} from './public-routes.js';
 
 function element(tag, text, className) {
   const node = document.createElement(tag);
@@ -29,10 +30,6 @@ function categoryName(id) {
 
 function formatName(product) {
   return productFormats[product.format] ?? 'Teaching resource';
-}
-
-function productURL(id) {
-  return 'product.html?pack=' + encodeURIComponent(id);
 }
 
 function createProductCard(product) {
@@ -144,9 +141,18 @@ function initHome() {
   document.querySelector('#pack-samples').append(...products.filter(product => product.sampleTitle).map(createHomeSample));
 }
 
-function figure(asset, className) {
+function figure(asset, className, fullSize = false) {
   const node = element('figure', '', className);
-  node.append(image(asset), element('figcaption', asset.caption));
+  const artwork = image(asset);
+  if (fullSize) {
+    const preview = link(asset.src, '', 'product-preview-link');
+    preview.setAttribute('aria-label', 'View full-size illustration · ' + asset.alt);
+    preview.append(artwork);
+    node.append(preview);
+  } else {
+    node.append(artwork);
+  }
+  node.append(element('figcaption', asset.caption));
   return node;
 }
 
@@ -204,10 +210,18 @@ function createProductHero(product) {
   return hero;
 }
 
+function createProductSummary(product) {
+  const summary = element('div', '', 'wrap product-summary-grid');
+  const inclusions = section('inclusions', 'What’s included', 'product-side-section');
+  inclusions.append(bulletList(product.included));
+  summary.append(inclusions, createAvailability(product));
+  return summary;
+}
+
 function createProductContent(product) {
   const layout = element('div', '', 'wrap product-layout');
   const main = element('div', '', 'product-story');
-  const sidebar = element('aside', '', 'product-sidebar');
+  const sidebar = element('div', '', 'product-sidebar');
 
   const outcomes = section('outcomes', 'Suggested learning outcomes');
   outcomes.append(bulletList(product.outcomes));
@@ -223,7 +237,7 @@ function createProductContent(product) {
 
   const previews = section('previews', 'Resource previews');
   const previewImages = element('div', '', 'product-preview-grid');
-  previewImages.append(...product.previews.map(asset => figure(asset, 'product-preview')));
+  previewImages.append(...product.previews.map(asset => figure(asset, 'product-preview', true)));
   previews.append(previewImages);
 
   const faqs = section('faqs', 'Frequently asked questions');
@@ -235,19 +249,17 @@ function createProductContent(product) {
   }
   faqs.append(questions);
 
-  const inclusions = section('inclusions', 'What’s included', 'product-side-section');
-  inclusions.append(bulletList(product.included));
   const requirements = section('requirements', 'Technical requirements', 'product-side-section');
   requirements.append(bulletList(product.requirements));
 
   main.append(outcomes, curriculum, previews, faqs);
-  sidebar.append(createAvailability(product), inclusions, requirements);
+  sidebar.append(requirements);
   layout.append(main, sidebar);
   return layout;
 }
 
 function initProduct() {
-  const id = new URLSearchParams(location.search).get('pack');
+  const id = document.body.dataset.productId ?? new URLSearchParams(location.search).get('pack');
   const product = products.find(item => item.id === id);
   const root = document.querySelector('#product-detail');
   if (!product) {
@@ -262,7 +274,7 @@ function initProduct() {
   }
   document.title = product.title + ' | Patch Notes';
   document.querySelector('meta[name="description"]').content = product.summary;
-  root.replaceChildren(createProductHero(product), createProductContent(product));
+  root.replaceChildren(createProductHero(product), createProductSummary(product), createProductContent(product));
 }
 
 const page = document.body.dataset.page;

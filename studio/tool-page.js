@@ -15,6 +15,7 @@ if (tool && main) {
 
   const chrome = document.createElement('div');
   chrome.className = 'pn-tool-chrome';
+  chrome.setAttribute('role', 'banner');
   chrome.innerHTML = `
     <a class="pn-tool-skip" href="#${main.id}">Skip to controls</a>
     <div class="pn-tool-bar">

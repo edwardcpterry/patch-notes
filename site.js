@@ -1,7 +1,7 @@
-import {resources, articles} from './content.js';
-import {labs} from './audio.js';
-import {mountLabPanel} from './lab-panel.js';
-import {freeResourceURL, teachingNotesDownload} from './resource-access.js';
+import {resources} from './content.js';
+import {teachingNotesDownload} from './resource-access.js';
+import {freeResourceURL} from './public-routes.js';
+import {renderKnowledge} from './knowledge.js';
 
 const $ = selector => document.querySelector(selector);
 const make = (tag, content, className) => {
@@ -54,12 +54,23 @@ for (const button of filters) button.addEventListener('click', () => {
   $('#resource-status').textContent = cards.filter(card => !card.hidden).length + ' resources shown';
 });
 
-const useLab = mountLabPanel($('#lab-panel'));
-for (const article of articles) {
-  const details = make('details');
-  const link = make('a','Try the '+labs[article.lab].title.toLowerCase()+' lab');
-  link.href = '#studio';
-  link.addEventListener('click', () => useLab(article.lab));
-  details.append(make('summary',article.title),...article.text.map(paragraph => make('p',paragraph)),link);
-  $('#articles').append(details);
-}
+const loadLabs = $('#load-home-labs');
+const labPanel = $('#lab-panel');
+
+loadLabs.addEventListener('click', async () => {
+  const status = $('#lab-load-status');
+  loadLabs.disabled = true;
+  status.textContent = 'Loading the audio lab…';
+  try {
+    const {mountLabPanel} = await import('./lab-panel.js');
+    mountLabPanel(labPanel);
+    status.textContent = '';
+    labPanel.querySelector('[data-lab][aria-pressed="true"]').focus();
+    loadLabs.hidden = true;
+  } catch {
+    status.textContent = 'The lab could not load. Try again or open it from the Virtual Studio.';
+    loadLabs.disabled = false;
+  }
+});
+
+renderKnowledge($('#articles'));

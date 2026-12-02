@@ -7,20 +7,21 @@
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
   align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
-  padding-block: clamp(2.8rem, 7vw, 5.5rem);
+  gap: clamp(1.5rem, 5vw, 4.25rem);
+  padding-block: clamp(2.5rem, 6vw, 4.75rem);
 }
 
 .free-masthead-layout .intro { max-width: 37rem; }
 
 .free-masthead-layout > img {
   justify-self: end;
-  width: min(100%, 22rem);
+  width: min(100%, 20rem);
   border-radius: var(--pn-radius-card);
   border: 1px solid var(--pn-control-border);
   background: var(--pn-cream);
 }
 
+.free-directory { padding-top: clamp(2rem, 5vw, 4rem); }
 .free-directory .filters { margin-bottom: var(--pn-space-1); }
 
 .free-count {
@@ -55,7 +56,7 @@
 
 .free-card-art-sample {
   object-fit: contain;
-  background: var(--pn-cream);
+  background: var(--pn-sage);
 }
 
 .free-card-body {
@@ -88,6 +89,7 @@
 }
 
 .free-card-body .button { margin-top: auto; }
+.free-card-body .button:focus-visible { outline-offset: 3px; }
 
 .free-breadcrumb {
   padding-top: var(--pn-space-4);
@@ -108,7 +110,8 @@
 
 .free-detail-heading h1 {
   max-width: 16ch;
-  font-size: clamp(2.55rem, 5.2vw, 4.65rem);
+  font-size: clamp(2.4rem, 5vw, 4.65rem);
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -152,6 +155,11 @@
   max-width: 45rem;
 }
 
+.resource-notes > section + section {
+  padding-top: var(--pn-space-3);
+  border-top: 1px solid var(--pn-rule);
+}
+
 .resource-notes h2 {
   margin-bottom: var(--pn-space-2);
   font-size: clamp(1.55rem, 3vw, 2.3rem);
@@ -179,38 +187,42 @@
 
 .free-sample-cover figcaption {
   margin-top: var(--pn-space-1);
-  color: var(--pn-text-muted);
+  color: var(--pn-charcoal);
   font-size: .9375rem;
+  line-height: 1.45;
 }
 
 .free-sample-body {
-  display: grid;
-  grid-template-columns: minmax(12rem, .75fr) minmax(0, 1.6fr);
-  align-items: start;
-  gap: clamp(1.75rem, 5vw, 4rem);
   padding-block: clamp(2rem, 5vw, 4rem) var(--pn-section-space);
   border-top: 1px solid var(--pn-rule);
 }
 
 .sample-detail-access {
+  max-width: 33rem;
+  margin-top: var(--pn-space-4);
   padding: clamp(1rem, 2.5vw, 1.5rem);
-  border: 1px solid var(--pn-rule);
+  border: 1px solid var(--pn-control-border);
   border-radius: var(--pn-radius-card);
   background: var(--pn-sage);
 }
 
 .sample-detail-access h2 { font-size: 1.55rem; letter-spacing: -.03em; }
 .sample-detail-access p, .sample-detail-access .button { margin-top: var(--pn-space-2); }
+.free-sample-comparison { max-width: 62rem; }
 .free-sample-comparison h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 
 .free-comparison-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: var(--pn-space-3);
   margin-top: var(--pn-space-3);
 }
 
 .free-comparison-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--pn-rule);
   border-radius: var(--pn-radius-card);
@@ -220,11 +232,11 @@
 .free-comparison-card h3 { margin-bottom: var(--pn-space-2); font-size: 1.25rem; letter-spacing: -.02em; }
 .free-comparison-card ul { margin-block: 0 var(--pn-space-3); padding-left: 1.2rem; }
 .free-comparison-card li + li { margin-top: var(--pn-space-1); }
+.free-comparison-card .button { margin-top: auto; }
 .free-missing p { margin-block: var(--pn-space-3); }
 
 @media (max-width: 850px) {
   .free-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .free-sample-body { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 650px) {
@@ -237,4 +249,5 @@
 
 @media (max-width: 490px) {
   .free-card-grid, .free-comparison-grid { grid-template-columns: 1fr; }
+  .free-directory .filters { margin-top: var(--pn-space-3); }
 }

@@ -1,5 +1,5 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Patch Notes | Multitrack Audio Editor</title><style>
-:root{--bg:#0b2422;--panel:#123630;--line:#3b7166;--mint:#9ce7d0;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:14px system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:18px}header,.toolbar,.trackhead,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:7px 0;font-size:26px}h2{font-size:17px;margin:0 0 12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:13px 0}button,select,input[type=file]{background:#25554d;color:var(--cream);border:1px solid #5d9589;border-radius:7px;padding:9px;font:inherit}button{cursor:pointer}button:disabled{opacity:.4}button.active{background:#9ce7d0;color:#102d2b}input[type=range]{accent-color:var(--mint);width:105px}label{display:inline-flex;align-items:center;gap:6px}small,.muted{color:#b5cec6}#timeline{overflow-x:auto;touch-action:pan-x}.lane{display:flex;min-height:108px;border-top:1px solid #37685f}.trackhead{width:170px;min-width:170px;align-content:center;padding:8px;display:flex;flex-direction:column;align-items:stretch;background:#19413b}.trackhead input[type=text]{width:100%;background:#0d2a27;border:1px solid #52786f;color:white;padding:5px;border-radius:4px}.trackhead .row{gap:4px}.trackhead button{padding:5px 7px}.trackhead input[type=range]{width:100%}.trackhead .muted{font-size:11px}.trackcanvas{height:108px;min-width:750px;flex:1;display:block;touch-action:none;cursor:crosshair;background:#092825}.ruler{display:flex;margin-left:170px;height:24px;position:relative;background:#0a2a27;border-bottom:1px solid #52786f}.ruler span{position:absolute;font-size:11px;color:#a7cfc4}#help{line-height:1.5}#status{min-height:18px;color:var(--yellow)}.pill{padding:4px 8px;border:1px solid #477c70;border-radius:20px}.selected{outline:2px solid var(--yellow)}@media(max-width:650px){main{padding:9px}.trackhead{width:128px;min-width:128px}.ruler{margin-left:128px}.trackcanvas{min-width:680px}button{padding:8px 7px}h1{font-size:22px}}
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#0b2422;--panel:#123630;--line:#3b7166;--mint:#9ce7d0;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:14px system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:18px}header,.toolbar,.trackhead,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{justify-content:space-between}h1{margin:7px 0;font-size:26px}h2{font-size:17px;margin:0 0 12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:13px 0}button,select,input[type=file]{background:#25554d;color:var(--cream);border:1px solid #5d9589;border-radius:7px;padding:9px;font:inherit}button{cursor:pointer}button:disabled{opacity:.4}button.active{background:#9ce7d0;color:#102d2b}input[type=range]{accent-color:var(--mint);width:105px}label{display:inline-flex;align-items:center;gap:6px}small,.muted{color:#b5cec6}#timeline{overflow-x:auto;touch-action:pan-x}.lane{display:flex;min-height:108px;border-top:1px solid #37685f}.trackhead{width:170px;min-width:170px;align-content:center;padding:8px;display:flex;flex-direction:column;align-items:stretch;background:#19413b}.trackhead input[type=text]{width:100%;background:#0d2a27;border:1px solid #52786f;color:white;padding:5px;border-radius:4px}.trackhead .row{gap:4px}.trackhead button{padding:5px 7px}.trackhead input[type=range]{width:100%}.trackhead .muted{font-size:11px}.trackcanvas{height:108px;min-width:750px;flex:1;display:block;touch-action:none;cursor:crosshair;background:#092825}.ruler{display:flex;margin-left:170px;height:24px;position:relative;background:#0a2a27;border-bottom:1px solid #52786f}.ruler span{position:absolute;font-size:11px;color:#a7cfc4}#help{line-height:1.5}#status{min-height:18px;color:var(--yellow)}.selected{outline:2px solid var(--yellow)}@media(max-width:650px){main{padding:9px}.trackhead{width:128px;min-width:128px}.ruler{margin-left:128px}.trackcanvas{min-width:680px}button{padding:8px 7px}h1{font-size:22px}}
 input[type=range]:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, #timeline:focus-visible {
   outline: 2px solid var(--yellow);
   outline-offset: 3px;
@@ -12,14 +12,26 @@ input[type=range]:focus-visible, button:focus-visible, select:focus-visible, inp
 .timeline-controls input[type=range] { width: min(100%, 160px) }
 .timeline-controls output { min-width:4ch; font-variant-numeric:tabular-nums }
 @media(pointer:coarse) {
-  button, select, input[type=file] { min-height:44px }
+  button, select, input[type=file], .toolbar input[type=number] { min-height:44px }
   .trackhead button { min-width:44px }
 }
 </style>
 <link rel="stylesheet" href="../tool-page.css">
 <script type="module" src="../tool-page.js"></script>
+<!-- SEO metadata start -->
+<title>Multitrack Audio Editor | Patch Notes</title>
+<meta name="description" content="Import, arrange and edit audio clips on a shared timeline, then render a WAV mixdown.">
+<meta property="og:title" content="Multitrack Audio Editor | Patch Notes">
+<meta property="og:description" content="Import, arrange and edit audio clips on a shared timeline, then render a WAV mixdown.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patch Notes">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="image_src" href="../../assets/brand/social-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Multitrack Audio Editor","description":"Import, arrange and edit audio clips on a shared timeline, then render a WAV mixdown.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"Patch Notes","description":"Independent UK music education publisher."},"learningResourceType":"Interactive audio tool","isAccessibleForFree":true}</script>
+<!-- SEO metadata end -->
 </head><body data-studio-tool="multitrack-editor"><main>
-<header><div><small>PATCH NOTES · MUSIC EDUCATION, MADE CREATIVE</small><h1>Multitrack Audio Editor</h1><small>Record · split · duplicate · normalise · crossfade · mix</small></div><span class="pill">STUDIO / AUDIO</span></header>
+<header><div><h1>Multitrack Audio Editor</h1><small>Arrange clips, shape transitions with fades and export a mix.</small></div></header>
 <section class="panel"><div class="toolbar">
 <button id="demo">Load multitrack demo</button><label>Import audio <input id="import" type="file" accept="audio/*"></label>
 <button id="record">● Record microphone</button><button id="stoprec" disabled>■ Stop recording</button>
@@ -27,14 +39,14 @@ input[type=range]:focus-visible, button:focus-visible, select:focus-visible, inp
 <label>Tempo <input id="bpm" type="number" min="50" max="220" value="110" style="width:65px"></label>
 <label><input id="snap" type="checkbox" checked> Snap to beat</label>
 </div><p id="status" role="status">Load the multitrack demo to begin. Tap a clip to select it.</p></section>
-<section class="panel"><h2>Arrangement timeline</h2>
+<section class="panel"><h2 id="timeline-heading">Arrangement timeline</h2>
 <div class="toolbar timeline-controls">
   <label>Playhead <input id="seek" type="range" min="0" max="16" step=".01" value="0"><output id="seek-value" aria-hidden="true">0.00 s</output></label>
   <label>Scroll arrangement <input id="timeline-scroll" type="range" min="0" max="0" step="1" value="0" aria-controls="timeline"></label>
-</div><div id="timeline" tabindex="0" aria-label="Multitrack arrangement"><div class="ruler" id="ruler"></div><div id="lanes"></div></div>
-<p class="muted">Tap a clip to select it and set the playhead. Drag its centre to move it or drag an edge to trim it. Use Scroll arrangement to reach later bars on touch screens. A yellow outline marks the selected clip.</p></section>
+</div><div id="timeline" tabindex="0" role="region" aria-labelledby="timeline-heading" aria-describedby="timeline-hint"><div class="ruler" id="ruler"></div><div id="lanes"></div></div>
+<p class="muted" id="timeline-hint">Tap a clip to select it and set the playhead. You can also choose it in the editor below. Drag its centre to move it or drag an edge to trim it. Use Scroll arrangement to reach later bars on touch screens. A yellow outline marks the selected clip.</p></section>
 <section class="panel"><h2>Selected clip editor</h2><div class="toolbar timeline-controls"><label>Clip <select id="clip-select"><option value="">Choose a clip</option></select></label></div><div class="toolbar"><button id="split">Split at playhead</button><button id="duplicate">Duplicate clip</button><button id="delete">Delete clip</button><button id="normalize">Normalise clip</button><button id="reverse">Reverse clip</button><button id="crossfade">Crossfade adjacent clips</button></div>
-<div class="toolbar" style="margin-top:10px"><label>Fade in <input id="fadein" type="range" min="0" max="2" step=".05" value="0"><output id="fadeinv">0.00 s</output></label><label>Fade out <input id="fadeout" type="range" min="0" max="2" step=".05" value="0"><output id="fadeoutv">0.00 s</output></label><label>Clip gain <input id="clipgain" type="range" min="-24" max="12" step="1" value="0"><output id="clipgainv">0 dB</output></label><span id="selection" class="muted">No clip selected</span></div></section>
+<div class="toolbar" style="margin-top:10px"><label>Fade in <input id="fadein" type="range" min="0" max="2" step=".05" value="0"><output id="fadeinv" aria-hidden="true">0.00 s</output></label><label>Fade out <input id="fadeout" type="range" min="0" max="2" step=".05" value="0"><output id="fadeoutv" aria-hidden="true">0.00 s</output></label><label>Clip gain <input id="clipgain" type="range" min="-24" max="12" step="1" value="0"><output id="clipgainv" aria-hidden="true">0 dB</output></label><span id="selection" class="muted">No clip selected</span></div></section>
 <section class="panel"><h2>Mix and export</h2><div class="toolbar"><button id="addtrack">+ Add empty track</button><button id="export">Export full mix as WAV</button><label>Export sample rate <select id="sr"><option value="44100">44.1 kHz</option><option value="48000">48 kHz</option></select></label></div><p class="muted">Track faders and mute/solo affect playback and exported mixes. Recording adds a new track at the playhead. Crossfades use overlapping clips on the same track; adjacent clips can be overlapped automatically.</p></section>
 <section class="panel" id="help"><strong>Teaching prompts:</strong> Split a drum loop at a transient; duplicate a phrase; compare its peak before and after normalisation; overlap two clips and apply a crossfade; record a spoken phrase and mix it with the backing tracks. <strong>Recording and export:</strong> Audio is processed on your device. Export a WAV to keep a mix before closing the page. Microphone recording requires browser permission and a secure page such as HTTPS or localhost. If recording is unavailable, record in another app and import the audio.</section>
 </main><script>
@@ -89,16 +101,20 @@ if(kind==='bass')v=.25*Math.sin(2*Math.PI*(t*55+Math.sin(t*2)*.12))*(.55+.45*Mat
 if(kind==='pad')v=.12*(Math.sin(2*Math.PI*220*t)+.55*Math.sin(2*Math.PI*277.18*t)+.4*Math.sin(2*Math.PI*329.63*t))*(.75+.25*Math.sin(t*1.4));
 d[i]=Math.max(-1,Math.min(1,v))}return buildBuffer(d,sr)}
 function loadDemo(){stop();tracks=['Drums','Bass','Pad'].map((n,i)=>{let t=mkTrack(n),b=generated(['drums','bass','pad'][i]);for(let j=0;j<4;j++)t.clips.push(clip(b,j*4));return t});selected=tracks[0].clips[0].id;playhead=0;render();msg('Three demo tracks loaded. Try splitting, duplicating and crossfading clips.')}
-function makeTrackUI(track) {
+function makeTrackUI(track,index) {
   const lane = document.createElement('div');
   lane.className = 'lane';
   const head = document.createElement('div');
   head.className = 'trackhead';
+  head.setAttribute('role','group');
+  const labelTrack=()=>head.setAttribute('aria-label',`Track ${index+1}: ${track.name}`);
+  labelTrack();
   head.innerHTML = '<input type="text" aria-label="Track name"><div class="row"><button class="mute" type="button" aria-label="Mute track">M</button><button class="solo" type="button" aria-label="Solo track">S</button><label class="muted">Pan <input class="pan" type="range" min="-1" max="1" step=".05" value="0" style="width:58px"></label></div><label class="muted">Volume <input class="volume" type="range" min="0" max="1.5" step=".01" value="1"></label>';
   const name = head.querySelector('input[type=text]');
   name.value = track.name;
   name.onchange = event => {
     track.name = event.target.value;
+    labelTrack();
     updateClipChoices();
     updateEditor();
   };
@@ -113,8 +129,20 @@ function makeTrackUI(track) {
   }
   for (const [selector, key] of [['.pan', 'pan'], ['.volume', 'gain']]) {
     const input = head.querySelector(selector);
+    const reflectValue=()=>{
+      const value=track[key];
+      const text=key==='gain'
+        ? (value===0?'Silent':db(value).toFixed(1)+' dB')
+        : value===0?'Centre':Math.round(Math.abs(value)*100)+'% '+(value<0?'left':'right');
+      input.setAttribute('aria-valuetext',text);
+    };
     input.value = track[key];
-    input.oninput = event => { track[key] = +event.target.value; syncLiveMix(); };
+    reflectValue();
+    input.oninput = event => {
+      track[key] = +event.target.value;
+      reflectValue();
+      syncLiveMix();
+    };
   }
   const canvas = document.createElement('canvas');
   canvas.className = 'trackcanvas';
@@ -188,9 +216,27 @@ function updateScrollControl() {
   control.max = Math.max(0, timeline.scrollWidth - timeline.clientWidth);
   control.value = timeline.scrollLeft;
   control.disabled = +control.max === 0;
+  control.setAttribute('aria-valuetext', control.disabled ? 'Full arrangement visible' : Math.round(+control.value / +control.max * 100) + '% across the arrangement');
 }
 
-function updateEditor(){ $('clip-select').value=selected??'';let x=sel();$('selection').textContent=x?`${x.t.name} · ${x.c.start.toFixed(2)}s · length ${x.c.duration.toFixed(2)}s`:'No clip selected';for(let id of ['fadein','fadeout','clipgain'])$(id).disabled=!x;if(!x)return;$('fadein').value=x.c.fadeIn;$('fadeout').value=x.c.fadeOut;$('clipgain').value=Math.round(db(x.c.gain));$('fadeinv').textContent=x.c.fadeIn.toFixed(2)+' s';$('fadeoutv').textContent=x.c.fadeOut.toFixed(2)+' s';$('clipgainv').textContent=Math.round(db(x.c.gain))+' dB'}
+function updateEditor() {
+  $('clip-select').value=selected??'';
+  const match=sel();
+  $('selection').textContent=match
+    ? `${match.t.name} · ${match.c.start.toFixed(2)} s · Length ${match.c.duration.toFixed(2)} s`
+    : 'No clip selected';
+  for(const id of ['fadein','fadeout','clipgain']) $(id).disabled=!match;
+  if(!match) return;
+  const {fadeIn,fadeOut,gain:clipGain}=match.c;
+  for(const [id,value,unit] of [
+    ['fadein',fadeIn,'s'],['fadeout',fadeOut,'s'],['clipgain',Math.round(db(clipGain)),'dB'],
+  ]){
+    const text=(unit==='s'?value.toFixed(2):value)+' '+unit;
+    $(id).value=value;
+    $(id+'v').textContent=text;
+    $(id).setAttribute('aria-valuetext',text);
+  }
+}
 function applyEnv(node, clip, when, elapsed = 0) {
   const fadeIn = Math.min(clip.fadeIn, clip.duration / 2);
   const fadeOut = Math.min(clip.fadeOut, clip.duration / 2);

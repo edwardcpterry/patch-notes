@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Patch Notes is an independent UK music education publisher. Explore free teaching resources and interactive audio labs for Music Technology.">
-<title>Patch Notes | Music education, made creative</title>
+
 <link rel="icon" href="assets/brand/waveform.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="catalogue.css">
@@ -12,6 +11,18 @@
 <script type="module" src="shell.js"></script>
 <script type="module" src="catalogue.js"></script>
 <script type="module" src="site.js"></script>
+<!-- SEO metadata start -->
+<title>Patch Notes | Music education, made creative</title>
+<meta name="description" content="Patch Notes is an independent UK music education publisher. Explore Logic Pro teaching packs, free classroom resources and interactive audio tools.">
+<meta property="og:title" content="Patch Notes | Music education, made creative">
+<meta property="og:description" content="Patch Notes is an independent UK music education publisher. Explore Logic Pro teaching packs, free classroom resources and interactive audio tools.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patch Notes">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="image_src" href="assets/brand/social-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Patch Notes","description":"Patch Notes is an independent UK music education publisher. Explore Logic Pro teaching packs, free classroom resources and interactive audio tools.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"Patch Notes","description":"Independent UK music education publisher."}}</script>
+<!-- SEO metadata end -->
 </head>
 <body id="top" data-page="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -22,7 +33,7 @@
       <div class="hero-copy">
         <p class="eyebrow">Independent UK music education publisher</p>
         <h1 id="hero-heading">Better resources.<br>More creative classrooms.</h1>
-        <p class="intro">Practical teaching packs, standalone lessons and interactive audio labs for secondary and sixth-form Music Technology.</p>
+        <p class="intro">Editable teaching packs, original listening activities and browser-based audio labs for secondary and sixth-form Music Technology. Designed by a working music educator.</p>
         <div class="actions"><a class="button primary" href="teaching-resources.html">Browse teaching packs</a><a class="button outline" href="free-resources.html">Explore free resources</a></div>
       </div>
       <div class="hero-art">
@@ -36,7 +47,7 @@
         <div>
           <p class="eyebrow">Music Technology</p>
           <h2 id="featured-heading">Teaching packs for Logic Pro</h2>
-          <p class="section-intro">Six connected lessons in each pack, with editable teaching materials and practical work students can hear and make.</p>
+          <p class="section-intro">Six connected lessons in each pack, with editable PowerPoint materials to adapt for your class and practical work students can hear and make.</p>
         </div>
         <a class="button outline" href="teaching-resources.html">View teaching catalogue</a>
       </div>
@@ -67,8 +78,12 @@
       <p class="eyebrow">Interactive audio labs</p>
       <h2 id="studio-heading">Virtual studio</h2>
       <p class="section-intro">Listen to a demo or load your own audio. Adjust the controls, compare with bypass and hear what changes.</p>
-      <a class="button outline studio-browse" href="studio.html">Browse all studio tools</a>
+      <div class="actions lab-entry">
+        <button class="button primary" id="load-home-labs" type="button" aria-controls="lab-panel">Open EQ and dynamics labs</button>
+        <a class="button outline studio-browse" href="studio.html">Browse all studio tools</a>
+      </div>
       <div id="lab-panel"></div>
+      <p id="lab-load-status" role="status"></p>
       <noscript><p>Enable JavaScript to use the audio labs.</p></noscript>
     </div>
   </section>
@@ -77,6 +92,7 @@
       <p class="eyebrow">Reference and technique</p>
       <h2 id="hub-heading">Knowledge hub</h2>
       <p class="section-intro">Short explanations to pair with a lesson or a studio session.</p>
+      <a class="button outline editorial-action" href="knowledge-hub.html">Visit the Knowledge Hub</a>
     </div>
     <div class="hub-list" id="articles"></div>
   </section>
@@ -89,7 +105,7 @@
       <div>
         <p>Patch Notes is an educator-led independent UK publisher founded by Ed Terry, an experienced music teacher and Director of Music with an interest in music technology and creative teaching.</p>
         <p>We create practical resources that give teachers a clear sequence to build on and students time to experiment. We’re starting with Music Technology for secondary schools and sixth forms, with Primary, Secondary and GCSE Music resources planned.</p>
-        <a class="button outline" href="contact.html">Contact Patch Notes</a>
+        <a class="button outline" href="about.html">About the publisher</a>
       </div>
     </div>
   </section>

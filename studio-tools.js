@@ -1,3 +1,5 @@
+import {studioLabURL} from './public-routes.js';
+
 export const studioGroups = [
   {id: 'create', title: 'Create and arrange'},
   {id: 'mix', title: 'Edit, mix and shape sound'},
@@ -87,5 +89,5 @@ export const studioTools = [
 ];
 
 export function studioToolURL(tool) {
-  return tool.group === 'labs' ? 'studio/lab.html?lab=' + tool.id : 'studio/tools/' + tool.id + '.html';
+  return tool.group === 'labs' ? studioLabURL(tool.id) : 'studio/tools/' + tool.id + '.html';
 }

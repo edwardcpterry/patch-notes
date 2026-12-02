@@ -6,8 +6,8 @@ const mainLinks = [
   ['Teaching resources', 'teaching-resources.html', 'catalogue'],
   ['Free resources', 'free-resources.html', 'free-resources'],
   ['Virtual studio', 'studio.html', 'studio'],
-  ['Knowledge hub', homePath + '#hub'],
-  ['About', homePath + '#about'],
+  ['Knowledge hub', 'knowledge-hub.html', 'knowledge'],
+  ['About', 'about.html', 'about'],
   ['Contact', 'contact.html', 'contact']
 ];
 const infoLinks = [

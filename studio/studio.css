@@ -89,3 +89,8 @@
   .studio-intro-layout img { justify-self: start; }
   .lab-route .studio { padding: var(--pn-space-1); }
 }
+
+.studio .lab-entry .studio-browse { margin-top: 0; }
+.studio .lab-entry .primary { background: var(--pn-sage); color: var(--pn-charcoal); }
+.studio .lab-entry .primary:hover { background: var(--pn-yellow); }
+#lab-load-status:not(:empty) { margin-top: var(--pn-space-2); color: var(--pn-sage); }

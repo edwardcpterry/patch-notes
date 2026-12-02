@@ -16,11 +16,15 @@ For Cloudflare Pages or Netlify, connect the GitHub repository, leave the build 
 
 In the repository's **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save. Use this for the free prototype with purchase links unset. GitHub Pages serves the root directly. Asset paths are relative so they work under the repository subpath. The `.nojekyll` file keeps publication buildless.
 
+## Search and social previews
+
+Set the approved HTTPS base URL in `site-config.js`, then run `node scripts/generate-public-pages.mjs` and `node scripts/generate-public-pages.mjs --check`. The site serves the generated detail pages directly. See [Search and sharing](docs/search-and-sharing.md) for metadata, sitemap and legacy links.
+
 ## Edit the library
 
-Edit the standalone free resources and knowledge articles in `content.js`. The homepage reader and `resource.html?resource=YOUR-ID` both generate free Markdown downloads directly from those notes. `free-resources.html` lists the notes and the Lesson 1 sample pages.
+Edit the standalone free resources and knowledge articles in `content.js`. The homepage reader and `resource-YOUR-ID.html` both generate free Markdown downloads directly from those notes. `free-resources.html` lists the notes and the Lesson 1 sample pages.
 
-Edit the teaching catalogue in `products.js`. The catalogue, homepage teasers, free sample listings and product pages all use this file. Give each product a stable ID, category and format (`pack`, `lesson` or `bundle`). Include accessible descriptions for approved images. A product page is linked as `product.html?pack=YOUR-ID`, and the category filter can be linked as `teaching-resources.html?category=YOUR-CATEGORY`.
+Edit the teaching catalogue in `products.js`. The catalogue, homepage teasers, free sample listings and product pages all use this file. Give each product a stable ID, category and format (`pack`, `lesson` or `bundle`). Include accessible descriptions for approved images. A product page is linked as `YOUR-ID.html`, and the category filter can be linked as `teaching-resources.html?category=YOUR-CATEGORY`.
 
 Configure approved sample ZIP URLs and verified Payhip checkout links in `resource-access.js`. The initial values are `null`. The homepage, directory and product pages all read the same configuration. Keep the complete paid archives in Payhip and use this repository for public files and site code. See [Commerce and downloads](docs/commerce-and-downloads.md) for the upload, checkout and launch steps.
 

@@ -56,10 +56,6 @@ export function getCheckout(productId) {
   };
 }
 
-export function freeResourceURL(id) {
-  return 'resource.html?resource=' + encodeURIComponent(id);
-}
-
 export function teachingNotesDownload(resource) {
   const sections = resource.sections.map(([title, body]) => '## ' + title + '\n\n' + body);
   return new Blob(['# ' + resource.title + '\n\n' + sections.join('\n\n') + '\n'], {

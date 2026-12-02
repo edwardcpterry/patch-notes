@@ -1,6 +1,7 @@
 import { resources } from './content.js';
 import { products } from './products.js';
-import { freeResourceURL, getSampleDownload, teachingNotesDownload } from './resource-access.js';
+import { getSampleDownload, teachingNotesDownload } from './resource-access.js';
+import { freeResourceURL, productURL } from './public-routes.js';
 
 const resourceTypes = { pack: 'Teaching pack', lesson: 'Individual lesson', sample: 'Free Lesson 1 sample' };
 const samples = products
@@ -157,6 +158,7 @@ function renderSample(host, resource) {
     access.append(element('p', 'The Lesson 1 download link is pending.'));
   }
 
+  header.append(access);
   const hero = element('div', '', 'wrap free-sample-hero');
   const cover = element('figure', '', 'free-sample-cover');
   const image = element('img');
@@ -180,18 +182,19 @@ function renderSample(host, resource) {
   full.append(
     element('h3', 'Full teaching pack'),
     list(product.included),
-    link('product.html?pack=' + encodeURIComponent(product.id), 'View full teaching pack', 'button outline')
+    link(productURL(product.id), 'View full teaching pack', 'button outline')
   );
   grid.append(sample, full);
   comparison.append(comparisonTitle, grid);
-  body.append(access, comparison);
+  body.append(comparison);
   host.append(hero, body);
 }
 
 function initDetail(host) {
-  const id = new URLSearchParams(location.search).get('resource');
+  const id = document.body.dataset.resourceId ?? new URLSearchParams(location.search).get('resource');
   const resource = library.find(item => item.id === id);
   if (resource) {
+    host.replaceChildren();
     if (resource.product) renderSample(host, resource);
     else renderNotes(host, resource);
     return;

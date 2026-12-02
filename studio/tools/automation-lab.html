@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Patch Notes | Automation &amp; Modulation Lab</title>
+
 <style>
 :root{--bg:#0c2826;--panel:#143b36;--mint:#9ce7d0;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a;--line:#46786f}
 *{box-sizing:border-box}
@@ -30,6 +30,18 @@ canvas{width:100%;display:block;border-radius:8px;background:#0a2926}
 </style>
 <link rel="stylesheet" href="../tool-page.css">
 <script type="module" src="../tool-page.js"></script>
+<!-- SEO metadata start -->
+<title>Automation &amp; Modulation Lab | Patch Notes</title>
+<meta name="description" content="Draw changes over time and compare them with repeating modulation.">
+<meta property="og:title" content="Automation &amp; Modulation Lab | Patch Notes">
+<meta property="og:description" content="Draw changes over time and compare them with repeating modulation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patch Notes">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="image_src" href="../../assets/brand/social-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Automation & Modulation Lab","description":"Draw changes over time and compare them with repeating modulation.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"Patch Notes","description":"Independent UK music education publisher."},"learningResourceType":"Interactive audio tool","isAccessibleForFree":true}</script>
+<!-- SEO metadata end -->
 </head>
 <body data-studio-tool="automation-lab">
 <main id="main" tabindex="-1">
@@ -84,7 +96,7 @@ canvas{width:100%;display:block;border-radius:8px;background:#0a2926}
       <button id="remove">Remove selected point</button>
     </div>
     <p class="muted" id="curve-guide">Four bars. Tap an empty area to add a point, or drag a point to move it. With the graph focused, use Page Up or Page Down to select a point and the arrow keys to move it. The peach line follows playback.</p>
-    <canvas id="automation" width="850" height="290" tabindex="0" aria-label="Editable automation graph" aria-describedby="curve-guide" aria-keyshortcuts="PageUp PageDown ArrowLeft ArrowRight ArrowUp ArrowDown"></canvas>
+    <canvas id="automation" width="850" height="290" tabindex="0" role="group" aria-label="Editable automation graph" aria-describedby="curve-guide" aria-keyshortcuts="PageUp PageDown ArrowLeft ArrowRight ArrowUp ArrowDown"></canvas>
     <p class="hint" id="point-status" role="status"></p>
     <div class="controls">
       <span class="key"></span><span class="hint">Automation curve</span>
@@ -127,7 +139,7 @@ canvas{width:100%;display:block;border-radius:8px;background:#0a2926}
 
 <section class="panel">
   <h2>Live output waveform</h2>
-  <canvas id="scope" width="1100" height="115" aria-label="Live output waveform"></canvas>
+  <canvas id="scope" width="1100" height="115" role="img" aria-label="Live output waveform"></canvas>
   <p class="hint">This waveform is measured from the processed audio output. Use headphones to hear stereo panning.</p>
 </section>
 
@@ -142,7 +154,8 @@ canvas{width:100%;display:block;border-radius:8px;background:#0a2926}
 'use strict';
 const $ = id => document.getElementById(id);
 const clamp = (x,lo,hi) => Math.min(hi,Math.max(lo,x));
-const W=850,H=290,L=48,R=20,T=25,B=34;
+const L=48,R=20,T=25,B=34;
+let W=850,H=290;
 const initialPoints=[[0,.18],[.30,.78],[.65,.36],[1,.90]];
 let points=initialPoints.map(p=>p.slice());
 let selected=1,dragPointer=null;
@@ -393,6 +406,20 @@ lane.addEventListener('keydown',e=>{
   draw();
   announcePoint();
 });
+function resizeLane(){
+  const width=Math.round(lane.clientWidth);
+  const height=Math.round(lane.clientHeight);
+  const scale=Math.min(window.devicePixelRatio||1,2);
+  if(!width||!height)return;
+  W=width;
+  H=height;
+  lane.width=Math.round(W*scale);
+  lane.height=Math.round(H*scale);
+  lane.getContext('2d').setTransform(scale,0,0,scale,0,0);
+  draw();
+}
+new ResizeObserver(resizeLane).observe(lane);
+
 function drawScope(active){
   const c=$('scope'),g=c.getContext('2d');
   g.fillStyle='#0a2926';g.fillRect(0,0,c.width,c.height);
@@ -433,7 +460,7 @@ for(const [id,out,suffix] of [['rate','ratev',' Hz'],['depth','depthv','%'],['le
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||starting))stop()});
 window.addEventListener('pagehide',()=>{if(running||starting)stop()});
-draw();announcePoint();drawScope(false);
+resizeLane();announcePoint();drawScope(false);
 </script>
 </body>
 </html>

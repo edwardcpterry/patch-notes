@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Effects Rack | Patch Notes</title>
+
 <style>
 :root{--bg:#0b2523;--panel:#173c36;--line:#4c7c70;--mint:#9ce7d0;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a}
 *{box-sizing:border-box}
@@ -40,6 +40,18 @@ canvas{display:block;width:100%;height:114px;background:#0b2b27;border:1px solid
 </style>
 <link rel="stylesheet" href="../tool-page.css">
 <script type="module" src="../tool-page.js"></script>
+<!-- SEO metadata start -->
+<title>Effects Rack | Patch Notes</title>
+<meta name="description" content="Build an effects chain and compare different processing orders and settings.">
+<meta property="og:title" content="Effects Rack | Patch Notes">
+<meta property="og:description" content="Build an effects chain and compare different processing orders and settings.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patch Notes">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="image_src" href="../../assets/brand/social-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Effects Rack","description":"Build an effects chain and compare different processing orders and settings.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"Patch Notes","description":"Independent UK music education publisher."},"learningResourceType":"Interactive audio tool","isAccessibleForFree":true}</script>
+<!-- SEO metadata end -->
 </head>
 <body data-studio-tool="effects-rack">
 <main id="main" tabindex="-1">
@@ -63,15 +75,15 @@ canvas{display:block;width:100%;height:114px;background:#0b2b27;border:1px solid
     </label>
     <label>Tempo
       <input id="tempo" type="range" min="75" max="150" value="112" style="width:115px">
-      <output id="tempoVal">112 BPM</output>
+      <output id="tempoVal" aria-hidden="true">112 BPM</output>
     </label>
     <label>Input
       <input id="input" type="range" min="0" max="100" value="70" style="width:90px">
-      <output id="inputVal">70%</output>
+      <output id="inputVal" aria-hidden="true">70%</output>
     </label>
     <label>Output
       <input id="master" type="range" min="0" max="100" value="70" style="width:90px">
-      <output id="masterVal">70%</output>
+      <output id="masterVal" aria-hidden="true">70%</output>
     </label>
   </div>
   <p id="status" role="status">Ready · Tap Play to hear how effects change the sound.</p>
@@ -79,14 +91,14 @@ canvas{display:block;width:100%;height:114px;background:#0b2b27;border:1px solid
 
 <section class="panel">
   <div class="row" style="justify-content:space-between">
-    <strong>Signal chain · rearrange the processors</strong>
+    <h2>Signal chain</h2>
     <div class="row">
-      <button id="bypassAll" aria-label="Bypass all effects" aria-pressed="false">Bypass all: OFF</button>
+      <button id="bypassAll" aria-pressed="false">Bypass all: OFF</button>
       <button id="resetOrder">Reset order</button>
       <button id="resetAll">Reset controls</button>
     </div>
   </div>
-  <p class="muted">Use ↑ and ↓ to reorder on iPad, or drag the cards on a computer. Effect order changes the actual audio routing.</p>
+  <p class="muted">Use the earlier and later buttons to change the signal chain. You can also drag a processor with a mouse.</p>
   <div id="chain" class="chain" aria-live="polite"></div>
 </section>
 
@@ -95,17 +107,17 @@ canvas{display:block;width:100%;height:114px;background:#0b2b27;border:1px solid
     <div class="head">
       <h2>01 · Distortion</h2>
       <div class="head-actions">
-        <button data-move="up" aria-label="Move distortion earlier">↑</button>
-        <button data-move="down" aria-label="Move distortion later">↓</button>
-        <button id="distOn" class="active" aria-label="Distortion" aria-pressed="true">ON</button>
+        <button data-move="up" aria-label="Move distortion earlier">Earlier</button>
+        <button data-move="down" aria-label="Move distortion later">Later</button>
+        <button id="distOn" class="active" aria-label="Distortion on or off" aria-pressed="true">ON</button>
       </div>
     </div>
     <div class="controls">
-      <div class="control"><label for="drive">Drive</label><input id="drive" type="range" min="0" max="100" value="28"><output id="driveVal">28%</output></div>
-      <div class="control"><label for="tone">Tone</label><input id="tone" type="range" min="300" max="14000" value="6500"><output id="toneVal">6500 Hz</output></div>
-      <div class="control"><label for="distMix">Dry / wet</label><input id="distMix" type="range" min="0" max="100" value="35"><output id="distMixVal">35%</output></div>
+      <div class="control"><label for="drive">Drive</label><input id="drive" type="range" min="0" max="100" value="28"><output id="driveVal" aria-hidden="true">28%</output></div>
+      <div class="control"><label for="tone">Tone</label><input id="tone" type="range" min="300" max="14000" value="6500"><output id="toneVal" aria-hidden="true">6500 Hz</output></div>
+      <div class="control"><label for="distMix">Dry / wet</label><input id="distMix" type="range" min="0" max="100" value="35"><output id="distMixVal" aria-hidden="true">35%</output></div>
     </div>
-    <canvas id="distViz" width="600" height="120" aria-label="Distortion transfer curve"></canvas>
+    <canvas id="distViz" width="600" height="120" role="img" aria-label="Distortion transfer curve"></canvas>
     <p class="muted">Increase Drive to create additional harmonics. Tone rolls off high frequencies after distortion.</p>
   </section>
 
@@ -113,17 +125,17 @@ canvas{display:block;width:100%;height:114px;background:#0b2b27;border:1px solid
     <div class="head">
       <h2>02 · Chorus</h2>
       <div class="head-actions">
-        <button data-move="up" aria-label="Move chorus earlier">↑</button>
-        <button data-move="down" aria-label="Move chorus later">↓</button>
-        <button id="chorusOn" class="active" aria-label="Chorus" aria-pressed="true">ON</button>
+        <button data-move="up" aria-label="Move chorus earlier">Earlier</button>
+        <button data-move="down" aria-label="Move chorus later">Later</button>
+        <button id="chorusOn" class="active" aria-label="Chorus on or off" aria-pressed="true">ON</button>
       </div>
     </div>
     <div class="controls">
-      <div class="control"><label for="rate">Rate</label><input id="rate" type="range" min="2" max="50" value="12"><output id="rateVal">1.2 Hz</output></div>
-      <div class="control"><label for="depth">Depth</label><input id="depth" type="range" min="0" max="100" value="50"><output id="depthVal">50%</output></div>
-      <div class="control"><label for="chorusMix">Dry / wet</label><input id="chorusMix" type="range" min="0" max="100" value="30"><output id="chorusMixVal">30%</output></div>
+      <div class="control"><label for="rate">Rate</label><input id="rate" type="range" min="2" max="50" value="12"><output id="rateVal" aria-hidden="true">1.2 Hz</output></div>
+      <div class="control"><label for="depth">Depth</label><input id="depth" type="range" min="0" max="100" value="50"><output id="depthVal" aria-hidden="true">50%</output></div>
+      <div class="control"><label for="chorusMix">Dry / wet</label><input id="chorusMix" type="range" min="0" max="100" value="30"><output id="chorusMixVal" aria-hidden="true">30%</output></div>
     </div>
-    <canvas id="chorusViz" width="600" height="120" aria-label="Chorus delay modulation"></canvas>
+    <canvas id="chorusViz" width="600" height="120" role="img" aria-label="Chorus delay modulation"></canvas>
     <p class="muted">Two short, slightly different delays move in opposite directions to create a wider, shifting sound.</p>
   </section>
 
@@ -131,17 +143,17 @@ canvas{display:block;width:100%;height:114px;background:#0b2b27;border:1px solid
     <div class="head">
       <h2>03 · Delay</h2>
       <div class="head-actions">
-        <button data-move="up" aria-label="Move delay earlier">↑</button>
-        <button data-move="down" aria-label="Move delay later">↓</button>
-        <button id="delayOn" class="active" aria-label="Delay" aria-pressed="true">ON</button>
+        <button data-move="up" aria-label="Move delay earlier">Earlier</button>
+        <button data-move="down" aria-label="Move delay later">Later</button>
+        <button id="delayOn" class="active" aria-label="Delay on or off" aria-pressed="true">ON</button>
       </div>
     </div>
     <div class="controls">
-      <div class="control"><label for="delayTime">Time</label><input id="delayTime" type="range" min="70" max="800" value="320"><output id="delayTimeVal">320 ms</output></div>
-      <div class="control"><label for="feedback">Feedback</label><input id="feedback" type="range" min="0" max="78" value="35"><output id="feedbackVal">35%</output></div>
-      <div class="control"><label for="delayMix">Dry / wet</label><input id="delayMix" type="range" min="0" max="100" value="28"><output id="delayMixVal">28%</output></div>
+      <div class="control"><label for="delayTime">Time</label><input id="delayTime" type="range" min="70" max="800" value="320"><output id="delayTimeVal" aria-hidden="true">320 ms</output></div>
+      <div class="control"><label for="feedback">Feedback</label><input id="feedback" type="range" min="0" max="78" value="35"><output id="feedbackVal" aria-hidden="true">35%</output></div>
+      <div class="control"><label for="delayMix">Dry / wet</label><input id="delayMix" type="range" min="0" max="100" value="28"><output id="delayMixVal" aria-hidden="true">28%</output></div>
     </div>
-    <canvas id="delayViz" width="600" height="120" aria-label="Delay repetitions illustration"></canvas>
+    <canvas id="delayViz" width="600" height="120" role="img" aria-label="Delay repetitions illustration"></canvas>
     <p class="muted">Time spaces out the repeats; Feedback controls how much signal is returned for further echoes.</p>
   </section>
 
@@ -149,24 +161,24 @@ canvas{display:block;width:100%;height:114px;background:#0b2b27;border:1px solid
     <div class="head">
       <h2>04 · Reverb</h2>
       <div class="head-actions">
-        <button data-move="up" aria-label="Move reverb earlier">↑</button>
-        <button data-move="down" aria-label="Move reverb later">↓</button>
-        <button id="reverbOn" class="active" aria-label="Reverb" aria-pressed="true">ON</button>
+        <button data-move="up" aria-label="Move reverb earlier">Earlier</button>
+        <button data-move="down" aria-label="Move reverb later">Later</button>
+        <button id="reverbOn" class="active" aria-label="Reverb on or off" aria-pressed="true">ON</button>
       </div>
     </div>
     <div class="controls">
-      <div class="control"><label for="decay">Decay</label><input id="decay" type="range" min="4" max="40" value="18"><output id="decayVal">1.8 s</output></div>
-      <div class="control"><label for="damping">Damping</label><input id="damping" type="range" min="500" max="12000" value="5500"><output id="dampingVal">5500 Hz</output></div>
-      <div class="control"><label for="reverbMix">Dry / wet</label><input id="reverbMix" type="range" min="0" max="100" value="25"><output id="reverbMixVal">25%</output></div>
+      <div class="control"><label for="decay">Decay</label><input id="decay" type="range" min="4" max="40" value="18"><output id="decayVal" aria-hidden="true">1.8 s</output></div>
+      <div class="control"><label for="damping">Damping</label><input id="damping" type="range" min="500" max="12000" value="5500"><output id="dampingVal" aria-hidden="true">5500 Hz</output></div>
+      <div class="control"><label for="reverbMix">Dry / wet</label><input id="reverbMix" type="range" min="0" max="100" value="25"><output id="reverbMixVal" aria-hidden="true">25%</output></div>
     </div>
-    <canvas id="reverbViz" width="600" height="120" aria-label="Reverberation decay envelope illustration"></canvas>
+    <canvas id="reverbViz" width="600" height="120" role="img" aria-label="Reverberation decay envelope illustration"></canvas>
     <p class="muted">The room response is synthesised using convolution, with a decaying noise tail and early reflections.</p>
   </section>
 </div>
 
 <section class="panel">
   <h2>Live output waveform</h2>
-  <canvas id="scope" width="1100" height="160" aria-label="Actual output audio waveform"></canvas>
+  <canvas id="scope" width="1100" height="160" role="img" aria-label="Live audio output waveform"></canvas>
   <div class="meter"><div id="meterFill"></div></div>
   <p><span id="levelReadout">Output RMS: −∞ dBFS</span> <span class="muted">· The waveform comes from the processed signal; the four diagrams above illustrate parameter behaviour.</span></p>
 </section>
@@ -298,7 +310,11 @@ function updateAudio(){
 function refreshDecay(){if(!state)return;state.effects.reverb.convolver.buffer=impulse(state.ctx,num('decay')/10)}
 function outputs(){
   const formatter={drive:v=>v+'%',tone:v=>v+' Hz',distMix:v=>v+'%',rate:v=>(v/10).toFixed(1)+' Hz',depth:v=>v+'%',chorusMix:v=>v+'%',delayTime:v=>v+' ms',feedback:v=>v+'%',delayMix:v=>v+'%',decay:v=>(v/10).toFixed(1)+' s',damping:v=>v+' Hz',reverbMix:v=>v+'%',tempo:v=>v+' BPM',input:v=>v+'%',master:v=>v+'%'};
-  for(const id of Object.keys(formatter))$(id+'Val').textContent=formatter[id](num(id));
+  for(const id of Object.keys(formatter)){
+    const text=formatter[id](num(id));
+    $(id+'Val').textContent=text;
+    $(id).setAttribute('aria-valuetext',text);
+  }
 }
 for(const id of Object.keys(defaults))$(id).addEventListener('input',()=>{
   outputs();updateAudio();

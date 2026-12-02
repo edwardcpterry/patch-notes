@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Patch Notes | Advanced Mixing Desk</title>
+
 <style>
 :root {
   --bg:#091f1d; --panel:#123b36; --strip:#12453f;
@@ -28,6 +28,7 @@ input[type=range] {accent-color:var(--mint); touch-action:pan-y}
 .controls label select {max-width:100%}
 output {color:var(--yellow); font-variant-numeric:tabular-nums}
 #status,#snapStatus {color:var(--yellow); font-size:12px}
+#snapshot-heading {margin:0}
 .mixer {display:flex; gap:10px; overflow-x:auto; padding:3px 0 10px; -webkit-overflow-scrolling:touch}
 .strip {flex:1 0 164px; min-width:164px; text-align:center; background:linear-gradient(#1a5049,#0b2d29); border:1px solid var(--edge); border-radius:10px; padding:11px}
 .strip.master {border-color:var(--yellow); background:linear-gradient(#295b50,#123a33)}
@@ -56,14 +57,25 @@ canvas {display:block; width:100%; height:130px; background:#081f1c; border-radi
 </style>
 <link rel="stylesheet" href="../tool-page.css">
 <script type="module" src="../tool-page.js"></script>
+<!-- SEO metadata start -->
+<title>Advanced Mixing Desk | Patch Notes</title>
+<meta name="description" content="Balance channels and compare how pan, processing and shared effects change the mix.">
+<meta property="og:title" content="Advanced Mixing Desk | Patch Notes">
+<meta property="og:description" content="Balance channels and compare how pan, processing and shared effects change the mix.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patch Notes">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="image_src" href="../../assets/brand/social-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Advanced Mixing Desk","description":"Balance channels and compare how pan, processing and shared effects change the mix.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"Patch Notes","description":"Independent UK music education publisher."},"learningResourceType":"Interactive audio tool","isAccessibleForFree":true}</script>
+<!-- SEO metadata end -->
 </head>
 <body data-studio-tool="advanced-mixer">
 <main>
 <header>
   <div>
-    <small>PATCH NOTES · MUSIC EDUCATION, MADE CREATIVE</small>
     <h1>Advanced Mixing Desk</h1>
-    <small>Five channels · EQ · pan · sends · buses · compression · A/B comparison</small>
+    <small>Balance five channels, shape them with EQ and sends, and compare two versions of a mix.</small>
   </div>
   <div class="controls">
     <button id="play">▶ Play demo</button>
@@ -73,7 +85,7 @@ canvas {display:block; width:100%; height:130px; background:#081f1c; border-radi
 </header>
 <section class="panel">
   <div class="controls">
-    <label>Tempo <input id="tempo" type="range" min="70" max="160" value="110" style="width:120px"><output id="tempoOut">110 BPM</output></label>
+    <label>Tempo <input id="tempo" type="range" min="70" max="160" value="110" style="width:120px" aria-valuetext="110 BPM"><output id="tempoOut" aria-hidden="true">110 BPM</output></label>
     <label>Lesson focus <select id="lessonSelect">
       <option value="balance">Balance the mix</option>
       <option value="pan">Explore stereo panning</option>
@@ -88,7 +100,7 @@ canvas {display:block; width:100%; height:130px; background:#081f1c; border-radi
 </section>
 <section class="panel">
   <div class="controls">
-    <strong>Mix snapshots</strong>
+    <h2 id="snapshot-heading">Mix snapshots</h2>
     <button id="saveA">Save A</button><button id="saveB">Save B</button>
     <button id="recallA">Recall A</button><button id="recallB">Recall B</button>
     <button id="presetFlat">Flat mix</button><button id="presetWide">Wide mix</button>
@@ -99,27 +111,27 @@ canvas {display:block; width:100%; height:130px; background:#081f1c; border-radi
   <h2>Group buses and master processing</h2>
   <div class="controls">
     <label class="bus">Rhythm (Drums + Bass)
-      <input id="rhythm" type="range" min="0" max="120" value="100"><output id="rhythmOut">0.0 dB</output>
+      <input id="rhythm" type="range" min="0" max="120" value="100" aria-valuetext="0 dB"><output id="rhythmOut" aria-hidden="true">0.0 dB</output>
     </label>
     <label class="bus">Music (Synth + Melody + FX)
-      <input id="music" type="range" min="0" max="120" value="100"><output id="musicOut">0.0 dB</output>
+      <input id="music" type="range" min="0" max="120" value="100" aria-valuetext="0 dB"><output id="musicOut" aria-hidden="true">0.0 dB</output>
     </label>
     <label class="bus">Ambience return
-      <input id="return" type="range" min="0" max="120" value="50"><output id="returnOut">−6.0 dB</output>
+      <input id="return" type="range" min="0" max="120" value="50" aria-valuetext="−6 dB"><output id="returnOut" aria-hidden="true">−6.0 dB</output>
     </label>
     <label><input id="masterComp" type="checkbox" checked> Master compressor</label>
   </div>
   <p class="hint">EQ is inserted before channel volume. The ambience send is after the channel fader. Rhythm and Music buses affect the dry channels; the ambience return feeds the master separately.</p>
 </section>
 <section class="panel">
-  <h2>Channel strips</h2>
-  <p class="hint">Swipe sideways on a narrow screen to see all five tracks and the master channel.</p>
-  <div class="mixer" id="mixer" tabindex="0" aria-label="Channel strips, scroll to see all channels"></div>
+  <h2 id="channel-heading">Channel strips</h2>
+  <p class="hint" id="channel-hint">Scroll sideways to see all five tracks and the master channel on a narrow screen.</p>
+  <div class="mixer" id="mixer" tabindex="0" role="region" aria-labelledby="channel-heading" aria-describedby="channel-hint"></div>
 </section>
 <div class="bottom">
   <section class="panel">
     <h2>Master output · live waveform</h2>
-    <canvas id="wave" width="750" height="170" aria-label="Master output waveform"></canvas>
+    <canvas id="wave" width="750" height="170" role="img" aria-label="Master output waveform"></canvas>
     <p class="hint">Channel and master meters react to the audio. This is a learning visualisation, not a calibrated mastering meter.</p>
   </section>
   <section class="panel">
@@ -147,6 +159,10 @@ let playing=false,starting=false,schedulerTimer=0,animationId=0,nextTime=0,nextS
 
 function db(x){return x<=.0001?'−∞':(20*Math.log10(x)).toFixed(1)}
 function setStatus(text){$('status').textContent=text}
+function setReadout(input,output,text,spoken=text){
+  $(output).textContent=text;
+  $(input).setAttribute('aria-valuetext',spoken);
+}
 
 function drawStrips(){
   const root=$('mixer'); root.innerHTML=''; meterElements=[];
@@ -154,31 +170,32 @@ function drawStrips(){
     const isMaster=i===5;
     const el=document.createElement('section');
     el.className='strip'+(isMaster?' master':'');
+    el.setAttribute('aria-labelledby','strip-heading'+i);
     el.innerHTML=`
-      <h3 style="color:${isMaster?'#f4d88a':colours[i]}">${s.name}</h3>
+      <h3 id="strip-heading${i}" style="color:${isMaster?'#f4d88a':colours[i]}">${s.name}</h3>
       <div class="sub">${isMaster?'STEREO OUTPUT':'AUDIO CHANNEL'}</div>
       <div class="slot">${isMaster?'Master bus':'Instrument → EQ'}</div>
       <div class="slot">${isMaster?'Compressor / Out':'Post-fader send'}</div>
       ${isMaster?'':`<details>
-        <summary>INSERT · 3-BAND EQ</summary>
+        <summary aria-label="${s.name} insert · 3-band EQ">Insert · 3-band EQ</summary>
         ${[['low','LOW · 180 Hz'],['mid','MID · 1 kHz'],['high','HIGH · 6 kHz']].map(([key,label])=>`
           <div class="control">
             <label for="${key}${i}">${label}</label>
-            <input type="range" id="${key}${i}" min="-12" max="12" step="1" value="${s[key]}">
-            <output id="${key}Out${i}">${s[key]>0?'+':''}${s[key]} dB</output>
+            <input type="range" id="${key}${i}" min="-12" max="12" step="1" value="${s[key]}" aria-label="${s.name} ${label}" aria-valuetext="${s[key]} dB">
+            <output id="${key}Out${i}" aria-hidden="true">${s[key]>0?'+':''}${s[key]} dB</output>
           </div>`).join('')}
         </details>
         <div class="control"><label for="pan${i}">PAN</label>
-          <input type="range" id="pan${i}" min="-100" max="100" value="${Math.round(s.pan*100)}">
-          <output id="panOut${i}">${panText(s.pan)}</output>
+          <input type="range" id="pan${i}" min="-100" max="100" value="${Math.round(s.pan*100)}" aria-label="${s.name} pan" aria-valuetext="${panDescription(s.pan)}">
+          <output id="panOut${i}" aria-hidden="true">${panText(s.pan)}</output>
         </div>
         <div class="control"><label for="send${i}">AMBIENCE SEND</label>
-          <input type="range" id="send${i}" min="0" max="100" value="${Math.round(s.send*100)}">
-          <output id="sendOut${i}">${Math.round(s.send*100)}%</output>
+          <input type="range" id="send${i}" min="0" max="100" value="${Math.round(s.send*100)}" aria-label="${s.name} ambience send" aria-valuetext="${Math.round(s.send*100)}%">
+          <output id="sendOut${i}" aria-hidden="true">${Math.round(s.send*100)}%</output>
         </div>`}
       <div class="faderRow">
-        <input class="fader" aria-label="${s.name} volume" type="range" id="vol${i}" min="0" max="120" value="${Math.round(s.vol*100)}">
-        <div class="meter" aria-label="${s.name} output level"><div class="meterFill"></div></div>
+        <input class="fader" aria-label="${s.name} volume" type="range" id="vol${i}" min="0" max="120" value="${Math.round(s.vol*100)}" aria-valuetext="${db(s.vol)} dB">
+        <div class="meter" aria-hidden="true"><div class="meterFill"></div></div>
       </div>
       <div class="level" id="volOut${i}">${db(s.vol)} dB</div>
       <div class="pair">
@@ -187,20 +204,23 @@ function drawStrips(){
       </div>`;
     root.appendChild(el);
     meterElements.push(el.querySelector('.meterFill'));
-    $('vol'+i).oninput=e=>{s.vol=+e.target.value/100;$('volOut'+i).textContent=db(s.vol)+' dB';applyMix()};
+    $('vol'+i).oninput=e=>{s.vol=+e.target.value/100;setReadout('vol'+i,'volOut'+i,db(s.vol)+' dB');applyMix()};
     $('mute'+i).onclick=()=>{s.mute=!s.mute;updateButtons();applyMix()};
     if(!isMaster){
       $('solo'+i).onclick=()=>{s.solo=!s.solo;updateButtons();applyMix()};
       for(const key of ['low','mid','high']){
-        $(key+i).oninput=e=>{s[key]=+e.target.value;$(key+'Out'+i).textContent=(s[key]>0?'+':'')+s[key]+' dB';applyMix()};
+        $(key+i).oninput=e=>{s[key]=+e.target.value;setReadout(key+i,key+'Out'+i,(s[key]>0?'+':'')+s[key]+' dB');applyMix()};
       }
-      $('pan'+i).oninput=e=>{s.pan=+e.target.value/100;$('panOut'+i).textContent=panText(s.pan);applyMix()};
-      $('send'+i).oninput=e=>{s.send=+e.target.value/100;$('sendOut'+i).textContent=Math.round(s.send*100)+'%';applyMix()};
+      $('pan'+i).oninput=e=>{s.pan=+e.target.value/100;setReadout('pan'+i,'panOut'+i,panText(s.pan),panDescription(s.pan));applyMix()};
+      $('send'+i).oninput=e=>{s.send=+e.target.value/100;setReadout('send'+i,'sendOut'+i,Math.round(s.send*100)+'%');applyMix()};
     }
   });
   updateButtons();
 }
 function panText(x){return !x?'C':x<0?'L '+Math.round(Math.abs(x)*100):'R '+Math.round(x*100)}
+function panDescription(pan){
+  return pan===0?'Centre':Math.round(Math.abs(pan)*100)+'% '+(pan<0?'left':'right');
+}
 function updateButtons(){
   channels.forEach((s,i)=>{
     const m=$('mute'+i);m.classList.toggle('active',s.mute);m.setAttribute('aria-pressed',String(s.mute));
@@ -431,7 +451,7 @@ function restore(data){
   if(!data)return;
   data.channels.forEach((c,i)=>Object.assign(channels[i],c));
   for(const id of ['rhythm','music','return']){
-    $(id).value=data.buses[id];$(id+'Out').textContent=db(+data.buses[id]/100)+' dB';
+    $(id).value=data.buses[id];setReadout(id,id+'Out',db(+data.buses[id]/100)+' dB');
   }
   $('masterComp').checked=data.comp;
   drawStrips();applyMix();
@@ -442,13 +462,13 @@ function reset(){
     s.mute=false;s.solo=false;s.low=0;s.mid=0;s.high=0;
   });
   for(const [id,v] of [['rhythm',100],['music',100],['return',50]]){
-    $(id).value=v;$(id+'Out').textContent=db(v/100)+' dB';
+    $(id).value=v;setReadout(id,id+'Out',db(v/100)+' dB');
   }
   $('masterComp').checked=true;
   drawStrips();applyMix();
 }
 $('play').onclick=play;$('stop').onclick=stop;$('reset').onclick=reset;
-$('tempo').oninput=e=>$('tempoOut').textContent=e.target.value+' BPM';
+$('tempo').oninput=e=>setReadout('tempo','tempoOut',e.target.value+' BPM');
 $('lessonSelect').onchange=e=>{
   $('lesson').textContent={
     balance:'Set every channel to a similar level, then balance the kick, bass and melody by ear. Which instrument should be most prominent?',
@@ -460,7 +480,7 @@ $('lessonSelect').onchange=e=>{
   }[e.target.value];
 };
 for(const id of ['rhythm','music','return']){
-  $(id).oninput=e=>{$(id+'Out').textContent=db(+e.target.value/100)+' dB';applyMix()};
+  $(id).oninput=e=>{setReadout(id,id+'Out',db(+e.target.value/100)+' dB');applyMix()};
 }
 $('masterComp').onchange=applyMix;
 for(const key of ['A','B']){
