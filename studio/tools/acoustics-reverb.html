@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#0b2724;--panel:#163b35;--edge:#4c7c70;--mint:#a2e6cf;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:14px system-ui,sans-serif}main{max-width:1150px;margin:auto;padding:17px}h1{font-size:28px;margin:5px 0}h2{font-size:17px;margin:0 0 12px}.panel{background:var(--panel);border:1px solid var(--edge);border-radius:13px;padding:16px;margin:12px 0}.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{display:flex;justify-content:space-between;align-items:center}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}button,select{font:inherit;color:var(--cream);background:#285c51;border:1px solid #65988b;border-radius:8px;padding:10px;cursor:pointer}button.active{background:var(--mint);color:#102d28}label{display:flex;gap:8px;align-items:center}input[type=range]{accent-color:var(--mint);max-width:170px}output{color:var(--mint);min-width:45px;text-align:right}.control{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0}.muted,small{color:#bdd5cb}#status{color:var(--yellow);min-height:19px}canvas{display:block;width:100%;background:#092823;border-radius:9px}.tag{border:1px solid #4c7c70;padding:5px 10px;border-radius:20px}.note{line-height:1.55}strong{color:#fff}@media(max-width:750px){.grid{grid-template-columns:1fr}main{padding:10px}h1{font-size:23px}}
+#ir{aspect-ratio:580/280;min-height:148px}
+button,select,input[type=range]{min-height:44px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+@media(max-width:480px){
+  .control{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .control>label{grid-column:1/-1;flex-wrap:wrap}
+  .control input[type=range]{width:100%;max-width:none;min-width:0}
+}
+</style>
+<link rel="stylesheet" href="../tool-page.css">
+<script type="module" src="../tool-page.js"></script>
+<!-- SEO metadata start -->
+<title>Acoustics &amp; Reverb Lab | Patch Notes</title>
+<meta name="description" content="Compare the direct sound, early reflections and reverberation.">
+<meta property="og:title" content="Acoustics &amp; Reverb Lab | Patch Notes">
+<meta property="og:description" content="Compare the direct sound, early reflections and reverberation.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patch Notes">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="image_src" href="../../assets/brand/social-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Acoustics & Reverb Lab","description":"Compare the direct sound, early reflections and reverberation.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"Patch Notes","description":"Independent UK music education publisher."},"learningResourceType":"Interactive audio tool","isAccessibleForFree":true}</script>
+<!-- SEO metadata end -->
+</head>
+<body data-studio-tool="acoustics-reverb">
+<main id="main" tabindex="-1">
+<header><div><small>PATCH NOTES · MUSIC EDUCATION, MADE CREATIVE</small><h1>Acoustics &amp; Reverb Lab</h1><small>Early reflections · decay · damping · dry/wet balance</small></div><span class="tag">VIRTUAL STUDIO</span></header>
+<section class="panel"><div class="row"><button id="play">▶ Play demo</button><button id="stop">■ Stop</button><button id="clap">Play impulse</button><label>Demo sound <select id="source"><option value="chords">Synth chords</option><option value="pluck">Plucked notes</option><option value="drums">Drum groove</option></select></label><label><input id="loop" type="checkbox" checked> Loop</label></div><p id="status" role="status">Press Play to compare the dry and reverberant signal. Try Play impulse to hear the room response clearly.</p></section>
+<div class="grid"><section class="panel"><h2>Room and reverb controls</h2>
+<div class="control"><label>Room preset <select id="preset"><option value="studio">Small studio</option><option value="hall">Concert hall</option><option value="chamber">Chamber</option><option value="cathedral">Cathedral</option></select></label></div>
+<div class="control"><label for="size">Room size</label><input id="size" type="range" min="0" max="100" value="28"><output id="sizev" for="size">28%</output></div>
+<div class="control"><label for="decay">Decay time</label><input id="decay" type="range" min=".2" max="7" step=".1" value=".8"><output id="decayv" for="decay">0.8 s</output></div>
+<div class="control"><label for="predelay">Pre-delay</label><input id="predelay" type="range" min="0" max="120" value="14"><output id="predelayv" for="predelay">14 ms</output></div>
+<div class="control"><label for="damping">High-frequency damping</label><input id="damping" type="range" min="0" max="100" value="45"><output id="dampingv" for="damping">45%</output></div>
+<div class="control"><label for="wet">Dry / wet mix</label><input id="wet" type="range" min="0" max="100" value="35"><output id="wetv" for="wet">35%</output></div>
+<div class="row"><button id="dry">Dry only</button><button id="wetonly">Wet only</button><button id="reset">Reset</button></div>
+<p class="muted">Reverb is generated with a synthetic impulse response and convolution. Changing room parameters rebuilds the impulse response; the result is an educational approximation rather than a measured room.</p></section>
+<section class="panel"><h2>Room response visualisation</h2><canvas id="ir" width="580" height="280" role="img" aria-label="Approximate room response and early reflections"></canvas><p class="muted">Peach: early reflection events. Mint: the decay envelope. Pre-delay shifts the first audible reflections later in time.</p><div class="row"><span class="tag" id="readout">Approx. RT60: 0.8 s</span><span class="tag" id="reflections">Early reflections: 7</span></div></section></div>
+<div class="grid"><section class="panel"><h2>Output waveform</h2><canvas id="scope" width="550" height="175" role="img" aria-label="Live output waveform"></canvas><p class="muted">Live waveform of the audio after the dry/wet mix.</p></section>
+<section class="panel note"><h2>Listening challenges</h2><p><strong>1. Dry vs wet:</strong> use the Dry only and Wet only buttons. Describe what changes in the apparent space.</p><p><strong>2. Room size:</strong> compare Small studio and Cathedral at similar wet levels.</p><p><strong>3. Pre-delay:</strong> use the impulse button and increase pre-delay. Can you hear the gap before the reverberation?</p><p><strong>4. Damping:</strong> compare bright and dark tails with a plucked sound.</p></section></div>
+<section class="panel note"><h2>What students are learning</h2><p><strong>Early reflections</strong> are the first echoes that arrive after the direct sound. <strong>Reverberation time (RT60)</strong> describes approximately how long it takes for the reverberant level to fall by 60 dB. <strong>Pre-delay</strong> separates the direct sound from the start of the reverb. <strong>Damping</strong> reduces high-frequency energy in the tail. In real rooms these properties interact, but this lab separates them for experimentation.</p></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const controls=['size','decay','predelay','damping','wet'];
+const presets={studio:[28,.8,14,45,35],hall:[72,3.1,35,48,40],chamber:[46,1.6,22,35,35],cathedral:[96,5.8,65,60,50]};
+let ac=null,input=null,dry=null,wet=null,conv=null,pre=null,analyser=null,master=null;
+let voices=[],running=false,starting=false,generation=0,raf=0,seqTimer=null,seqIndex=0,tailUntil=0;
+let irBuffer=null,irTimer=null,irDirty=true,scopeData=null;
+
+function msg(text){$('status').textContent=text}
+function params(){return Object.fromEntries(controls.map(id=>[id,Number($(id).value)]));}
+
+function ensure(){
+  if(ac)return;
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContext)throw new Error('Web Audio is unavailable in this browser.');
+  ac=new AudioContext();
+  input=ac.createGain();
+  dry=ac.createGain();
+  wet=ac.createGain();
+  master=ac.createGain();
+  master.gain.value=0;
+  analyser=ac.createAnalyser();
+  analyser.fftSize=1024;
+  scopeData=new Uint8Array(analyser.fftSize);
+  input.connect(dry);
+  dry.connect(master);
+  wet.connect(master);
+  master.connect(analyser);
+  analyser.connect(ac.destination);
+}
+
+function reflectionTimes(p){
+  const count=Math.round(4+p.size*.12);
+  const first=.015+p.size*.00055;
+  return Array.from({length:count},(_,j)=>first+j*(.011+p.size*.00035)+(j%3)*.004);
+}
+
+function makeIR(p){
+  const sr=ac.sampleRate;
+  const seconds=Math.min(8,p.decay+.5);
+  const len=Math.floor(seconds*sr);
+  const buffer=ac.createBuffer(2,len,sr);
+  const reflections=reflectionTimes(p);
+  for(let ch=0;ch<2;ch++){
+    const channel=buffer.getChannelData(ch);
+    let seed=1234+ch*731+p.size*17;
+    let low=0;
+    const alpha=.02+(1-p.damping/100)*.45;
+    for(let i=0;i<len;i++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const noise=seed/2147483648-1;
+      low+=alpha*(noise-low);
+      const t=i/sr;
+      const env=Math.pow(10,-3*t/p.decay);
+      channel[i]=low*env*.18*(1-Math.exp(-t*22));
+    }
+    reflections.forEach((t,j)=>{
+      const index=Math.floor((t+(ch?.0017:0))*sr);
+      if(index<len)channel[index]+=(j%2?-.4:.4)*Math.exp(-t*2/p.decay);
+    });
+  }
+  return buffer;
+}
+
+function rebuildIR(){
+  clearTimeout(irTimer);
+  irTimer=null;
+  irBuffer=makeIR(params());
+  irDirty=false;
+  if(conv)conv.buffer=irBuffer;
+}
+
+function prepareWetPath(){
+  if(irDirty)rebuildIR();
+  if(!pre){
+    pre=ac.createDelay(.5);
+    conv=ac.createConvolver();
+    conv.buffer=irBuffer;
+    input.connect(pre);
+    pre.connect(conv);
+    conv.connect(wet);
+  }
+  apply(params());
+}
+
+function clearWetPath(){
+  if(!pre)return;
+  input.disconnect(pre);
+  pre.disconnect();
+  conv.disconnect();
+  pre=null;
+  conv=null;
+}
+
+function drawIR(reflections){
+  const canvas=$('ir');
+  const width=Math.round(canvas.clientWidth);
+  const height=Math.round(canvas.clientHeight);
+  const scale=Math.min(window.devicePixelRatio||1,2);
+  if(!width||!height)return;
+  canvas.width=Math.round(width*scale);
+  canvas.height=Math.round(height*scale);
+  const graph=canvas.getContext('2d');
+  graph.setTransform(scale,0,0,scale,0,0);
+  graph.fillStyle='#092823';
+  graph.fillRect(0,0,width,height);
+
+  const {predelay,decay}=params();
+  const start=predelay/1000;
+  const timeline=7.2;
+  const left=24;
+  const bottom=height-26;
+  const x=time=>left+time/timeline*(width-left-18);
+  const envelopeHeight=height-48;
+  graph.font='12px system-ui';
+  for(let second=0;second<=7;second++){
+    graph.strokeStyle='#2c554c';
+    graph.beginPath();
+    graph.moveTo(x(second),12);
+    graph.lineTo(x(second),bottom);
+    graph.stroke();
+    graph.fillStyle='#b6cec5';
+    graph.fillText(second+' s',x(second),height-8);
+  }
+  graph.strokeStyle='#f4d88a';
+  graph.beginPath();
+  graph.moveTo(x(start),15);
+  graph.lineTo(x(start),bottom);
+  graph.stroke();
+
+  graph.beginPath();
+  for(let i=0;i<=500;i++){
+    const time=i/500*timeline;
+    const level=time<start?0:Math.pow(10,-3*(time-start)/decay);
+    const y=bottom-level*envelopeHeight;
+    if(i)graph.lineTo(x(time),y);else graph.moveTo(x(time),y);
+  }
+  graph.strokeStyle='#9ce7d0';
+  graph.lineWidth=2;
+  graph.stroke();
+  graph.strokeStyle='#f2c6a6';
+  for(const time of reflections){
+    const eventX=x(time+start);
+    const reflectionHeight=(.45+.5*Math.exp(-time/decay))*(height-60);
+    graph.beginPath();
+    graph.moveTo(eventX,bottom);
+    graph.lineTo(eventX,bottom-reflectionHeight);
+    graph.stroke();
+  }
+}
+
+
+function apply(p){
+  if(!ac)return;
+  const now=ac.currentTime;
+  if(pre)pre.delayTime.setTargetAtTime(p.predelay/1000,now,.012);
+  dry.gain.setTargetAtTime(Math.cos(p.wet/100*Math.PI/2),now,.015);
+  wet.gain.setTargetAtTime(Math.sin(p.wet/100*Math.PI/2),now,.015);
+}
+
+function update(rebuild=false){
+  const p=params();
+  for(const id of controls){
+    const unit=id==='decay'?' s':id==='predelay'?' ms':'%';
+    const value=p[id]+unit;
+    $(id+'v').textContent=value;
+    $(id).setAttribute('aria-valuetext',value);
+  }
+  const reflections=reflectionTimes(p);
+  drawIR(reflections);
+  $('readout').textContent='Approx. RT60: '+p.decay.toFixed(1)+' s';
+  $('reflections').textContent='Early reflections: '+reflections.length;
+  apply(p);
+  if(rebuild){
+    irDirty=true;
+    clearTimeout(irTimer);
+    if(conv)irTimer=setTimeout(rebuildIR,75);
+  }
+}
+
+function trackVoice(source,at,duration,cleanup){
+  voices.push(source);
+  tailUntil=Math.max(tailUntil,at+duration+irBuffer.duration+params().predelay/1000);
+  source.onended=()=>{
+    voices=voices.filter(voice=>voice!==source);
+    source.disconnect();
+    if(cleanup)cleanup();
+  };
+}
+
+function tone(freq,at,length,type='sine',volume=.16){
+  const oscillator=ac.createOscillator();
+  const gain=ac.createGain();
+  oscillator.type=type;
+  oscillator.frequency.setValueAtTime(freq,at);
+  gain.gain.setValueAtTime(.0001,at);
+  gain.gain.exponentialRampToValueAtTime(volume,at+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,at+length);
+  oscillator.connect(gain).connect(input);
+  trackVoice(oscillator,at,length+.02,()=>gain.disconnect());
+  oscillator.start(at);
+  oscillator.stop(at+length+.02);
+}
+
+function drum(at,kind){
+  const sr=ac.sampleRate;
+  const length=Math.floor(sr*.18);
+  const buffer=ac.createBuffer(1,length,sr);
+  const data=buffer.getChannelData(0);
+  let seed=42;
+  for(let i=0;i<length;i++){
+    const t=i/sr;
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const noise=seed/2147483648-1;
+    data[i]=kind==='kick'
+      ? Math.sin(2*Math.PI*(65*t+35*(1-Math.exp(-t*25))/25))*Math.exp(-t*30)
+      : noise*Math.exp(-t*(kind==='hat'?90:24))*(kind==='hat'?.22:.45);
+  }
+  const source=ac.createBufferSource();
+  source.buffer=buffer;
+  source.connect(input);
+  trackVoice(source,at,buffer.duration);
+  source.start(at);
+}
+
+function step(){
+  if(!running)return;
+  const at=ac.currentTime+.025;
+  const index=seqIndex++;
+  const source=$('source').value;
+  if(source==='drums'){
+    drum(at,index%4===0?'kick':index%4===2?'snare':'hat');
+  }else if(source==='pluck'){
+    const notes=[261.63,329.63,392,293.66,349.23,440,392,329.63];
+    tone(notes[index%8],at,.25,'triangle',.25);
+  }else if(index%4===0){
+    const roots=[130.81,146.83,164.81,110];
+    const root=roots[Math.floor(index/4)%4];
+    for(const ratio of [1,1.25,1.5])tone(root*ratio,at,.78,'triangle',.1);
+  }
+  if(!$('loop').checked&&seqIndex>=16){
+    running=false;
+    clearInterval(seqTimer);
+    seqTimer=null;
+    $('play').textContent='▶ Play demo';
+    msg('Demo finished. Press Stop to cut the reverb tail.');
+  }
+}
+
+function openOutput(){
+  prepareWetPath();
+  master.gain.setTargetAtTime(.8,ac.currentTime,.01);
+}
+
+async function play(){
+  if(running||starting){stop();return;}
+  const token=++generation;
+  starting=true;
+  $('play').textContent='❚❚ Stop';
+  try{
+    ensure();
+    await ac.resume();
+    if(token!==generation)return;
+    openOutput();
+    running=true;
+    seqIndex=0;
+    msg('Playing. Change room controls to hear the effect.');
+    step();
+    seqTimer=setInterval(step,250);
+    visual();
+  }catch(error){
+    if(token===generation){stop();msg('Audio could not start: '+error.message);}
+  }finally{
+    if(token===generation)starting=false;
+  }
+}
+
+function stop(){
+  generation++;
+  running=false;
+  starting=false;
+  clearInterval(seqTimer);
+  clearTimeout(irTimer);
+  cancelAnimationFrame(raf);
+  seqTimer=null;
+  irTimer=null;
+  raf=0;
+  tailUntil=0;
+  if(ac){
+    const now=ac.currentTime;
+    master.gain.cancelScheduledValues(now);
+    master.gain.setValueAtTime(0,now);
+    for(const voice of voices){
+      try{voice.stop()}catch{}
+      voice.disconnect();
+    }
+    voices=[];
+    // A new wet path drains no pre-delay or convolution tail from the last sound.
+    clearWetPath();
+  }
+  drawScope(false);
+  $('play').textContent='▶ Play demo';
+  msg('Stopped.');
+}
+
+async function clap(){
+  const token=generation;
+  try{
+    ensure();
+    await ac.resume();
+    if(token!==generation)return;
+    openOutput();
+    drum(ac.currentTime+.03,'snare');
+    msg('Impulse played. Listen for the room tail.');
+    visual();
+  }catch(error){
+    if(token===generation){stop();msg('Audio could not start: '+error.message);}
+  }
+}
+
+function drawScope(active){
+  const canvas=$('scope');
+  const graph=canvas.getContext('2d');
+  graph.fillStyle='#092823';
+  graph.fillRect(0,0,canvas.width,canvas.height);
+  graph.strokeStyle='#4a7066';
+  graph.lineWidth=1;
+  graph.beginPath();
+  graph.moveTo(0,canvas.height/2);
+  graph.lineTo(canvas.width,canvas.height/2);
+  graph.stroke();
+  if(!active)return;
+  analyser.getByteTimeDomainData(scopeData);
+  graph.strokeStyle='#9ce7d0';
+  graph.lineWidth=2;
+  graph.beginPath();
+  for(let i=0;i<scopeData.length;i++){
+    const x=i/(scopeData.length-1)*canvas.width;
+    const y=scopeData[i]/255*canvas.height;
+    if(i)graph.lineTo(x,y);else graph.moveTo(x,y);
+  }
+  graph.stroke();
+}
+
+function visual(){
+  if(raf)return;
+  const draw=()=>{
+    const active=running||ac.currentTime<tailUntil;
+    drawScope(active);
+    raf=active?requestAnimationFrame(draw):0;
+  };
+  draw();
+}
+
+$('play').onclick=play;
+$('stop').onclick=stop;
+$('clap').onclick=clap;
+$('source').onchange=()=>{if(running){stop();play()}};
+$('preset').onchange=()=>{
+  const values=presets[$('preset').value];
+  controls.forEach((id,i)=>$(id).value=values[i]);
+  update(true);
+};
+for(const id of controls){
+  $(id).oninput=()=>update(id==='size'||id==='decay'||id==='damping');
+}
+$('dry').onclick=()=>{$('wet').value=0;update()};
+$('wetonly').onclick=()=>{$('wet').value=100;update()};
+$('reset').onclick=()=>{$('preset').value='studio';$('preset').onchange()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&ac)stop()});
+window.addEventListener('pagehide',()=>{if(ac)stop()});
+new ResizeObserver(()=>drawIR(reflectionTimes(params()))).observe($('ir'));
+update();
+drawScope(false);
+</script>
+</body>
+</html>

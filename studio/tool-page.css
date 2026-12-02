@@ -1,0 +1,89 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/fonts/dm-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  src: url("../assets/fonts/nunito-sans-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+.pn-tool-chrome {
+  background: #f6f3e9;
+  color: #263330;
+  font: 1rem/1.5 "Nunito Sans", system-ui, sans-serif;
+  border-bottom: 1px solid #c8d1c6;
+}
+
+.pn-tool-chrome a { color: #21483b; text-underline-offset: .2em; }
+.pn-tool-chrome :focus-visible { outline: 3px solid #9b6122; outline-offset: 3px; }
+.pn-tool-title, .pn-tool-skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pn-tool-skip:focus { display: inline-block; padding: .75rem; }
+
+.pn-tool-bar, .pn-tool-guide, .pn-tool-mic {
+  width: min(74rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.pn-tool-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  padding-block: .65rem;
+}
+
+.pn-tool-brand, .pn-tool-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.pn-tool-brand {
+  gap: .6rem;
+  font: 700 1.45rem/1 "DM Sans", Arial, sans-serif;
+  letter-spacing: -.04em;
+  text-decoration: none;
+}
+
+.pn-tool-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; font-weight: 700; }
+.pn-tool-guide {
+  margin-block: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid #c8d1c6;
+  border-radius: 0;
+  background: transparent;
+}
+.pn-tool-guide summary { padding-block: .65rem; min-height: 44px; cursor: pointer; color: #21483b; font-size: 1rem; font-weight: 700; }
+.pn-tool-guide-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: .85rem 2rem;
+  padding-block: .25rem 1rem;
+}
+.pn-tool-guide h2 { margin: 0 0 .35rem; font: 700 1.1rem/1.25 "DM Sans", Arial, sans-serif; color: #21483b; }
+.pn-tool-guide p, .pn-tool-mic { margin-block: 0; }
+.pn-tool-mic { padding-block: 0 .85rem; font-size: .9375rem; }
+
+body[data-studio-tool] main :focus-visible {
+  outline: 2px solid #f4d88a;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .pn-tool-guide-layout { grid-template-columns: 1fr; }
+}
+
+@media (pointer: coarse) {
+  body[data-studio-tool] main input[type="range"] { min-height: 34px; }
+  body[data-studio-tool] main button,
+  body[data-studio-tool] main select { min-height: 44px; }
+}

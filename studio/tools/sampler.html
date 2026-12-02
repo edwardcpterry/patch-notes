@@ -1,0 +1,331 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#071e1d;--panel:#103a36;--edge:#39756c;--mint:#65f0d0;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a}*{box-sizing:border-box}body{margin:0;background:#061715;color:var(--cream);font:15px system-ui,-apple-system,sans-serif}main{max-width:1300px;margin:auto;padding:18px}.header,.panel{background:linear-gradient(145deg,#164b45,#092a28);border:1px solid var(--edge);border-radius:13px}.header{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{margin:0;font-size:26px;font-weight:800;letter-spacing:.2px}.sub{color:#b8d9d0;font-size:13px}.panel{padding:16px;margin-top:14px}h2{margin:0 0 13px;font-size:17px}button,select,input[type=file]{background:#143f3a;color:white;border:1px solid #579388;border-radius:7px;padding:10px;font:inherit}button{cursor:pointer}button:hover{background:#23665c}button.primary{background:#126c5e;font-weight:700}button:disabled{opacity:.45}button.on{background:#b1f2de;color:#07312c}input[type=range]{width:100%;accent-color:var(--mint);touch-action:pan-y}label{display:block;color:#d1e7df;font-size:13px}label output{display:block;color:var(--yellow);font-weight:700;margin-top:4px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.controlgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.control{background:#0b2c29;border-radius:9px;padding:12px;min-width:0}.canvaswrap{position:relative;touch-action:none}canvas{display:block;width:100%;height:245px;border-radius:8px;background:#061c1c;touch-action:none}#envCanvas,#filterCanvas{height:105px}.hint{color:#b4d3c9;font-size:12px;margin:8px 0 0}.status{color:var(--yellow);font-size:13px}.keyrow{display:flex;gap:3px;overflow-x:auto;padding:10px 0 2px}.key{flex:1;min-width:34px;height:64px;border:1px solid #547a74;border-radius:0 0 5px 5px;background:#eaf3e9;color:#16332d;font-size:12px;align-content:end;padding:6px 2px;text-align:center;touch-action:manipulation}.key.black{background:#1c3938;color:#effff7;height:44px}.key:active,.key.playing{background:var(--mint)}.muted{color:#b7d4ca}footer{font-size:12px;color:#9ec6bb;margin:20px 0}@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:620px){.grid{grid-template-columns:1fr}.controlgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.header{padding:13px}.brand{font-size:22px}canvas{height:200px}}@media(max-width:340px){.controlgrid{grid-template-columns:1fr}}
+@media(pointer:coarse){.key{min-width:44px}}
+.trim-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:.75rem}.trim-controls input{min-height:28px}input[type=file]{max-width:100%}.upload-control{min-width:0;max-width:100%}
+</style>
+<link rel="stylesheet" href="../tool-page.css">
+<script type="module" src="../tool-page.js"></script>
+<!-- SEO metadata start -->
+<title>Sampler | Patch Notes</title>
+<meta name="description" content="Load a sound, trim or loop it, then play it at different pitches.">
+<meta property="og:title" content="Sampler | Patch Notes">
+<meta property="og:description" content="Load a sound, trim or loop it, then play it at different pitches.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patch Notes">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="image_src" href="../../assets/brand/social-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Sampler","description":"Load a sound, trim or loop it, then play it at different pitches.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"Patch Notes","description":"Independent UK music education publisher."},"learningResourceType":"Interactive audio tool","isAccessibleForFree":true}</script>
+<!-- SEO metadata end -->
+</head><body data-studio-tool="sampler"><main><header class="header"><div><h1 class="brand">Sampler</h1><div class="sub">Trim, loop and transpose a sample.</div></div><div class="row"><button class="primary" id="play">▶ Play sample</button><button id="stop">■ Stop</button><button id="loop" class="on" aria-pressed="true">Loop ON</button></div></header>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2>Sample waveform · trim the start and end</h2><div class="row"><button id="demo">Load drum loop</button><label class="upload-control">Upload sample <input id="upload" type="file" accept="audio/*"></label></div></div><canvas id="wave" width="1200" height="245" role="img" aria-label="Waveform with draggable start and end markers"></canvas><div class="trim-controls"><label>Start position <input id="trimStart" type="range" min="0" max="98" step=".1" value="0"></label><label>End position <input id="trimEnd" type="range" min="2" max="100" step=".1" value="100"></label></div><div class="row" style="margin-top:10px"><span id="filename" class="status">Built-in drum loop</span><span id="selection" class="muted"></span><button id="reverse" aria-pressed="false">Reverse OFF</button><button id="oneshot" aria-pressed="false">One-shot mode</button></div><p class="hint">Drag the markers or use the start and end controls to trim playback. Drag inside the highlighted region to move the whole selection. Loop, Reverse and One-shot changes apply the next time you play.</p></section>
+<div class="grid"><section class="panel"><h2>Sample playback</h2><div class="controlgrid"><div class="control"><label for="pitch">Pitch <output id="pitchOut" aria-hidden="true"></output></label><input id="pitch" type="range" min="-12" max="12" step="1" value="0"></div><div class="control"><label for="fine">Fine tune <output id="fineOut" aria-hidden="true"></output></label><input id="fine" type="range" min="-100" max="100" step="1" value="0"></div><div class="control"><label for="level">Level <output id="levelOut" aria-hidden="true"></output></label><input id="level" type="range" min="0" max="100" value="80"></div></div><p class="hint">Play a note on the keyboard to transpose the sample relative to C4.</p></section>
+<section class="panel"><h2>Low-pass filter</h2><canvas id="filterCanvas" width="400" height="105" role="img" aria-label="Illustration of the low-pass filter response"></canvas><div class="controlgrid"><div class="control"><label for="cutoff">Cutoff <output id="cutoffOut" aria-hidden="true"></output></label><input id="cutoff" type="range" min="0" max="100" value="95"></div><div class="control"><label for="res">Resonance <output id="resOut" aria-hidden="true"></output></label><input id="res" type="range" min="0" max="100" value="15"></div><div class="control"><button id="filterToggle" class="on" aria-pressed="true">Filter on</button></div></div></section>
+<section class="panel"><h2>Amplitude envelope · ADSR</h2><canvas id="envCanvas" width="400" height="105" role="img" aria-label="Amplitude envelope with attack, decay, sustain and release stages"></canvas><div class="controlgrid"><div class="control"><label for="attack">Attack <output id="attackOut" aria-hidden="true"></output></label><input id="attack" type="range" min="0" max="2000" value="10"></div><div class="control"><label for="decay">Decay <output id="decayOut" aria-hidden="true"></output></label><input id="decay" type="range" min="0" max="2000" value="180"></div><div class="control"><label for="sustain">Sustain <output id="sustainOut" aria-hidden="true"></output></label><input id="sustain" type="range" min="0" max="100" value="80"></div><div class="control"><label for="release">Release <output id="releaseOut" aria-hidden="true"></output></label><input id="release" type="range" min="10" max="3000" value="400"></div></div></section></div>
+<section class="panel"><h2>Playable sample keyboard</h2><p class="hint">Tap or press a key to trigger the sample at different pitches. Hold a key to sustain a loop and release it to apply the envelope. One-shot plays the selected region once. The drum loop demo is triggered at its original pitch on C4.</p><div id="keys" class="keyrow"></div><p class="status" id="status" role="status">Ready · tap Play to hear the built-in loop.</p></section><footer>Patch Notes · Web Audio API · Uploaded audio stays on your device.</footer></main>
+<script>
+(()=>{'use strict';let ctx, buffer, reverseBuffer, isLoop = true, isReverse = false, oneShot = false, filterOn = true;
+let drag, loadRequest = 0;
+const playing = new Set();
+let start=.0,end=1;const $=id=>document.getElementById(id),val=id=>Number($(id).value);const wave=$('wave'),wx=wave.getContext('2d');const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function audio() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  if (ctx.state !== 'running') {
+    ctx.resume().catch(error => status('Audio unavailable: ' + error.message));
+  }
+  return ctx;
+}
+
+function generate(){const sr=44100,seconds=4,frames=sr*seconds,arr=new Float32Array(frames);let seed=1234567;function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296*2-1}for(let beat=0;beat<8;beat++){const t=beat*.5;const kick=beat%2===0;for(let j=0;j<sr*.3;j++){let i=Math.floor(t*sr)+j;if(i>=frames)break;let u=j/sr;if(kick){arr[i]+=Math.sin(2*Math.PI*(55*u+85*(1-Math.exp(-u*32))/32))*Math.exp(-u*19)*.68;arr[i]+=rand()*Math.exp(-u*130)*.12}else{arr[i]+=rand()*Math.exp(-u*28)*.34;arr[i]+=Math.sin(2*Math.PI*180*u)*Math.exp(-u*35)*.08}}}for(let h=0;h<16;h++){let t=h*.25;for(let j=0;j<sr*.055;j++){let i=Math.floor(t*sr)+j;if(i>=frames)break;let u=j/sr;arr[i]+=(rand()-rand())*.11*Math.exp(-u*80)}}const b = typeof AudioBuffer === 'function'
+  ? new AudioBuffer({ numberOfChannels: 1, length: frames, sampleRate: sr })
+  : audio().createBuffer(1, frames, sr);
+b.getChannelData(0).set(arr);setBuffer(b,'Built-in drum loop · 120 BPM')}
+function setBuffer(b,name){stopAll();buffer=b;reverseBuffer=null;start=0;end=1;$('filename').textContent=name;updateTrim();status('Loaded: '+name)}
+function getBuffer(){if(!isReverse)return buffer;if(!reverseBuffer){reverseBuffer=ctx.createBuffer(buffer.numberOfChannels,buffer.length,buffer.sampleRate);for(let ch=0;ch<buffer.numberOfChannels;ch++){const a=buffer.getChannelData(ch),r=reverseBuffer.getChannelData(ch);for(let i=0;i<a.length;i++)r[i]=a[a.length-1-i]}}return reverseBuffer}
+function cutoff(){return 80*Math.pow(20000/80,val('cutoff')/100)}
+function region(duration, reversed) {
+  return reversed ? [(1 - end) * duration, (1 - start) * duration] : [start * duration, end * duration];
+}
+
+function rate(note) {
+  return Math.pow(2, (val('pitch') + val('fine') / 100 + (note - 60)) / 12);
+}
+
+function play(note = 60, held = false) {
+  audio();
+  if (!buffer) generate();
+  if (!held) stopAll();
+
+  const now = ctx.currentTime;
+  const clip = getBuffer();
+  const src = ctx.createBufferSource();
+  const filter = ctx.createBiquadFilter();
+  const amp = ctx.createGain();
+  const master = ctx.createGain();
+  src.buffer = clip;
+  src.playbackRate.value = rate(note);
+  filter.type = 'lowpass';
+  filter.frequency.value = cutoff();
+  filter.Q.value = .3 + val('res') / 8;
+  const wet = ctx.createGain();
+  const dry = ctx.createGain();
+  wet.gain.value = filterOn ? 1 : 0;
+  dry.gain.value = filterOn ? 0 : 1;
+  master.gain.value = val('level') / 100;
+  src.connect(filter);
+  filter.connect(wet);
+  wet.connect(amp);
+  src.connect(dry);
+  dry.connect(amp);
+  amp.connect(master);
+  master.connect(ctx.destination);
+
+  const attack = Math.max(.003, val('attack') / 1000);
+  const decay = Math.max(.003, val('decay') / 1000);
+  const sustain = val('sustain') / 100;
+  amp.gain.setValueAtTime(0, now);
+  amp.gain.linearRampToValueAtTime(1, now + attack);
+  amp.gain.linearRampToValueAtTime(sustain, now + attack + decay);
+
+  const [from, to] = region(clip.duration, isReverse);
+  src.loop = isLoop && !oneShot;
+  src.loopStart = from;
+  src.loopEnd = to;
+  const voice = {
+    src, filter, wet, dry, amp, master, note, reversed: isReverse,
+    gated: held && !oneShot, started: now, attack, decay, sustain,
+  };
+  playing.add(voice);
+  src.onended = () => {
+    if (!playing.has(voice)) return;
+    dispose(voice);
+    if (!playing.size) status('Sample ended');
+  };
+  if (src.loop) src.start(now, from);
+  else src.start(now, from, to - from);
+  status('Playing ' + (held ? 'MIDI note ' + note : 'sample'));
+  return voice;
+}
+
+function release(voice) {
+  if (!voice?.gated || !playing.has(voice)) return;
+  voice.gated = false;
+  const now = ctx.currentTime;
+  const releaseTime = val('release') / 1000;
+  const gain = voice.amp.gain;
+  if (typeof gain.cancelAndHoldAtTime === 'function') {
+    gain.cancelAndHoldAtTime(now);
+  } else {
+    const elapsed = now - voice.started;
+    const heldLevel = elapsed < voice.attack
+      ? elapsed / voice.attack
+      : 1 + (voice.sustain - 1) * Math.min(1, (elapsed - voice.attack) / voice.decay);
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(heldLevel, now);
+  }
+  gain.setTargetAtTime(0, now, Math.max(.005, releaseTime / 4));
+  voice.src.stop(now + Math.max(.05, releaseTime * 3));
+}
+
+function dispose(voice) {
+  playing.delete(voice);
+  for (const node of [voice.src, voice.filter, voice.wet, voice.dry, voice.amp, voice.master]) node.disconnect();
+}
+
+function stopAll() {
+  for (const voice of playing) {
+    dispose(voice);
+    voice.src.stop();
+  }
+  $('keys').querySelectorAll('.playing').forEach(key => key.classList.remove('playing'));
+  status('Stopped');
+}
+
+function status(s){$('status').textContent=s}
+function drawWave(){const w=wave.width,h=wave.height;wx.clearRect(0,0,w,h);wx.fillStyle='#061d1b';wx.fillRect(0,0,w,h);wx.strokeStyle='#204b45';wx.lineWidth=1;for(let i=0;i<=16;i++){let x=i*w/16;wx.beginPath();wx.moveTo(x,0);wx.lineTo(x,h);wx.stroke()}for(let i=0;i<=4;i++){let y=i*h/4;wx.beginPath();wx.moveTo(0,y);wx.lineTo(w,y);wx.stroke()}wx.fillStyle='rgba(244,216,138,.12)';wx.fillRect(start*w,0,(end-start)*w,h);if(buffer){const a=buffer.getChannelData(0),stride=Math.max(1,Math.floor(a.length/w));wx.strokeStyle='#65f0d0';wx.lineWidth=1.4;wx.beginPath();for(let x=0;x<w;x++){let lo=1,hi=-1,base=Math.floor(x/w*a.length);for(let j=0;j<stride&&base+j<a.length;j++){let v=a[base+j];if(v<lo)lo=v;if(v>hi)hi=v}wx.moveTo(x,(1-hi)*h/2);wx.lineTo(x,(1-lo)*h/2)}wx.stroke()}for(let [p,c] of [[start,'#f4d88a'],[end,'#f2c6a6']]){let x=p*w;wx.strokeStyle=c;wx.lineWidth=4;wx.beginPath();wx.moveTo(x,0);wx.lineTo(x,h);wx.stroke();wx.fillStyle=c;wx.fillRect(clamp(x-8,0,w-16),0,16,17)}if(buffer){$('selection').textContent=`Start ${(start*buffer.duration).toFixed(2)} s · End ${(end*buffer.duration).toFixed(2)} s · Duration ${((end-start)*buffer.duration).toFixed(2)} s`}}
+
+function updateTrim() {
+  $('trimStart').value = start * 100;
+  $('trimEnd').value = end * 100;
+  for (const [id, value] of [['trimStart', start], ['trimEnd', end]]) {
+    $(id).setAttribute('aria-valuetext', buffer ? (value * buffer.duration).toFixed(2) + ' seconds' : Math.round(value * 100) + '%');
+  }
+  for (const voice of playing) {
+    if (!voice.src.loop) continue;
+    const [from, to] = region(voice.src.buffer.duration, voice.reversed);
+    voice.src.loopStart = from;
+    voice.src.loopEnd = to;
+  }
+  drawWave();
+}
+
+$('trimStart').addEventListener('input', () => {
+  start = clamp(val('trimStart') / 100, 0, end - .02);
+  updateTrim();
+});
+$('trimEnd').addEventListener('input', () => {
+  end = clamp(val('trimEnd') / 100, start + .02, 1);
+  updateTrim();
+});
+
+function pointerX(event) {
+  const bounds = wave.getBoundingClientRect();
+  return clamp((event.clientX - bounds.left) / bounds.width, 0, 1);
+}
+
+wave.addEventListener('pointerdown', event => {
+  if (drag || event.button !== 0) return;
+  const p = pointerX(event);
+  const threshold = 18 / wave.getBoundingClientRect().width;
+  const fromStart = Math.abs(p - start);
+  const fromEnd = Math.abs(p - end);
+  const inRegion = p > start && p < end;
+  const type = inRegion && Math.min(fromStart, fromEnd) > threshold ? 'region' : fromStart <= fromEnd ? 'start' : 'end';
+  drag = { pointerId: event.pointerId, type, anchor: p, begin: start, length: end - start };
+  wave.setPointerCapture(event.pointerId);
+});
+wave.addEventListener('pointermove', event => {
+  if (event.pointerId !== drag?.pointerId) return;
+  const p = pointerX(event);
+  if (drag.type === 'start') start = clamp(p, 0, end - .02);
+  else if (drag.type === 'end') end = clamp(p, start + .02, 1);
+  else {
+    start = clamp(drag.begin + p - drag.anchor, 0, 1 - drag.length);
+    end = start + drag.length;
+  }
+  updateTrim();
+});
+for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  wave.addEventListener(name, event => {
+    if (event.pointerId === drag?.pointerId) drag = null;
+  });
+}
+
+function readouts(){const map={pitch:val('pitch')+' st',fine:val('fine')+' ct',level:val('level')+'%',cutoff:Math.round(cutoff())+' Hz',res:(.3+val('res')/8).toFixed(1),attack:val('attack')+' ms',decay:val('decay')+' ms',sustain:val('sustain')+'%',release:val('release')+' ms'};for(const [name,text] of Object.entries(map)){
+    $(name+'Out').textContent=text;
+    $(name).setAttribute('aria-valuetext',text);
+  }
+  drawFilter();drawEnv();for (const voice of playing) {
+    const now = ctx.currentTime;
+    voice.src.playbackRate.setTargetAtTime(rate(voice.note), now, .015);
+    voice.master.gain.setTargetAtTime(val('level') / 100, now, .015);
+    voice.filter.frequency.setTargetAtTime(cutoff(), now, .015);
+    voice.filter.Q.setTargetAtTime(.3 + val('res') / 8, now, .015);
+    voice.wet.gain.setTargetAtTime(filterOn ? 1 : 0, now, .01);
+    voice.dry.gain.setTargetAtTime(filterOn ? 0 : 1, now, .01);
+  }}
+function drawFilter(){let c=$('filterCanvas'),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);g.strokeStyle='#285d54';for(let i=1;i<5;i++){g.beginPath();g.moveTo(0,i*h/5);g.lineTo(w,i*h/5);g.stroke()}g.strokeStyle='#65f0d0';g.lineWidth=3;g.beginPath();for(let x=0;x<w;x++){let hz=20*Math.pow(1000,x/w),ratio=hz/(filterOn?cutoff():20000),db=filterOn?-10*Math.log10(1+Math.pow(ratio,4)):0,y=clamp(20-db*3,5,h-6);if(!x)g.moveTo(x,y);else g.lineTo(x,y)}g.stroke()}
+function drawEnv(){let c=$('envCanvas'),g=c.getContext('2d'),w=c.width,h=c.height;g.clearRect(0,0,w,h);g.strokeStyle='#285d54';for(let i=1;i<5;i++){g.beginPath();g.moveTo(0,i*h/5);g.lineTo(w,i*h/5);g.stroke()}let a=val('attack')/1000,d=val('decay')/1000,r=val('release')/1000,s=val('sustain')/100,total=a+d+1+r+.02,scale=(w-20)/total;g.strokeStyle='#f2c6a6';g.lineWidth=3;g.beginPath();g.moveTo(8,h-9);g.lineTo(8+a*scale,9);g.lineTo(8+(a+d)*scale,9+(1-s)*(h-18));g.lineTo(8+(a+d+1)*scale,9+(1-s)*(h-18));g.lineTo(8+(a+d+1+r)*scale,h-9);g.stroke()}
+$('play').onclick=()=>{try{play()}catch(e){status('Audio unavailable: '+e.message)}};
+$('stop').onclick=stopAll;
+$('demo').onclick=()=>{loadRequest++;try{generate()}catch(e){status(e.message)}};
+function setMode(id, enabled, text) {
+  const button=$(id);
+  button.textContent=text;
+  button.classList.toggle('on',enabled);
+  button.setAttribute('aria-pressed',String(enabled));
+}
+$('loop').onclick=()=>{
+  isLoop=!isLoop;
+  setMode('loop',isLoop,isLoop?'Loop ON':'Loop OFF');
+};
+$('reverse').onclick=()=>{
+  isReverse=!isReverse;
+  setMode('reverse',isReverse,isReverse?'Reverse ON':'Reverse OFF');
+};
+$('oneshot').onclick=()=>{
+  oneShot=!oneShot;
+  setMode('oneshot',oneShot,oneShot?'One-shot ON':'One-shot mode');
+};
+$('filterToggle').onclick=()=>{
+  filterOn=!filterOn;
+  setMode('filterToggle',filterOn,filterOn?'Filter on':'Filter off');
+  readouts();
+};
+for(const id of ['pitch','fine','level','cutoff','res','attack','decay','sustain','release']){
+  $(id).addEventListener('input',readouts);
+}
+$('upload').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  event.target.value = '';
+  const request = ++loadRequest;
+  try {
+    const context = audio();
+    const data = await file.arrayBuffer();
+    const decoded = await context.decodeAudioData(data);
+    if (request === loadRequest) setBuffer(decoded, file.name);
+  } catch (error) {
+    if (request === loadRequest) status('Could not decode audio: ' + error.message);
+  }
+});
+
+const names = ['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B','C'];
+for (let i = 0; i < names.length; i++) {
+  const note = 60 + i;
+  const name = names[i];
+  const key = document.createElement('button');
+  const notes = new Map();
+  key.className = 'key' + (name.includes('♯') ? ' black' : '');
+  key.type = 'button';
+  key.textContent = name + (i === 12 ? '5' : '4');
+
+  function startKey(id) {
+    try {
+      notes.set(id, play(note, true));
+      key.classList.add('playing');
+    } catch (error) {
+      status('Audio unavailable: ' + error.message);
+    }
+  }
+
+  function endKey(id) {
+    release(notes.get(id));
+    notes.delete(id);
+    if (!notes.size) key.classList.remove('playing');
+  }
+
+  key.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    key.setPointerCapture(event.pointerId);
+    startKey(event.pointerId);
+  });
+  for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    key.addEventListener(name, event => endKey(event.pointerId));
+  }
+  key.addEventListener('keydown', event => {
+    if (!['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    if (!event.repeat) startKey(event.key);
+  });
+  key.addEventListener('keyup', event => {
+    if (!['Enter', ' '].includes(event.key)) return;
+    event.preventDefault();
+    endKey(event.key);
+  });
+  key.addEventListener('blur', () => {
+    endKey('Enter');
+    endKey(' ');
+  });
+  key.addEventListener('click', event => {
+    if (event.detail !== 0) return;
+    startKey('activation');
+    setTimeout(() => endKey('activation'), 180);
+  });
+  $('keys').appendChild(key);
+}
+
+window.addEventListener('pagehide', stopAll);
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAll(); });
+readouts();
+updateTrim();
+if (typeof AudioBuffer === 'function') {
+  try {
+    generate();
+  } catch (error) {
+    status('Tap Play to initialise audio: ' + error.message);
+  }
+}
+})();
+</script></body></html>

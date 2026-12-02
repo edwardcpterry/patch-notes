@@ -1,0 +1,387 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#071c1b;--panel:#103b38;--line:#356b63;--mint:#65ebd0;--cream:#faf7f0;--peach:#f2c6a6;--yellow:#f4d88a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:14px system-ui,sans-serif}header{padding:15px 20px;background:linear-gradient(110deg,#174c47,#092a28);border-bottom:1px solid #3c8174;display:flex;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:23px;margin:0;flex:1}button,select,input{font:inherit}button,select{color:var(--cream);background:#174e48;border:1px solid #478c80;border-radius:7px;padding:9px;cursor:pointer}button.active{background:#27a58d;color:#061f1b}button:focus-visible,input:focus-visible{outline:2px solid var(--yellow)}main{max-width:1400px;margin:auto;padding:16px;display:grid;gap:14px}.panel{background:linear-gradient(160deg,#103e3a,#0b2b29);border:1px solid #32766a;border-radius:12px;padding:14px;min-width:0}.bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:12px}.bar h2{margin:0 12px 0 0;font-size:17px}.bar label{display:flex;align-items:center;gap:5px}.bar input[type=number]{width:70px;background:#092825;color:white;border:1px solid #438579;border-radius:5px;padding:7px}.scroll{overflow:auto;border:1px solid #32675e;border-radius:7px;touch-action:pan-x pan-y}canvas{display:block;max-width:none;touch-action:none;cursor:crosshair}.help{color:#c1d8cf;font-size:12px;margin:10px 0 0}.status{color:var(--yellow);font-variant-numeric:tabular-nums}.legend{display:flex;gap:16px;flex-wrap:wrap}.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px}.footer{color:#b7d1c8;font-size:12px}input[type=range]{accent-color:var(--mint)}@media(max-width:700px){header{padding:12px}h1{font-size:19px}main{padding:8px}.panel{padding:9px}}
+
+body[data-scroll-mode="true"] canvas{touch-action:pan-x pan-y;cursor:grab}
+.scroll:focus-visible,select:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.roll-transport{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid #3c8174;border-radius:12px}
+.roll-transport h1{flex:1 0 100%}
+.roll-transport input[type=number]{max-width:4.5rem}
+.roll-transport #transport-message{margin:0;color:var(--yellow)}
+.keyboard-editor summary{font-weight:700;min-height:44px;padding-block:12px;cursor:pointer}
+.keyboard-controls{display:grid;grid-template-columns:minmax(200px,.75fr) minmax(270px,1fr);gap:22px;margin-top:16px}
+.keyboard-controls form{display:grid;align-content:start;gap:12px;min-width:0}
+.keyboard-controls h2{font-size:17px;margin:0}
+.keyboard-controls label{display:grid;gap:5px;min-width:0}
+.keyboard-controls input,.keyboard-controls select{width:100%;min-width:0;min-height:44px}
+.keyboard-controls input{background:#092825;color:#fff;border:1px solid #438579;border-radius:5px;padding:7px}
+.keyboard-controls button{justify-self:start;min-height:44px}
+.keyboard-controls button:disabled{opacity:.58;cursor:default}
+.note-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.keyboard-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:710px){.keyboard-controls{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="../tool-page.css">
+<script type="module" src="../tool-page.js"></script>
+<!-- SEO metadata start -->
+<title>Piano Roll &amp; Arrangement Editor | Patch Notes</title>
+<meta name="description" content="Place notes on a pitch-and-time grid and shape a phrase across the arrangement.">
+<meta property="og:title" content="Piano Roll &amp; Arrangement Editor | Patch Notes">
+<meta property="og:description" content="Place notes on a pitch-and-time grid and shape a phrase across the arrangement.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Patch Notes">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<link rel="image_src" href="../../assets/brand/social-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Piano Roll & Arrangement Editor","description":"Place notes on a pitch-and-time grid and shape a phrase across the arrangement.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"Patch Notes","description":"Independent UK music education publisher."},"learningResourceType":"Interactive audio tool","isAccessibleForFree":true}</script>
+<!-- SEO metadata end -->
+</head>
+<body data-studio-tool="piano-roll">
+<main><header class="roll-transport"><h1>Piano Roll &amp; Arrangement Editor</h1><button id="play">▶ Play</button><button id="stop">■ Stop</button><label>Tempo <input id="bpm" type="number" min="50" max="200" value="110"> BPM</label><span id="position" class="status">Bar 1 · Beat 1</span><p id="transport-message" role="status"></p></header>
+<details class="panel keyboard-editor" id="keyboardEditor">
+  <summary>Edit with form controls</summary>
+  <p class="help">Choose a region and set its start bar. To add or change a note, enter its MIDI pitch, beat, length and velocity. Beat 1 is the start of the selected region.</p>
+  <div class="keyboard-controls">
+    <form id="regionForm">
+      <h2>Region</h2>
+      <label>Region <select id="regionSelect"></select></label>
+      <label>Start bar <input id="regionStart" type="number" required min="1" step="1"></label>
+      <button type="submit">Move region</button>
+    </form>
+    <form id="noteForm">
+      <h2>Notes</h2>
+      <label>Note <select id="noteSelect"></select></label>
+      <div class="note-fields">
+        <label>MIDI pitch <input id="notePitch" type="number" required min="36" max="83" step="1" value="60"></label>
+        <label>Beat in region <input id="noteBeat" type="number" required min="1" step=".25" value="1"></label>
+        <label>Length in beats <input id="noteDuration" type="number" required min=".25" step=".25" value=".5"></label>
+        <label>Velocity <input id="noteVelocity" type="number" required min="1" max="127" step="1" value="102"></label>
+      </div>
+      <div class="keyboard-actions">
+        <button type="submit" id="saveNote">Add note</button>
+        <button type="button" id="deleteNote" disabled>Delete note</button>
+      </div>
+    </form>
+  </div>
+  <p class="status" id="editStatus" role="status"></p>
+</details><section class="panel"><div class="bar"><h2>Arrangement</h2><button id="addClip">+ Add region</button><button id="duplicate">Duplicate region</button><button id="removeClip">Delete region</button><button id="pan" type="button" aria-pressed="false">Scroll mode</button><label>Bars <select id="bars"><option>8</option><option selected>16</option><option>32</option><option>64</option></select></label></div><div class="scroll" tabindex="0" role="region" aria-label="Arrangement timeline"><canvas id="arrange" width="1152" height="260" role="img" aria-label="Arrangement timeline"></canvas></div><p class="help">Tap a region to select it and edit its notes below. Drag a region horizontally to move it. The arrangement contains Drums, Bass, Chords and Melody MIDI tracks, plus a reference audio waveform lane. The guide lane shows the rhythm. A quiet pulse plays with the Drums track. Turn on Scroll mode to pan the timelines by touch, then turn it off to edit.</p></section><section class="panel"><div class="bar"><h2>Piano Roll</h2><span id="selected" class="status">Select a region</span><label>Grid <select id="snap"><option value="1">1/4</option><option value="0.5" selected>1/8</option><option value="0.25">1/16</option></select></label><label>Note length <select id="length"><option value="0.25">1/16</option><option value="0.5" selected>1/8</option><option value="1">1/4</option><option value="2">1/2</option></select></label><button id="quantize">Quantise notes</button><button id="erase" aria-pressed="false">Erase: Off</button><button id="clear">Clear notes</button></div><div class="scroll" tabindex="0" role="region" aria-label="Piano roll grid"><canvas id="roll" width="1152" height="470" role="img" aria-label="Interactive MIDI piano roll"></canvas></div><div class="bar"><h2>Velocity editor</h2><span class="help">Drag a velocity bar up or down to change note dynamics. Higher bars play louder.</span></div><div class="scroll" tabindex="0" role="region" aria-label="Velocity grid"><canvas id="velocity" width="1152" height="128" role="img" aria-label="MIDI velocity editor"></canvas></div><p class="help">Tap empty space to add a MIDI note. Drag a note to change its pitch or position; drag its right edge to resize. Use Erase to remove notes. Listen to the notes as the arrangement loops.</p></section><section class="panel"><div class="bar"><h2>Track controls</h2><div id="trackControls" class="legend"></div></div><p class="footer">Quantise uses the selected grid. Velocity controls note loudness. Play starts the arrangement, and adding a note auditions its pitch.</p></section></main><script>
+(()=>{'use strict';const A=document.getElementById('arrange'),R=document.getElementById('roll'),V=document.getElementById('velocity'),ac=A.getContext('2d'),rc=R.getContext('2d'),vc=V.getContext('2d');const colors=['#f2c6a6','#75aaf5','#77e6ad','#e2b2fa'];const tracks=['Drums','Bass','Chords','Melody'];const state={bars:16,clips:[],selected:0,erase:false,playing:false,muted:[false,false,false,false],solo:[false,false,false,false],playBeat:0,ctx:null,master:null,timer:null,lastScheduled:0,lastScheduledBeat:0,frame:null,token:0,playQueue:[],drag:null};const px=68,barW=66,beatW=barW/4,rowH=52;let clipId=1;const C=(track,bar,len,notes)=>({id:clipId++,track,bar,len,notes:notes.map(n=>({...n}))});state.clips=[C(0,0,4,Array.from({length:16},(_,i)=>({p:i%4===0?48:i%4===2?50:54,t:i,d:.5,v:.8}))),C(1,0,4,[{p:36,t:0,d:1},{p:36,t:2,d:1},{p:43,t:4,d:1},{p:41,t:6,d:1},{p:36,t:8,d:1},{p:39,t:10,d:1},{p:43,t:12,d:1},{p:41,t:14,d:1}]),C(2,0,4,[0,4,8,12].flatMap((t,i)=>[48,52,55].map(p=>({p:p+[0,-2,-4,-2][i],t,d:3.5})))),C(3,0,4,[{p:60,t:0,d:1},{p:62,t:1,d:1},{p:64,t:2,d:2},{p:67,t:4,d:2},{p:64,t:6,d:1},{p:62,t:7,d:1},{p:60,t:8,d:2},{p:67,t:10,d:1},{p:65,t:11,d:1},{p:64,t:12,d:2},{p:62,t:14,d:2}])];
+function drawArrangement(){A.width=px+state.bars*barW+18;A.height=322;ac.fillStyle='#0a2927';ac.fillRect(0,0,A.width,A.height);ac.font='12px system-ui';for(let b=0;b<=state.bars;b++){let x=px+b*barW;ac.strokeStyle=b%4===0?'#508176':'#315a53';ac.beginPath();ac.moveTo(x,23);ac.lineTo(x,316);ac.stroke();if(b<state.bars){ac.fillStyle='#b8d5c9';ac.fillText(String(b+1),x+5,16)}}tracks.forEach((t,i)=>{let y=29+i*rowH;ac.fillStyle=i%2?'#103a36':'#123f3a';ac.fillRect(0,y,A.width,rowH-2);ac.fillStyle=colors[i];ac.fillRect(0,y,5,rowH-2);ac.fillStyle='#fff';ac.fillText(t,12,y+28)});drawAudioLane();state.clips.forEach((c,i)=>{let x=px+c.bar*barW,y=34+c.track*rowH,w=c.len*barW;ac.fillStyle=colors[c.track];ac.globalAlpha=i===state.selected?1:.78;ac.fillRect(x+2,y,w-4,rowH-12);ac.globalAlpha=1;ac.strokeStyle=i===state.selected?'#fff':'#123f3a';ac.lineWidth=i===state.selected?2:1;ac.strokeRect(x+2,y,w-4,rowH-12);ac.fillStyle='#092321';ac.fillText(tracks[c.track]+' MIDI',x+9,y+17);c.notes.forEach(n=>{let nx=x+n.t/4*barW,ny=y+29-(n.p-48)*.3;ac.fillRect(nx,Math.max(y+23,Math.min(y+35,ny)),Math.max(2,n.d/4*barW-2),3)})});if(state.playing){ac.strokeStyle='#f4d88a';ac.lineWidth=2;ac.beginPath();ac.moveTo(px+state.playBeat*beatW,22);ac.lineTo(px+state.playBeat*beatW,316);ac.stroke()}}
+function drawAudioLane(){const y=241,h=65;ac.fillStyle='#0b3532';ac.fillRect(0,y,A.width,h);ac.fillStyle='#f4d88a';ac.fillText('Audio guide',8,y+17);ac.fillStyle='#b7d1c8';ac.font='10px system-ui';ac.fillText('RHYTHMIC REFERENCE',px+6,y+13);for(let i=0;i<state.bars*32;i++){let x=px+i*barW/32,phase=i%8;let amp=(phase===0?1:phase===4?.75:phase%2===0?.3:.08)*(.65+.35*Math.abs(Math.sin(i*1.93)));ac.strokeStyle='#69c7b3';ac.globalAlpha=.7;ac.beginPath();ac.moveTo(x,y+38-amp*21);ac.lineTo(x,y+38+amp*21);ac.stroke()}ac.globalAlpha=1}
+const low=36,high=83,noteH=9.3;function selected(){return state.clips[state.selected]}function noteY(p){return 28+(high-p)*noteH}function drawRoll(){let c=selected();R.width=px+Math.max(4,c?.len||4)*barW+18;R.height=Math.ceil(noteY(low)+noteH);rc.fillStyle='#092725';rc.fillRect(0,0,R.width,R.height);rc.font='11px system-ui';for(let p=high;p>=low;p--){let y=noteY(p);let black=[1,3,6,8,10].includes(p%12);rc.fillStyle=black?'#173b38':'#204842';rc.fillRect(0,y,px-1,noteH-.5);rc.fillStyle='#b7d3c8';if(p%12===0)rc.fillText('C'+(Math.floor(p/12)-1),8,y+8);rc.fillStyle=p%12===0?'#25544b':'#133530';rc.fillRect(px,y,R.width-px,noteH-.5)}if(!c)return;for(let t=0;t<=c.len*4;t+=.25){let x=px+t*beatW;rc.strokeStyle=t%4===0?'#4c8578':t%1===0?'#346a60':'#244a44';rc.beginPath();rc.moveTo(x,22);rc.lineTo(x,R.height);rc.stroke();if(t%4===0){rc.fillStyle='#c7ddd5';rc.fillText(String(c.bar+t/4+1),x+4,16)}}c.notes.forEach((n,i)=>{let x=px+n.t*beatW,y=noteY(n.p);rc.fillStyle=colors[c.track];rc.fillRect(x+1,y+1,Math.max(5,n.d*beatW-2),noteH-2);rc.fillStyle='#092a27';rc.fillRect(x+n.d*beatW-5,y+2,2,noteH-4)});if(state.playing&&state.playBeat>=c.bar*4&&state.playBeat<(c.bar+c.len)*4){let x=px+(state.playBeat-c.bar*4)*beatW;rc.strokeStyle='#f4d88a';rc.lineWidth=2;rc.beginPath();rc.moveTo(x,22);rc.lineTo(x,R.height);rc.stroke()}}
+function drawVelocity(){let c=selected();V.width=R.width;vc.fillStyle='#092725';vc.fillRect(0,0,V.width,V.height);vc.strokeStyle='#37645b';for(let j=1;j<=4;j++){let y=j*25;vc.beginPath();vc.moveTo(px,y);vc.lineTo(V.width,y);vc.stroke()}vc.fillStyle='#b7d1c8';vc.font='11px system-ui';vc.fillText('127',8,15);vc.fillText('64',15,65);vc.fillText('0',20,113);if(!c)return;c.notes.forEach((n,i)=>{let x=px+(n.t+n.d*.5)*beatW,h=Math.max(3,(n.v??.8)*100);vc.fillStyle=colors[c.track];vc.fillRect(x-4,111-h,8,h);vc.fillStyle='#f4d88a';vc.fillRect(x-5,109-h,10,3)})}
+function redraw(){drawArrangement();drawRoll();drawVelocity();let c=selected();document.getElementById('selected').textContent=c?tracks[c.track]+' · Bar '+(c.bar+1):'Select region';syncEditor()}function point(e,canvas){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}function findNote(c,p){for(let i=c.notes.length-1;i>=0;i--){let n=c.notes[i];if(p.x>=px+n.t*beatW&&p.x<=px+(n.t+n.d)*beatW&&Math.abs(p.y-noteY(n.p)-noteH/2)<noteH/2)return i}return -1}
+
+const pan = document.getElementById('pan');
+pan.addEventListener('click', () => {
+  const enabled = pan.getAttribute('aria-pressed') === 'false';
+  pan.setAttribute('aria-pressed', String(enabled));
+  document.body.dataset.scrollMode = String(enabled);
+  state.drag = null;
+});
+function startEdit(event) {
+  return document.body.dataset.scrollMode !== 'true' && event.isPrimary && event.button === 0;
+}
+function activeDrag(event, type) {
+  const drag = state.drag;
+  return drag?.pointer === event.pointerId && drag.type === type ? drag : null;
+}
+A.addEventListener('pointerdown', event => {
+  if (!startEdit(event)) return;
+  const p = point(event, A);
+  const track = Math.floor((p.y - 29) / rowH);
+  for (let index = state.clips.length - 1; index >= 0; index--) {
+    const clip = state.clips[index];
+    if (clip.track !== track || p.x < px + clip.bar * barW || p.x > px + (clip.bar + clip.len) * barW) continue;
+    state.selected = index;
+    state.drag = {type:'clip', pointer:event.pointerId, x:p.x, bar:clip.bar};
+    A.setPointerCapture(event.pointerId);
+    redraw();
+    break;
+  }
+});
+A.addEventListener('pointermove', event => {
+  const drag = activeDrag(event, 'clip');
+  if (!drag) return;
+  const p = point(event,A);
+  const clip = selected();
+  clip.bar = Math.max(0, Math.min(state.bars - clip.len, Math.round(drag.bar + (p.x - drag.x) / barW)));
+  redraw();
+});
+R.addEventListener('pointerdown', event => {
+  if (!startEdit(event)) return;
+  const clip = selected();
+  if (!clip) return;
+  const p = point(event, R);
+  if (p.x < px || p.x > px + clip.len * barW || p.y < 28 || p.y >= noteY(low) + noteH) return;
+  const index = findNote(clip,p);
+  if (state.erase) {
+    if (index >= 0) clip.notes.splice(index,1);
+    redraw();
+    return;
+  }
+  const snap = +document.getElementById('snap').value;
+  const time = Math.round((p.x - px) / beatW / snap) * snap;
+  const pitch = Math.max(low,Math.min(high,high - Math.floor((p.y - 28) / noteH)));
+  let note = clip.notes[index];
+  const audition = !note;
+  if (audition) {
+    const duration = +document.getElementById('length').value;
+    note = {p:pitch, t:Math.min(clip.len*4-duration,time), d:duration, v:.8};
+    clip.notes.push(note);
+  }
+  const edge = px + (note.t + note.d) * beatW;
+  const resize = !audition && edge - p.x < Math.min(9, note.d * beatW / 3);
+  state.drag = {type:resize ? 'resize' : 'note', pointer:event.pointerId, note, clip, x:p.x, y:p.y,
+    t:note.t, p:note.p, d:note.d, audition};
+  R.setPointerCapture(event.pointerId);
+  redraw();
+});
+R.addEventListener('pointermove', event => {
+  const drag = activeDrag(event, 'note') || activeDrag(event, 'resize');
+  if (!drag) return;
+  const {note, clip} = drag;
+  const p = point(event,R);
+  const snap = +document.getElementById('snap').value;
+  if (drag.type === 'resize') {
+    const maximum = clip.len*4 - note.t;
+    note.d = Math.min(maximum, Math.max(snap, Math.round((drag.d + (p.x - drag.x) / beatW) / snap) * snap));
+  } else {
+    note.t = Math.max(0, Math.min(clip.len*4-note.d, Math.round((drag.t + (p.x - drag.x) / beatW) / snap) * snap));
+    note.p = Math.max(low, Math.min(high, drag.p - Math.round((p.y - drag.y) / noteH)));
+  }
+  redraw();
+});
+R.addEventListener('pointerup', event => {
+  const drag = activeDrag(event, 'note');
+  if (drag?.audition) void preview(drag.note.p,drag.clip.track);
+});
+V.addEventListener('pointerdown', event => {
+  if (!startEdit(event)) return;
+  const clip = selected();
+  if (!clip?.notes.length) return;
+  const p = point(event,V);
+  let closest = null;
+  let distance = 14;
+  for (const note of clip.notes) {
+    const delta = Math.abs(px + (note.t + note.d * .5) * beatW - p.x);
+    if (delta > distance) continue;
+    closest = note;
+    distance = delta;
+  }
+  if (!closest) return;
+  state.drag = {type:'velocity',pointer:event.pointerId,note:closest};
+  V.setPointerCapture(event.pointerId);
+  setVelocity(closest,p.y);
+});
+function setVelocity(note,y) {
+  note.v = Math.max(.05,Math.min(1,(111-y)/100));
+  redraw();
+}
+V.addEventListener('pointermove', event => {
+  const drag = activeDrag(event, 'velocity');
+  if (drag) setVelocity(drag.note,point(event,V).y);
+});
+for (const canvas of [A,R,V]) {
+  for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+    canvas.addEventListener(type, event => {
+      if (state.drag?.pointer === event.pointerId) state.drag = null;
+    });
+  }
+}
+
+function createMaster(ctx) {
+  const bus = ctx.createGain();
+  bus.gain.value = .32;
+  bus.connect(ctx.destination);
+  return bus;
+}
+async function initAudio() {
+  if (!state.ctx) {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    state.ctx = new Context();
+    state.master = createMaster(state.ctx);
+  }
+  if (state.ctx.state !== 'running') await state.ctx.resume();
+}
+function tone(p,t,d,track,v=.8){if(track===0){drum(p,t,v);return}if(!state.ctx)return;let ctx=state.ctx;const freq=440*Math.pow(2,(p-69)/12);let osc=ctx.createOscillator(),gain=ctx.createGain(),filter=ctx.createBiquadFilter();osc.type=['triangle','sawtooth','triangle','sine'][track];osc.frequency.setValueAtTime(freq,t);filter.type='lowpass';filter.frequency.value=[1900,650,1800,3000][track];gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.11*v*v,t+.014);gain.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.06,d));osc.connect(filter).connect(gain).connect(state.master);osc.start(t);osc.stop(t+Math.max(.07,d)+.02)}function drum(p,t,v){let ctx=state.ctx;if(!ctx)return;const kick=p<=49,hat=p>=53;let gain=ctx.createGain();gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime((kick?.28:hat?.055:.13)*v,t+.004);gain.gain.exponentialRampToValueAtTime(.0001,t+(kick?.3:hat?.08:.18));gain.connect(state.master);if(kick){let o=ctx.createOscillator();o.type='sine';o.frequency.setValueAtTime(155,t);o.frequency.exponentialRampToValueAtTime(46,t+.16);o.connect(gain);o.start(t);o.stop(t+.32)}else{let buf=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.22),ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;let src=ctx.createBufferSource(),f=ctx.createBiquadFilter();src.buffer=buf;f.type=hat?'highpass':'bandpass';f.frequency.value=hat?6500:1800;src.connect(f).connect(gain);src.start(t);src.stop(t+.22)}}
+const editor = document.getElementById('keyboardEditor');
+const regionPicker = document.getElementById('regionSelect');
+const notePicker = document.getElementById('noteSelect');
+const startBar = document.getElementById('regionStart');
+const pitchField = document.getElementById('notePitch');
+const beatField = document.getElementById('noteBeat');
+const durationField = document.getElementById('noteDuration');
+const velocityField = document.getElementById('noteVelocity');
+const saveNote = document.getElementById('saveNote');
+const deleteNote = document.getElementById('deleteNote');
+const editStatus = document.getElementById('editStatus');
+let editedNote = null;
+
+function syncEditor() {
+  if (!editor.open) return;
+  const clip = selected();
+  regionPicker.replaceChildren(...state.clips.map((item, index) =>
+    new Option(tracks[item.track] + ' · Bar ' + (item.bar+1) + ' · Region ' + (index+1),index)));
+  regionPicker.value = state.selected;
+  startBar.max = state.bars-clip.len+1;
+  startBar.value = clip.bar+1;
+  if (!clip.notes.includes(editedNote)) editedNote = null;
+  notePicker.replaceChildren(new Option('New note',''),...clip.notes.map((note, index) =>
+    new Option('Note ' + (index+1) + ' · Pitch ' + note.p + ' · Beat ' + (note.t+1),index)));
+  notePicker.value = editedNote ? clip.notes.indexOf(editedNote) : '';
+  beatField.max = clip.len*4+.75;
+  durationField.max = clip.len*4;
+  if (editedNote) {
+    pitchField.value = editedNote.p;
+    beatField.value = editedNote.t+1;
+    durationField.value = editedNote.d;
+    velocityField.value = Math.round((editedNote.v??.8)*127);
+  }
+  saveNote.textContent = editedNote ? 'Update note' : 'Add note';
+  deleteNote.disabled = !editedNote;
+}
+editor.addEventListener('toggle',syncEditor);
+regionPicker.addEventListener('change',() => {
+  state.selected = Number(regionPicker.value);
+  editedNote = null;
+  redraw();
+});
+notePicker.addEventListener('change',() => {
+  editedNote = notePicker.value === '' ? null : selected().notes[Number(notePicker.value)];
+  syncEditor();
+});
+document.getElementById('regionForm').addEventListener('submit',event => {
+  event.preventDefault();
+  selected().bar = Number(startBar.value)-1;
+  redraw();
+  editStatus.textContent = 'Region moved to bar ' + startBar.value + '.';
+});
+document.getElementById('noteForm').addEventListener('submit',event => {
+  event.preventDefault();
+  const clip = selected();
+  const note = {p:Number(pitchField.value),t:Number(beatField.value)-1,
+    d:Number(durationField.value),v:Number(velocityField.value)/127};
+  if (note.t+note.d>clip.len*4) {
+    editStatus.textContent = 'Start the note earlier or shorten it to fit the region.';
+    return;
+  }
+  if (editedNote) {
+    Object.assign(editedNote,note);
+    editStatus.textContent = 'Note updated.';
+  } else {
+    clip.notes.push(note);
+    editedNote = note;
+    editStatus.textContent = 'Note added.';
+    void preview(note.p,clip.track);
+  }
+  redraw();
+});
+deleteNote.addEventListener('click',() => {
+  if (!editedNote) return;
+  const notes = selected().notes;
+  notes.splice(notes.indexOf(editedNote),1);
+  editedNote = null;
+  redraw();
+  notePicker.focus();
+  editStatus.textContent = 'Note deleted.';
+});
+
+const playButton = document.getElementById('play');
+const transportMessage = document.getElementById('transport-message');
+async function preview(pitch,track) {
+  const token = state.token;
+  try {
+    await initAudio();
+    if (token === state.token) tone(pitch,state.ctx.currentTime+.01,.18,track);
+  } catch (error) {
+    transportMessage.textContent = 'Audio could not start. ' + error.message;
+  }
+}
+function audible(track){let any=state.solo.some(Boolean);return any?state.solo[track]:!state.muted[track]}
+function schedule() {
+  if (!state.playing) return;
+  const now = state.ctx.currentTime;
+  const bpm = Math.max(50,Math.min(200,+document.getElementById('bpm').value || 110));
+  const secondsPerBeat = 60 / bpm;
+  if (state.lastScheduled < now - .17) state.lastScheduled = now + .02;
+  while (state.lastScheduled < now + .17) {
+    const beat = state.lastScheduledBeat;
+    if (beat % 2 === 0 && audible(0)) drum(48,state.lastScheduled,.18);
+    for (const clip of state.clips) {
+      if (!audible(clip.track)) continue;
+      for (const note of clip.notes) {
+        if (Math.abs(clip.bar * 4 + note.t - beat) < .001) {
+          tone(note.p,state.lastScheduled,note.d*secondsPerBeat*.9,clip.track,note.v ?? .8);
+        }
+      }
+    }
+    state.playQueue.push({time:state.lastScheduled,beat});
+    state.lastScheduled += secondsPerBeat / 4;
+    state.lastScheduledBeat = (beat + .25) % (state.bars * 4);
+  }
+}
+function animate() {
+  if (!state.playing) return;
+  const previous = state.playBeat;
+  while (state.playQueue.length && state.playQueue[0].time <= state.ctx.currentTime) {
+    state.playBeat = state.playQueue.shift().beat;
+  }
+  if (state.playBeat !== previous) {
+    document.getElementById('position').textContent = 'Bar ' + (Math.floor(state.playBeat/4)+1) +
+      ' · Beat ' + (Math.floor(state.playBeat%4)+1);
+    drawArrangement();
+    drawRoll();
+  }
+  state.frame = requestAnimationFrame(animate);
+}
+function stop() {
+  state.playing = false;
+  state.token++;
+  clearInterval(state.timer);
+  cancelAnimationFrame(state.frame);
+  state.timer = null;
+  state.frame = null;
+  state.playQueue = [];
+  state.lastScheduledBeat = 0;
+  state.playBeat = 0;
+  if (state.master) {
+    const old = state.master;
+    const now = state.ctx.currentTime;
+    old.gain.setTargetAtTime(0,now,.004);
+    setTimeout(() => old.disconnect(),30);
+    state.master = createMaster(state.ctx);
+  }
+  playButton.disabled = false;
+  playButton.classList.remove('active');
+  playButton.setAttribute('aria-pressed','false');
+  document.getElementById('position').textContent = 'Bar 1 · Beat 1';
+  transportMessage.textContent = 'Stopped.';
+  redraw();
+}
+playButton.setAttribute('aria-pressed','false');
+playButton.onclick = async () => {
+  if (state.playing) return;
+  playButton.disabled = true;
+  const token = ++state.token;
+  try {
+    await initAudio();
+    if (token !== state.token) return;
+    state.playing = true;
+    state.lastScheduled = state.ctx.currentTime + .07;
+    schedule();
+    state.timer = setInterval(schedule,35);
+    playButton.classList.add('active');
+    playButton.setAttribute('aria-pressed','true');
+    transportMessage.textContent = 'Playing.';
+    redraw();
+    animate();
+  } catch (error) {
+    if (token === state.token) transportMessage.textContent = 'Audio could not start. ' + error.message;
+  } finally {
+    if (token === state.token) playButton.disabled = false;
+  }
+};
+document.getElementById('stop').onclick = stop;
+window.addEventListener('pagehide',stop);
+document.getElementById('addClip').onclick=()=>{let old=selected();let t=old?.track??3;let bar=old?Math.min(state.bars-2,old.bar+old.len):0;state.clips.push(C(t,bar,2,[]));state.selected=state.clips.length-1;redraw()};document.getElementById('duplicate').onclick=()=>{let c=selected();if(!c)return;state.clips.push(C(c.track,Math.min(state.bars-c.len,c.bar+c.len),c.len,c.notes));state.selected=state.clips.length-1;redraw()};document.getElementById('removeClip').onclick=()=>{if(state.clips.length<=1)return;state.clips.splice(state.selected,1);state.selected=Math.max(0,state.selected-1);redraw()};document.getElementById('quantize').onclick=()=>{let c=selected();if(!c)return;let q=+document.getElementById('snap').value;c.notes.forEach(n=>{n.t=Math.max(0,Math.min(c.len*4-q,Math.round(n.t/q)*q));n.d=Math.max(q,Math.min(c.len*4-n.t,Math.round(n.d/q)*q))});redraw()};document.getElementById('clear').onclick=()=>{selected().notes=[];redraw()};document.getElementById('erase').onclick=e=>{state.erase=!state.erase;e.target.textContent='Erase: '+(state.erase?'On':'Off');e.target.classList.toggle('active',state.erase);e.target.setAttribute('aria-pressed',String(state.erase))};document.getElementById('bars').onchange=e=>{state.bars=+e.target.value;state.clips.forEach(c=>c.bar=Math.min(c.bar,state.bars-c.len));state.lastScheduledBeat%=state.bars*4;state.playQueue=state.playQueue.filter(item=>item.beat<state.bars*4);state.playBeat%=state.bars*4;redraw()};const tc=document.getElementById('trackControls');tracks.forEach((name,i)=>{let div=document.createElement('div');div.style.cssText='display:flex;align-items:center;gap:6px;margin-right:15px';div.innerHTML='<span style="color:'+colors[i]+'">● '+name+'</span>';['Mute','Solo'].forEach((label,j)=>{let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-label',label+' '+name);b.setAttribute('aria-pressed','false');b.onclick=()=>{const settings=j?state.solo:state.muted;settings[i]=!settings[i];b.classList.toggle('active',settings[i]);b.setAttribute('aria-pressed',String(settings[i]))};div.append(b)});tc.append(div)});redraw()})();
+</script></body></html>

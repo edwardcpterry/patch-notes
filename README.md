@@ -1,24 +1,40 @@
 # Patch Notes
 
-Patch Notes is an independent music education and technology resource platform. The first subject is Music Technology, with room for Primary, Secondary and GCSE Music.
+An independent UK music education publisher. The site includes a teaching catalogue, free resources, a Knowledge Hub and 13 interactive Music Technology tools.
 
-## Run locally
+## Run and review
 
-Run `python3 -m http.server 8000` from the repository root and visit `http://localhost:8000`. The static site has no dependencies or build step. Use localhost or HTTPS so the browser can load the AudioWorklet.
+Use Node.js 22 or later. Build the review site and serve it locally.
 
-## Publish on GitHub Pages
+```sh
+node scripts/build-release.mjs
+python3 -m http.server 4173 --directory dist
+```
 
-In the repository's **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, then save. GitHub Pages serves the root directly. Asset paths are relative so they work under the repository subpath. The `.nojekyll` file keeps publication buildless.
+Open `http://localhost:4173`. Use localhost or HTTPS for Web Audio and microphone permission. The site runs as static files after the build.
 
-## Edit the library
+## Update the website
 
-Add packs, lessons and reference articles in `content.js`. Resources use stable IDs and a pack or lesson type. The reader generates free Markdown downloads directly from the teaching notes. A future catalogue can attach subjects, files and pricing to the same IDs. Checkout, accounts, payment processing and download entitlements are outside the current release.
+| To update | Edit |
+| --- | --- |
+| Product descriptions, inclusions, subjects and cover or preview artwork | [products.js](products.js) and [the artwork guide](docs/product-artwork.md) |
+| Free teaching notes and Knowledge Hub articles | [content.js](content.js) |
+| Approved public sample files and verified Payhip links | [resource-access.js](resource-access.js) and [the uploads guide](docs/commerce-and-downloads.md) |
+| Studio listings, learning objectives and classroom challenges | [studio-tools.js](studio-tools.js) |
+| Standalone tools and shared EQ and dynamics | `studio/tools/`, or `lab-panel.js`, `audio.js`, `dsp.js` and `processor.js` for the shared labs |
 
-## Audio labs
+Keep resource IDs stable. Upload the full paid ZIPs in Payhip. Use `downloads/free/` for approved public ZIPs.
 
-- **EQ** uses one Web Audio peaking biquad. The plotted response uses the same digital filter equation.
-- **Compressor** uses a linked peak detector, hard-knee dBFS transfer and exponential gain smoothing. Attack and release act on gain.
-- **Noise gate** uses linked peak detection, a 12 ms hold and a configurable attenuation range. Attack opens the gate and release closes it.
-- **Limiter** uses instantaneous sample-peak reduction with smoothed gain recovery. Its ceiling applies to samples before the separate listening volume control. It has no lookahead or oversampled true-peak detection. High drive can introduce audible distortion.
+After updating page templates, products, notes or tools, regenerate the checked-in public pages, then rebuild the review site.
 
-The graphs show filter response or steady-state transfer curves. They do not show gain trajectories or live metering. The limiter graph takes its input after drive. Bypass routes around the processor and its drive while leaving listening volume in the signal path. Demo loops are synthesized in the browser. Uploaded audio is decoded locally and held in memory. Supported formats depend on the browser. Use mono or stereo audio for the most predictable comparison.
+```sh
+node scripts/generate-public-pages.mjs
+node scripts/generate-public-pages.mjs --check
+node scripts/build-release.mjs
+```
+
+## Deployment and launch
+
+Netlify builds and publishes `dist/` using [netlify.toml](netlify.toml) and the project's primary HTTPS address. For a local production build, supply the verified base URL through `SITE_URL` or [site-config.js](site-config.js). [Deployment settings](docs/deployment.md) · [Search and sharing](docs/search-and-sharing.md)
+
+Review the [site inventory](docs/website-inventory.md), [test report](docs/pre-launch-testing.md) and [owner launch checklist](docs/launch-checklist.md) before publishing. GitHub Pages can serve the free prototype with purchases disabled. Use the commercial static host for the shop.

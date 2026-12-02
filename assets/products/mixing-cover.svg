@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Mixing Fundamentals in Logic Pro cover concept</title>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0v28" fill="none" stroke="#21483b" stroke-opacity=".17"/>
+    </pattern>
+  </defs>
+  <path fill="#f6f3e9" d="M0 0h800v600H0z"/>
+  <path fill="#f4d88a" d="M0 304h800v222H0z"/>
+  <path fill="url(#grid)" d="M0 304h800v222H0z"/>
+  <path fill="#21483b" d="M0 526h800v74H0z"/>
+  <g fill="#21483b" font-family="Arial, sans-serif">
+    <svg x="52" y="42" width="36" height="36" viewBox="0 0 48 48">
+      <rect width="48" height="48" rx="11"/>
+      <path d="M8 24h7l4-9 5 18 5-18 4 9h7" fill="none" stroke="#f6f3e9" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <text x="101" y="68" font-size="26" font-weight="700">Patch Notes</text>
+    <text x="52" y="129" font-size="17" font-weight="700" letter-spacing="2.2">MUSIC TECHNOLOGY</text>
+    <text x="48" y="198" font-size="62" font-weight="700" letter-spacing="-2.7">Mixing Fundamentals</text>
+    <text x="48" y="266" font-size="62" font-weight="700" letter-spacing="-2.7">in Logic Pro</text>
+    <text x="53" y="344" font-size="14" letter-spacing="2">BALANCE</text>
+    <text x="611" y="490" font-size="14" letter-spacing="2">SIGNAL STUDY</text>
+  </g>
+  <defs>
+    <g id="fader-track" fill="none" stroke="#21483b">
+      <path d="M0 0v131" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-18 12h8m-8 18h8m-8 18h8m-8 18h8m-8 18h8m-8 18h8m-8 18h8" stroke-opacity=".7"/>
+    </g>
+  </defs>
+  <use href="#fader-track" x="190" y="349"/>
+  <use href="#fader-track" x="293" y="349"/>
+  <use href="#fader-track" x="396" y="349"/>
+  <use href="#fader-track" x="499" y="349"/>
+  <use href="#fader-track" x="602" y="349"/>
+  <g fill="#21483b">
+    <rect x="170" y="372" width="40" height="16" rx="3"/>
+    <rect x="273" y="425" width="40" height="16" rx="3"/>
+    <rect x="376" y="397" width="40" height="16" rx="3"/>
+    <rect x="479" y="443" width="40" height="16" rx="3"/>
+    <rect x="582" y="411" width="40" height="16" rx="3"/>
+  </g>
+  <g fill="#f6f3e9" font-family="Arial, sans-serif" font-size="17" font-weight="700">
+    <text x="52" y="570">Teaching pack</text>
+    <text x="748" y="570" text-anchor="end">Suggested level · Secondary and sixth form</text>
+  </g>
+</svg>
