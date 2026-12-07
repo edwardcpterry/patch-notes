@@ -1,6 +1,6 @@
 import { resources } from './content.js';
 import { products } from './products.js';
-import { getSampleDownload, teachingNotesDownload } from './resource-access.js';
+import { getSampleDownload, getClassroomLessonDownload, teachingNotesDownload } from './resource-access.js';
 import { freeResourceURL, productURL } from './public-routes.js';
 
 const resourceTypes = { pack: 'Teaching pack', lesson: 'Individual lesson', sample: 'Free Lesson 1 sample' };
@@ -72,7 +72,9 @@ function initDirectory(results) {
   filters.hidden = false;
 
   function show(type) {
-    const matches = type === 'all' ? library : library.filter(resource => resource.type === type);
+    const matches = type === 'all' ? library : library.filter(resource =>
+      type === 'primary' ? resource.classroomStage === 'primary' : resource.type === type
+    );
     choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice.dataset.type === type)));
     results.replaceChildren(...matches.map(createCard));
     count.textContent = matches.length === 1 ? '1 resource shown' : matches.length + ' resources shown';
@@ -118,7 +120,20 @@ function detailHeading(resource, title) {
 function renderNotes(host, resource) {
   const header = detailHeading(resource, resource.title);
   const actions = element('div', '', 'actions');
-  actions.append(downloadNotes(resource));
+  const zip = getClassroomLessonDownload(resource.id);
+  if (zip) {
+    const download = link(zip, 'Download classroom pack (ZIP)', 'button primary');
+    download.download = '';
+    actions.append(download);
+    const notes = downloadNotes(resource);
+    notes.className = 'button outline';
+    actions.append(notes);
+    if (resource.classroomStage === 'primary') {
+      actions.append(link('https://musiclab.chromeexperiments.com/Song-Maker/', 'Open Song Maker', 'button outline'));
+    }
+  } else {
+    actions.append(downloadNotes(resource));
+  }
   header.append(actions);
 
   const body = element('div', '', 'wrap free-detail-layout');

@@ -3,7 +3,7 @@ import {dirname, resolve, posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {resources} from '../content.js';
 import {products, productFormats} from '../products.js';
-import {getSampleDownload} from '../resource-access.js';
+import {getClassroomLessonDownload, getSampleDownload} from '../resource-access.js';
 import {studioTools} from '../studio-tools.js';
 import {freeResourceURL, productURL, studioLabURL} from '../public-routes.js';
 import {siteConfig} from '../site-config.js';
@@ -67,7 +67,7 @@ const pages = [
   {
     file: 'free-resources.html',
     name: 'Free Resources',
-    description: 'Find free Music Technology teaching notes, guided listening activities and information about Lesson 1 samples for the Logic Pro packs.',
+    description: 'Download free classroom music lessons for ages 7–18, including Chrome Music Lab activities, guided listening and Logic Pro sample lesson pages.',
     schema: 'CollectionPage',
   },
   {
@@ -162,6 +162,7 @@ function productAlias(product) {
 
 function freeAlias(resource) {
   const description = resource.description;
+  const zip = getClassroomLessonDownload(resource.id);
   const sections = resource.sections.map(([title, copy], index) => (
     '  <section><h2 id="section-' + (index+1) + '">' + safe(title) + '</h2><p>' + safe(copy) + '</p></section>'
   )).join('\n');
@@ -180,7 +181,7 @@ function freeAlias(resource) {
   <header class="wrap free-detail-heading">
     <h1>${safe(resource.title)}</h1>
     <p class="free-meta">${safe(resource.level)} · ${safe(resource.duration)}</p>
-    <p class="intro">${safe(description)}</p>
+    <p class="intro">${safe(description)}</p>${zip ? '\n    <p><a href="' + safe(zip) + '" download>Download classroom pack (ZIP)</a></p>' : ''}
   </header>
   <div class="wrap resource-notes">
 ${sections}

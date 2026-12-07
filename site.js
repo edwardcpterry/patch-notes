@@ -1,5 +1,5 @@
 import {resources} from './content.js';
-import {teachingNotesDownload} from './resource-access.js';
+import {getClassroomLessonDownload, teachingNotesDownload} from './resource-access.js';
 import {freeResourceURL} from './public-routes.js';
 import {renderKnowledge} from './knowledge.js';
 
@@ -18,10 +18,16 @@ function readResource(resource) {
   $('#reader-title').textContent = resource.title;
   $('#reader-type').textContent = resource.type === 'pack' ? 'Teaching pack' : 'Individual lesson';
   $('#reader-body').replaceChildren(...resource.sections.flatMap(([title,body]) => [make('h3',title),make('p',body)]));
-  const download = make('a','Download teaching notes','button primary');
-  downloadURL = URL.createObjectURL(teachingNotesDownload(resource));
-  download.href = downloadURL;
-  download.download = resource.id + '.md';
+  const zip = getClassroomLessonDownload(resource.id);
+  const download = make('a',zip ? 'Download classroom pack (ZIP)' : 'Download teaching notes','button primary');
+  if (zip) {
+    download.href = zip;
+    download.download = '';
+  } else {
+    downloadURL = URL.createObjectURL(teachingNotesDownload(resource));
+    download.href = downloadURL;
+    download.download = resource.id + '.md';
+  }
   const page = make('a','Open resource page','button outline');
   page.href = freeResourceURL(resource.id);
   $('#reader-actions').replaceChildren(download,page);
@@ -50,7 +56,11 @@ const filters = [...document.querySelectorAll('[data-filter]')];
 for (const button of filters) button.addEventListener('click', () => {
   const filter = button.dataset.filter;
   filters.forEach(control => control.setAttribute('aria-pressed',control === button));
-  cards.forEach((card,index) => { card.hidden = filter !== 'all' && filter !== resources[index].type; });
+  cards.forEach((card,index) => {
+    const resource = resources[index];
+    card.hidden = filter !== 'all' &&
+      (filter === 'primary' ? resource.classroomStage !== 'primary' : filter !== resource.type);
+  });
   $('#resource-status').textContent = cards.filter(card => !card.hidden).length + ' resources shown';
 });
 

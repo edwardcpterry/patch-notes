@@ -4,7 +4,8 @@ import {copyFile, lstat, mkdir, mkdtemp, open, readFile, readdir, realpath, rena
 import {basename, dirname, isAbsolute, join, relative, resolve, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {products} from '../products.js';
-import {accessByProduct, getCheckout, getSampleDownload} from '../resource-access.js';
+import {resources} from '../content.js';
+import {accessByProduct, classroomLessonDownloads, getClassroomLessonDownload, getCheckout, getSampleDownload} from '../resource-access.js';
 import {siteConfig} from '../site-config.js';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
@@ -86,6 +87,14 @@ function matchesKeys(object, keys) {
 }
 
 function collectPublicAssets() {
+  const knownLessons = new Set(resources.filter(resource => resource.type === 'lesson').map(resource => resource.id));
+  for (const id of Object.keys(classroomLessonDownloads)) {
+    const zip = getClassroomLessonDownload(id);
+    if (!knownLessons.has(id) || !zip) {
+      throw new Error('Invalid free classroom ZIP configuration for ' + id);
+    }
+    publicFiles.add(zip);
+  }
   if (!/^assets\/brand\/[a-z0-9][a-z0-9._-]*\.png$/i.test(siteConfig.socialImage?.path ?? '')) {
     throw new Error('Expected the social card in assets/brand/.');
   }

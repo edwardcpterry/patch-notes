@@ -1,5 +1,50 @@
 export const resources = [
   {
+    id:"keep-the-beat", type:'lesson', classroomStage:'primary', title:"Keep the Beat",
+    duration:"30 min", level:"Years 3–4 · ages 7–9", art:'curves',
+    description:"Build a drum pattern in Chrome Music Lab, then take out one hit and keep tapping through the gap.",
+    sections:[
+      ['In the classroom',"Keep a steady pulse and leave a planned gap in a repeating rhythm."],
+      ['In the download','Editable slides, an A4 pupil sheet and a teacher guide. The download includes two original audio examples and a no-screen alternative.']
+    ]
+  },
+  {
+    id:"draw-a-tune", type:'lesson', classroomStage:'primary', title:"Draw a Tune",
+    duration:"35 min", level:"Years 3–4 · ages 7–9", art:'curves',
+    description:"Use three neighbouring rows in Song Maker to draw a little tune and change its shape.",
+    sections:[
+      ['In the classroom',"Use three pitches to make a short melody and describe its direction."],
+      ['In the download','Editable slides, an A4 pupil sheet and a teacher guide. The download includes two original audio examples and a no-screen alternative.']
+    ]
+  },
+  {
+    id:"question-and-answer", type:'lesson', classroomStage:'primary', title:"Question and Answer",
+    duration:"40 min", level:"Years 5–6 · ages 9–11", art:'curves',
+    description:"Write a two-bar musical question, copy its start and change the end to make an answer.",
+    sections:[
+      ['In the classroom',"Compose two related phrases and explain how ending on a different pitch changes the effect."],
+      ['In the download','Editable slides, an A4 pupil sheet and a teacher guide. The download includes two original audio examples and a no-screen alternative.']
+    ]
+  },
+  {
+    id:'make-the-groove-move', type:'lesson', title:'Make the Groove Move', duration:'45 min',
+    level:'Ages 11–14', art:'curves',
+    description:'Make a drum pattern and test how one change affects the groove.',
+    sections:[
+      ['In the classroom','Pupils build a short beat with the Patch Notes Drum Machine, try one change and compare it with the original.'],
+      ['In the download','Editable slides, a printable pupil sheet, a teacher guide with model answers and an offline copy of the tool. No account or DAW needed.']
+    ]
+  },
+  {
+    id:'a-hook-in-four-bars', type:'lesson', title:'A Hook in Four Bars', duration:'45 min',
+    level:'Ages 11–14', art:'curves',
+    description:'Use the piano roll to write a short motif, then repeat and vary it.',
+    sections:[
+      ['In the classroom','Pupils place notes on the piano roll, listen back and build a four-bar hook by repeating and varying a motif.'],
+      ['In the download','Editable slides, a printable pupil sheet, a teacher guide with model answers and an offline copy of the tool. No account or DAW needed.']
+    ]
+  },
+  {
     id:'shaping-sound', type:'pack', title:'Shaping Sound', duration:'3 × 50 min',
     level:'Secondary and sixth form',
     description:'A three-lesson unit on EQ, dynamics and making informed mix decisions.',
@@ -14,7 +59,7 @@ export const resources = [
   },
   {
     id:'eq-by-ear',type:'lesson',title:'EQ by Ear',duration:'45 min',
-    level:'Secondary and sixth form',art:'eq',
+    level:'Ages 14–18',art:'eq',
     description:'Build confidence with frequency, gain and Q through guided listening.',
     sections:[
       ['Learning objective','Identify three frequency regions by ear and use one peaking EQ band to make a deliberate tonal change. Prepare headphones and open the EQ lab.'],
@@ -25,7 +70,7 @@ export const resources = [
   },
   {
     id:'taming-peaks',type:'lesson',title:'Taming Peaks',duration:'50 min',
-    level:'Secondary and sixth form',art:'peaks',
+    level:'Ages 14–18',art:'peaks',
     description:'Compare compression and limiting with the same drum loop.',
     sections:[
       ['Learning objective','Use a transfer curve to distinguish a compressor ratio from a limiter ceiling and describe how each affects drum peaks.'],

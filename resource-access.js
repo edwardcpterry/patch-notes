@@ -10,6 +10,23 @@ export const accessByProduct = {
   },
 };
 
+// Optional classroom ZIPs for published free resources, separate from product samples.
+export const classroomLessonDownloads = Object.freeze({
+  'keep-the-beat': 'downloads/free/patch-notes-keep-the-beat.zip',
+  'draw-a-tune': 'downloads/free/patch-notes-draw-a-tune.zip',
+  'question-and-answer': 'downloads/free/patch-notes-question-and-answer.zip',
+  'eq-by-ear': 'downloads/free/patch-notes-eq-by-ear.zip',
+  'taming-peaks': 'downloads/free/patch-notes-taming-peaks.zip',
+  'make-the-groove-move': 'downloads/free/patch-notes-make-the-groove-move.zip',
+  'a-hook-in-four-bars': 'downloads/free/patch-notes-a-hook-in-four-bars.zip',
+});
+
+export function getClassroomLessonDownload(id) {
+  if (!Object.hasOwn(classroomLessonDownloads, id)) return null;
+  const value = classroomLessonDownloads[id];
+  return /^downloads\/free\/[a-z0-9][a-z0-9._-]*\.zip$/.test(value) ? value : null;
+}
+
 function accessFor(productId) {
   return Object.hasOwn(accessByProduct, productId) ? accessByProduct[productId] : undefined;
 }
