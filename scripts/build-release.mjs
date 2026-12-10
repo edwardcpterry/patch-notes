@@ -7,6 +7,7 @@ import {products} from '../products.js';
 import {resources} from '../content.js';
 import {accessByProduct, classroomLessonDownloads, getClassroomLessonDownload, getCheckout, getSampleDownload} from '../resource-access.js';
 import {siteConfig} from '../site-config.js';
+import {teacherAuthOrigin} from '../account-config.js';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const standardOutput = join(root, 'dist');
@@ -27,6 +28,7 @@ for (let index = 0; index < options.length; index++) {
 
 const publicFiles = new Set([
   '.nojekyll',
+  'account.html', 'account.css', 'account.js', 'account-api.js', 'account-config.js',
   'audio.js', 'catalogue.css', 'catalogue.js', 'content.js', 'dsp.js', 'free-resources.css',
   'free-resources.js', 'knowledge.js', 'lab-panel.js', 'processor.js', 'products.js',
   'public-routes.js', 'resource-access.js', 'shell.js', 'site.js', 'studio-index.js',
@@ -230,6 +232,7 @@ async function inspectRelease(directory, hashes) {
 }
 
 const siteURL = baseURL();
+const authOrigin = teacherAuthOrigin();
 collectPublicAssets();
 const replacing = await outputState();
 const staging = await mkdtemp(join(dirname(destination), '.patch-notes-release-'));
@@ -252,6 +255,7 @@ try {
     "img-src 'self' data: blob:",
     "media-src 'self' blob: data:",
     "worker-src 'self' blob:",
+    "connect-src 'self'" + (authOrigin ? ' ' + authOrigin : ''),
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'self'",

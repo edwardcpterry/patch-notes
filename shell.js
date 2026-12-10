@@ -1,3 +1,5 @@
+import {teacherAccounts, teacherAuthOrigin} from './account-config.js';
+
 const page = document.body.dataset.page;
 const home = page === 'home';
 const homePath = home ? '' : 'index.html';
@@ -10,6 +12,11 @@ const mainLinks = [
   ['About', 'about.html', 'about'],
   ['Contact', 'contact.html', 'contact']
 ];
+if (teacherAccounts.enabled) {
+  try {
+    if (teacherAuthOrigin()) mainLinks.push(['My Resources', 'account.html', 'account']);
+  } catch { /* Keep the public navigation usable when sign-in is unconfigured. */ }
+}
 const infoLinks = [
   ['Privacy', 'site-information.html#privacy'],
   ['Resource licence', 'site-information.html#licence'],
